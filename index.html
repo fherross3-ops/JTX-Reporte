@@ -451,11 +451,8 @@
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-  }
+
     /* Evitar que un bloque se corte a la mitad entre páginas del PDF */
-    .rep-sec{ page-break-inside: auto !important; }
-    .rep-sec h3,
-    .rep-sec h4{ page-break-after: avoid !important; }
     .kpi,
     table.rep tr,
     .novedades li{
@@ -463,14 +460,7 @@
       break-inside: avoid !important;
     }
     table.rep{ page-break-inside: auto !important; }
-
-
-
-
-
-
-
-  
+  }
 </style>
 </head>
 <body>
@@ -590,6 +580,10 @@
             <div class="grid tight" style="margin-bottom:12px">
               <label class="field"><span>Metros engomados del día anterior</span><input type="number" step="any" id="eng_metros"></label>
             </div>
+            <h4 style="margin-top:16px">Registro diario de metros engomados</h4>
+            <div class="table-wrap" data-table="eng_dias"></div>
+            <div class="calc">Total registrado: <b id="eng_dias_total">0</b> m</div>
+            <h4 style="margin-top:16px">Detalle de engomadoras</h4>
             <div class="table-wrap" data-table="engomado"></div>
             <h4 style="margin-top:16px">Pendientes por engomar</h4>
             <div class="table-wrap" data-table="porengomar"></div>
@@ -892,7 +886,7 @@ const TABLES = {
   titulos: { minRows: 1, cols: [
     { k:'maquina', t:'Open-End' },
     { k:'titulo',  t:'Título' },
-    { k:'kilos',   t:'Kilos', type:'number' },   /* 👈 NUEVA COLUMNA */
+    { k:'kilos',   t:'Kilos', type:'number' },
     { k:'uso', t:'Uso', type:'select', opts:['Urdido','Ventas','Trama'] }
   ]},
   unipacks: { minRows: 1, cols: [
@@ -910,6 +904,11 @@ const TABLES = {
   reurdido: { minRows: 1, cols: [
     { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
     { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+  ]},
+  eng_dias: { minRows: 1, cols: [
+    { k:'fecha',  t:'Fecha',            type:'date'   },
+    { k:'dia',    t:'Día'                              },
+    { k:'metros', t:'Metros Engomados', type:'number'  }
   ]},
   engomado: { minRows: 1, cols: [
     { k:'engomadora', t:'Engomadora' }, { k:'estilo', t:'Estilo' },
@@ -994,6 +993,41 @@ function readTable(key){
     tr.querySelectorAll('[data-k]').forEach(inp => { o[inp.dataset.k] = inp.value.trim(); });
     return o;
   }).filter(o => Object.values(o).some(x => x !== ''));
+}
+
+/* =========================================================================
+   3.1. AUTO-RELLENO DE DÍA Y TOTAL PARA eng_dias
+   ========================================================================= */
+const NOMBRES_DIA = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+function setupEngDiasListeners(){
+  const host = document.querySelector('[data-table="eng_dias"] tbody');
+  if (!host) return;
+  host.addEventListener('input', e => {
+    if (e.target.matches('input[data-k="fecha"]')){
+      const tr = e.target.closest('tr');
+      const diaInput = tr ? tr.querySelector('input[data-k="dia"]') : null;
+      if (diaInput){
+        if (e.target.value){
+          const d = new Date(e.target.value + 'T12:00:00');
+          if (!isNaN(d.getTime())) diaInput.value = NOMBRES_DIA[d.getDay()];
+        } else {
+          diaInput.value = '';
+        }
+      }
+    }
+    recalcEngDiasTotal();
+  });
+}
+function recalcEngDiasTotal(){
+  const host = document.querySelector('[data-table="eng_dias"] tbody');
+  if (!host) return;
+  let total = 0;
+  host.querySelectorAll('input[data-k="metros"]').forEach(inp => {
+    total += inp.value !== '' ? Number(inp.value) || 0 : 0;
+  });
+  const el = $('eng_dias_total');
+  if (el) el.textContent = total.toLocaleString('es-MX');
 }
 
 /* =========================================================================
@@ -1101,6 +1135,7 @@ function collect(){
       reurdido: readTable('reurdido'),
       engomado: {
         metros: num('eng_metros'),
+        dias: readTable('eng_dias'),
         rows: readTable('engomado'),
         porEngomar: readTable('porengomar')
       },
@@ -1168,8 +1203,10 @@ function fillForm(r){
   setTable('tenido',     hu.tenido   || []);
   setTable('reurdido',   hu.reurdido || []);
   $('eng_metros').value = nz(hu.engomado?.metros);
+  setTable('eng_dias',   hu.engomado?.dias || []);
   setTable('engomado',   hu.engomado?.rows || []);
   setTable('porengomar', hu.engomado?.porEngomar || []);
+  recalcEngDiasTotal();
   $('novedades_engomado').value = (hu.novedades || []).join('\n');
   $('t_metros').value     = nz(t.metros);
   $('t_rot').value        = nz(t.rot);
@@ -1277,7 +1314,7 @@ function renderPanel(r, host){
       <div class="kpi"><span>% de 1440 puestos</span><b>${inactPct}%</b></div>
     </div>`;
   html += '<h4>Títulos Open-End</h4>';
-    html += simpleTable(['Open-End','Título','Kilos','Uso'], h.titulos, x => [x.maquina, x.titulo, x.kilos, x.uso]);
+  html += simpleTable(['Open-End','Título','Kilos','Uso'], h.titulos, x => [x.maquina, x.titulo, x.kilos, x.uso]);
   html += '<h4>Puestos inactivos de la Open-End</h4>';
   html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Open-End</th><th style="text-align:center">Puestos</th></tr></thead><tbody>';
   MAQUINAS.forEach((m, i) => {
@@ -1307,6 +1344,14 @@ function renderPanel(r, host){
     x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
   html += '<h4>Engomado</h4>';
   html += `<div class="kpis"><div class="kpi"><span>Metros engomados (día anterior)</span><b>${fmtNum(hu.engomado?.metros)}</b></div></div>`;
+  html += '<h4>Registro diario de metros engomados</h4>';
+  html += simpleTable(['Fecha','Día','Metros Engomados'], hu.engomado?.dias,
+    x => [fmtDate(x.fecha), x.dia, x.metros]);
+  const totalDias = (hu.engomado?.dias || []).reduce((s, x) => s + (Number(x.metros) || 0), 0);
+  if (totalDias > 0){
+    html += `<p style="margin:4px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Total registrado:</b> ${fmtNum(totalDias)} m</p>`;
+  }
+  html += '<h4>Detalle de engomadoras</h4>';
   html += simpleTable(['Engomadora','Estilo','Lote','(Mh-Mph)','Observación'], hu.engomado?.rows,
     x => [x.engomadora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
   html += '<h4>Pendientes por engomar</h4>';
@@ -1396,7 +1441,7 @@ function detailedCSV(r){
   P('Kgs producidos en Open-End', nz(h.kgsOE));
   P('Kgs producidos en Carda', nz(h.kgsCarda));
   P();
-    P('Titulos Open-End');
+  P('Titulos Open-End');
   P('Open-End', 'Titulo', 'Kilos', 'Uso');
   (h.titulos || []).forEach(x => P(x.maquina, x.titulo, x.kilos, x.uso));
   P();
@@ -1452,6 +1497,11 @@ function detailedCSV(r){
   P();
   P('Engomado');
   P('Metros engomados del dia anterior', nz(hu.engomado?.metros));
+  P('Registro diario de metros engomados');
+  P('Fecha', 'Dia', 'Metros Engomados');
+  (hu.engomado?.dias || []).forEach(x => P(x.fecha, x.dia, x.metros));
+  P();
+  P('Detalle de engomadoras');
   P('Engomadora', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
   (hu.engomado?.rows || []).forEach(x => P(x.engomadora, x.estilo, x.lote, x.mh, x.mph, x.obs));
   P();
@@ -1704,6 +1754,7 @@ function init(){
   buildMatrix('mat_par', PARADOS_ROWS, 'par');
   buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
   ['novedades_planta','novedades_engomado','novedades_acabado'].forEach(setupHighlight);
+  setupEngDiasListeners();
   MAQUINAS.forEach(m => $('inact_' + m).addEventListener('input', recalcInactivos));
   const hoy = new Date();
   const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
@@ -1822,11 +1873,11 @@ async function generarPDFBlob(registro) {
   `;
   document.body.appendChild(overlay);
 
-    const temp = document.createElement('div');
+  const temp = document.createElement('div');
   temp.style.cssText = `
     position: absolute;
     top: 0; left: 0;
-    width: 190mm;              /* 210mm - 2*10mm de margen */
+    width: 190mm;
     background: #ffffff;
     color: #111111;
     font-family: "Segoe UI",Roboto,system-ui,sans-serif;
@@ -1862,18 +1913,17 @@ async function generarPDFBlob(registro) {
     forceStyle('.novedades li, .rep-sec *', { color: '#111111' });
     forceStyle('.empty', { color: '#666666' });
 
-    // Resaltar DESPUÉS de forceStyle (para que no lo pise)
     resaltarPalabraEnContenedor(temp, 'operativ');
     blindarVerde(temp);
 
     await new Promise(resolve => setTimeout(resolve, 800));
 
-            const opt = {
-      margin: [10, 10, 10, 10],            // top, right, bottom, left en mm
+    const opt = {
+      margin: [10, 10, 10, 10],
       filename: fileBaseName(registro) + '.pdf',
       image: { type: 'jpeg', quality: 0.95 },
       html2canvas: {
-        scale: 2,                           // más nitidez
+        scale: 2,
         useCORS: true,
         backgroundColor: '#ffffff',
         logging: false,
@@ -1881,10 +1931,9 @@ async function generarPDFBlob(registro) {
         scrollY: 0,
         windowWidth: temp.scrollWidth,
         windowHeight: temp.scrollHeight
-        // ⚠️ NO fijar width/height aquí: dejamos que html2canvas mida el contenido
       },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'avoid-all'] }  // 👈 clave: 'avoid-all' en vez de 'legacy'
+      pagebreak: { mode: ['css', 'avoid-all'] }
     };
 
     const blob = await html2pdf().set(opt).from(temp).outputPdf('blob');
@@ -1986,6 +2035,7 @@ function limpiar(){
   setMatrix('par', PARADOS_ROWS, {});
   setMatrix('cor', CORREGIDOS_ROWS, {});
   recalcInactivos();
+  recalcEngDiasTotal();
   refreshHighlights();
   toast('Formulario limpio');
 }
@@ -2115,13 +2165,13 @@ const EJEMPLO = {
   hilanderia: {
     kgsOE: '', kgsCarda: '',
     titulos: [
-      { maquina:'01', titulo:'Ne 10',  uso:'Urdido' },
-      { maquina:'02', titulo:'Ne 20',  uso:'Ventas' },
-      { maquina:'02', titulo:'Ne 5.6', uso:'Trama'  },
-      { maquina:'02', titulo:'Ne 8',   uso:'Trama'  },
-      { maquina:'03', titulo:'Ne 8',   uso:'Urdido' },
-      { maquina:'04', titulo:'Ne 10',  uso:'Urdido' },
-      { maquina:'05', titulo:'Ne 16',  uso:'Ventas' }
+      { maquina:'01', titulo:'Ne 10',  kilos:'1200', uso:'Urdido' },
+      { maquina:'02', titulo:'Ne 20',  kilos:'850',  uso:'Ventas' },
+      { maquina:'02', titulo:'Ne 5.6', kilos:'640',  uso:'Trama'  },
+      { maquina:'02', titulo:'Ne 8',   kilos:'980',  uso:'Trama'  },
+      { maquina:'03', titulo:'Ne 8',   kilos:'1100', uso:'Urdido' },
+      { maquina:'04', titulo:'Ne 10',  kilos:'720',  uso:'Urdido' },
+      { maquina:'05', titulo:'Ne 16',  kilos:'540',  uso:'Ventas' }
     ],
     inactivos: { m: [0, 64, 79, 52, 0], causa: 'Fuentes de poder — 195 puestos' },
     parados: {
@@ -2165,6 +2215,15 @@ const EJEMPLO = {
     ],
     engomado: {
       metros: 29016,
+      dias: [
+        { fecha:'2026-08-29', dia:'Sábado',    metros:'28500' },
+        { fecha:'2026-08-30', dia:'Domingo',   metros:'0'     },
+        { fecha:'2026-08-31', dia:'Lunes',     metros:'30120' },
+        { fecha:'2026-09-01', dia:'Martes',    metros:'29840' },
+        { fecha:'2026-09-02', dia:'Miércoles', metros:'31050' },
+        { fecha:'2026-09-03', dia:'Jueves',    metros:'29600' },
+        { fecha:'2026-09-04', dia:'Viernes',   metros:'29016' }
+      ],
       rows: [
         { engomadora:'01', estilo:'', lote:'', mh:'', mph:'', obs:'Sin material' },
         { engomadora:'02', estilo:'Mulberry', lote:'301184', mh:'14', mph:'14', obs:'En proceso cadena Nro. 3' },
