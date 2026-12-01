@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T13:31:08.827Z
-Exportado,2026-12-01T13:31:09.695Z
+Creado,2026-12-01T13:37:14.244Z
+Exportado,2026-12-01T13:37:15.130Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -115,7 +115,7 @@ Falta de urdimbre,7,04 - indigo oscuro 01 - Oxigeno 02- Amazonas XIII
 Calidad,,
 E.C.U.,10,
 Falta de trama,,
-Otros,,"Actualmente hay unos tableros caidos afectando 26 telares, está en revision por parte del personal de planta (electrica)"
+Otros,,"Actualmente hay unos tableros caidos afectando 26 telares, está en revision por parte del personal de planta (electrica), tambien afectando la carga de la produccion ya que no se puede totalizar aun"
 
 == PLANTA ACABADO ==
 Seccion,Metros
