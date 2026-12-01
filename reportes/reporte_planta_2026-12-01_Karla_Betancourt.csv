@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:39:12.016Z
-Exportado,2026-12-01T12:39:15.654Z
+Creado,2026-12-01T12:47:20.280Z
+Exportado,2026-12-01T12:47:21.460Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -46,11 +46,11 @@ Total,0,0,0,0,0,0
 
 == NOVEDADES DE PLANTA ==
 N,Detalle
-1,CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
-2,"Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
-3,"Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
-4,Open end 01 se recuperan  19 puestos por cambio de manguera.
-5,En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes.
+1,-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
+2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
+3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
+4,- Open end 01 se recuperan  19 puestos por cambio de manguera.
+5,-En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes.
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
