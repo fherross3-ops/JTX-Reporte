@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T13:26:42.216Z
-Exportado,2026-12-01T13:26:43.158Z
+Creado,2026-12-01T13:31:08.827Z
+Exportado,2026-12-01T13:31:09.695Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -12,11 +12,11 @@ Kgs producidos en Carda,12592
 
 Titulos Open-End
 Open-End,Titulo,Kilos,Uso
-01,"6,55 mezcla 02",,Urdido
-02,"6,55 - 5,6",,Urdido
-03,10 mezcla 03 Americano,,Urdido
-04,"6,55 mezcla 03 Americano",,Urdido
-05,16 mezcla 02,,Ventas
+01,"6,55 mezcla 02",3261.8,Urdido
+02,"6,55 - 5,6",1302,Urdido
+03,10 mezcla 03 Americano,1631.1,Urdido
+04,"6,55 mezcla 03 Americano",4271.7,Urdido
+05,16 mezcla 02,1417.7,Ventas
 
 Puestos Inactivos Open-End
 Open-End,Puestos
