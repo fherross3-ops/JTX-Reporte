@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:00:57.085Z
-Exportado,2026-12-01T12:00:57.098Z
+Creado,2026-12-01T12:11:05.783Z
+Exportado,2026-12-01T12:11:07.081Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -117,18 +117,19 @@ Otros,,
 
 == PLANTA ACABADO ==
 Seccion,Metros
-Sanforizado,22.493
-Revision,25764
-Corte,18510
-General valor primera calidad (%),86.78
-Inventario Tela Cruda (Noria),44049
+Sanforizado,14958
+Revision,22095
+Corte,17259
+General valor primera calidad (%),89.12
+Inventario Tela Cruda (Noria),39936
 
 Novedades de Acabado
 1,Cibitex:
-2,04 horas de paro por Falla mecanica. (
-3,Revision:
-4,04 horas de paro por falta de tela sanforizada.
-5,Corte :
-6,02 horas de paro por otros: (materia prima)
-7,02 horas de paro por Falla de instrumentacion.
-8,01 hora de paro por Falla mecanica(se partio tornilllos de subjeccion del sistema de sellado lateral de la embaladora)
+2,04 horas de paro por Falla electrica (
+3,03 horas de paro por falta de tela cruda.
+4,02 horas de paro por cambio de titulo - Cambio estilo - ensarte.
+5,Revision:
+6,09 horas de paro por falta de tela sanforizada.
+7,Corte :
+8,06 horas de paro por Falla de instrumentacion.
+9,02 horas de paro por Falla de sistema.
