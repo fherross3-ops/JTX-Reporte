@@ -2,7 +2,7 @@
   "id": "mx4nbg1p1f0ii",
   "fecha": "2026-12-01",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-01T12:32:32.800Z",
+  "creado": "2026-12-01T12:39:12.016Z",
   "hilanderia": {
     "kgsOE": 13012.2,
     "kgsCarda": 12592,
@@ -237,14 +237,15 @@
     "inventario": 39936,
     "novedades": [
       "Cibitex:",
-      "04 horas de paro por Falla electrica (",
+      "04 horas de paro por Falla electrica (motor de la Torre de secado fuera de servicio)",
       "03 horas de paro por falta de tela cruda.",
       "02 horas de paro por cambio de titulo - Cambio estilo - ensarte.",
       "Revision:",
       "09 horas de paro por falta de tela sanforizada.",
       "Corte :",
       "06 horas de paro por Falla de instrumentacion.",
-      "02 horas de paro por Falla de sistema."
+      "02 horas de paro por Falla de sistema.",
+      "El dia de hoy Esta parada esmeriladora. ( se revento correa de transmision. Parada desde las 6 am)"
     ]
   }
 }
