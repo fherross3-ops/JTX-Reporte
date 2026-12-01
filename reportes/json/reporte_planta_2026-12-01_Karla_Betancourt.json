@@ -2,7 +2,7 @@
   "id": "mx4nbg1p1f0ii",
   "fecha": "2026-12-01",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-01T13:31:08.827Z",
+  "creado": "2026-12-01T13:37:14.244Z",
   "hilanderia": {
     "kgsOE": 13012.2,
     "kgsCarda": 12592,
@@ -231,7 +231,7 @@
       "ecu": 10,
       "trama": "",
       "otros": "",
-      "otrosDet": "Actualmente hay unos tableros caidos afectando 26 telares, está en revision por parte del personal de planta (electrica)"
+      "otrosDet": "Actualmente hay unos tableros caidos afectando 26 telares, está en revision por parte del personal de planta (electrica), tambien afectando la carga de la produccion ya que no se puede totalizar aun"
     }
   },
   "acabado": {
