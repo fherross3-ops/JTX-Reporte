@@ -1,0 +1,249 @@
+{
+  "id": "mx4nbg1p1f0ii",
+  "fecha": "2026-12-01",
+  "responsable": "Karla Betancourt",
+  "creado": "2026-12-01T12:00:57.085Z",
+  "hilanderia": {
+    "kgsOE": 13012.2,
+    "kgsCarda": 12592,
+    "titulos": [
+      {
+        "maquina": "01",
+        "titulo": "6,55 mezcla 02",
+        "kilos": "",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "02",
+        "titulo": "Escurriendo",
+        "kilos": "",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "03",
+        "titulo": "10 mezcla 03 Americano",
+        "kilos": "",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "04",
+        "titulo": "6,55 mezcla 03 Americano",
+        "kilos": "",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "05",
+        "titulo": "16 mezcla 02",
+        "kilos": "",
+        "uso": "Ventas"
+      }
+    ],
+    "inactivos": {
+      "m": [
+        0,
+        64,
+        14,
+        0,
+        0
+      ],
+      "causa": "Reemplazo por fuentes de poder"
+    },
+    "parados": {
+      "inactivos": {
+        "01": 30,
+        "02": 18,
+        "03": 17,
+        "04": 1,
+        "05": 12
+      },
+      "ajustes": {
+        "01": 0,
+        "02": 4,
+        "03": 63,
+        "04": 21,
+        "05": 6
+      },
+      "fa": {
+        "01": 0,
+        "02": 25,
+        "03": 12,
+        "04": 0,
+        "05": 0
+      }
+    },
+    "corregidos": {
+      "ajustefuga": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "fuentes": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "fugas": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "amortig": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      }
+    }
+  },
+  "novedadesPlanta": [
+    "CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
+    "Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
+    "Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
+    "Open end 01 se recuperan  19 puestos por cambio de manguera.",
+    "En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes."
+  ],
+  "humedos": {
+    "unipacks": [
+      {
+        "titulo": "6,55",
+        "unipacks": "3",
+        "openend": "4"
+      },
+      {
+        "titulo": "6,55",
+        "unipacks": "8",
+        "openend": "1"
+      },
+      {
+        "titulo": "10",
+        "unipacks": "2",
+        "openend": "3"
+      }
+    ],
+    "urdido": [
+      {
+        "urdidora": "01",
+        "estilo": "Farina",
+        "lote": "1005",
+        "mh": "01",
+        "mph": "14"
+      },
+      {
+        "urdidora": "02",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
+      },
+      {
+        "urdidora": "03",
+        "estilo": "Fashion oscuro",
+        "lote": "3003",
+        "mh": "03",
+        "mph": "12"
+      },
+      {
+        "urdidora": "04",
+        "estilo": "Fashion oscuro",
+        "lote": "4005",
+        "mh": "12",
+        "mph": "12"
+      }
+    ],
+    "tenido": [
+      {
+        "tren": "Beloit 02",
+        "estilo": "Fashion oscuro",
+        "lote": "4005",
+        "mh": "11",
+        "mph": "12",
+        "obs": ""
+      }
+    ],
+    "reurdido": [
+      {
+        "estilo": "Fashion oscuro",
+        "lote": "302012",
+        "mh": "4",
+        "mph": "12"
+      }
+    ],
+    "engomado": {
+      "metros": 10310,
+      "rows": [
+        {
+          "engomadora": "Engomadora 01",
+          "estilo": "Indigo oscuro dark blue",
+          "lote": "402011",
+          "mh": "12",
+          "mph": "12",
+          "obs": "En proceso cadena n 8"
+        }
+      ],
+      "porEngomar": [
+        {
+          "estilo": "Sin material",
+          "lote": "",
+          "mh": "",
+          "mph": ""
+        }
+      ]
+    },
+    "novedades": [
+      "No hay existencia de PVA en planta.",
+      "En la Beloitt 01 entra en mantenimiento fin de año.",
+      "En la Engomadora 02 se entrega a mantenimiento fin de año"
+    ]
+  },
+  "tejeduria": {
+    "metros": 10376,
+    "rot": 1.23,
+    "cargados": 78,
+    "operativos": 31,
+    "parados": 81,
+    "cadenas": 14,
+    "causas": {
+      "mecanica": 0,
+      "electronica": 0,
+      "electrica": 0,
+      "montaje": 1,
+      "repuesto": 7,
+      "repuestoTelares": "5,40,47,73,96,100,108"
+    },
+    "otros": {
+      "presion": 0,
+      "orden": 49,
+      "urdimbre": 12,
+      "urdimbreDet": "06-  Fashion oscuro - 04- indigo oscuro -  02 Amazonas XIII",
+      "calidad": "",
+      "ecu": 12,
+      "trama": "",
+      "otros": "",
+      "otrosDet": ""
+    }
+  },
+  "acabado": {
+    "sanforizado": 22.493,
+    "revision": 25764,
+    "corte": 18510,
+    "calidad": 86.78,
+    "inventario": 44049,
+    "novedades": [
+      "Cibitex:",
+      "04 horas de paro por Falla mecanica. (",
+      "Revision:",
+      "04 horas de paro por falta de tela sanforizada.",
+      "Corte :",
+      "02 horas de paro por otros: (materia prima)",
+      "02 horas de paro por Falla de instrumentacion.",
+      "01 hora de paro por Falla mecanica(se partio tornilllos de subjeccion del sistema de sellado lateral de la embaladora)"
+    ]
+  }
+}
