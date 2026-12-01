@@ -2,7 +2,7 @@
   "id": "mx4nbg1p1f0ii",
   "fecha": "2026-12-01",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-01T12:28:26.604Z",
+  "creado": "2026-12-01T12:32:32.800Z",
   "hilanderia": {
     "kgsOE": 13012.2,
     "kgsCarda": 12592,
@@ -205,7 +205,7 @@
   "tejeduria": {
     "metros": "",
     "rot": "",
-    "cargados": 78,
+    "cargados": 82,
     "operativos": 13,
     "parados": 99,
     "cadenas": 25,
@@ -219,7 +219,7 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 42,
+      "orden": 43,
       "urdimbre": 7,
       "urdimbreDet": "04 - indigo oscuro 01 - Oxigeno 02- Amazonas XIII",
       "calidad": "",
