@@ -2,7 +2,7 @@
   "id": "mx4nbg1p1f0ii",
   "fecha": "2026-12-01",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-01T12:39:12.016Z",
+  "creado": "2026-12-01T12:47:20.280Z",
   "hilanderia": {
     "kgsOE": 13012.2,
     "kgsCarda": 12592,
@@ -103,11 +103,11 @@
     }
   },
   "novedadesPlanta": [
-    "CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
-    "Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
-    "Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
-    "Open end 01 se recuperan  19 puestos por cambio de manguera.",
-    "En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes."
+    "-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
+    "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
+    "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
+    "- Open end 01 se recuperan  19 puestos por cambio de manguera.",
+    "-En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes."
   ],
   "humedos": {
     "unipacks": [
