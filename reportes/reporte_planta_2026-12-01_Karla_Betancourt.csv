@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:11:05.783Z
-Exportado,2026-12-01T12:11:07.081Z
+Creado,2026-12-01T12:26:57.863Z
+Exportado,2026-12-01T12:26:58.748Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -90,30 +90,30 @@ Novedades de Engomado
 
 == TEJEDURIA ==
 Concepto,Valor
-Metros tejidos del dia anterior,10376
-Promedio Rot/hora,1.23
-Telares cargados,78
-Telares operativos,31
-Telares parados,81
-Cadenas inventario,14
+Metros tejidos del dia anterior,
+Promedio Rot/hora,
+Telares cargados,82
+Telares operativos,13
+Telares parados,99
+Cadenas inventario,25
 
 Causas de telares parados
 Causa,Cantidad,Detalle
-Mecanica,0,
-Electronica,0,
-Electrica,0,
+Mecanica,3,
+Electronica,2,
+Electrica,26,
 Montaje,1,
 Repuesto,7,"5,40,47,73,96,100,108"
 
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,49,
-Falta de urdimbre,12,06-  Fashion oscuro - 04- indigo oscuro -  02 Amazonas XIII
+Orden superior,42,
+Falta de urdimbre,7,04 - indigo oscuro 01 - Oxigeno 02- Amazonas XIII
 Calidad,,
-E.C.U.,12,
+E.C.U.,10,
 Falta de trama,,
-Otros,,
+Otros,,"Actualmente hay unos tableros caidos afectando 26 telares, está en revision por parte del personal de planta (electrica)"
 
 == PLANTA ACABADO ==
 Seccion,Metros
