@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:28:26.604Z
-Exportado,2026-12-01T12:28:27.490Z
+Creado,2026-12-01T12:32:32.800Z
+Exportado,2026-12-01T12:32:34.571Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -92,7 +92,7 @@ Novedades de Engomado
 Concepto,Valor
 Metros tejidos del dia anterior,
 Promedio Rot/hora,
-Telares cargados,78
+Telares cargados,82
 Telares operativos,13
 Telares parados,99
 Cadenas inventario,25
@@ -108,7 +108,7 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,42,
+Orden superior,43,
 Falta de urdimbre,7,04 - indigo oscuro 01 - Oxigeno 02- Amazonas XIII
 Calidad,,
 E.C.U.,10,
