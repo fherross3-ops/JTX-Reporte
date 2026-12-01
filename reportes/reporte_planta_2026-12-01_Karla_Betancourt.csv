@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T13:13:13.986Z
-Exportado,2026-12-01T13:13:14.894Z
+Creado,2026-12-01T13:26:42.216Z
+Exportado,2026-12-01T13:26:43.158Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -13,7 +13,7 @@ Kgs producidos en Carda,12592
 Titulos Open-End
 Open-End,Titulo,Kilos,Uso
 01,"6,55 mezcla 02",,Urdido
-02,Escurriendo,,Urdido
+02,"6,55 - 5,6",,Urdido
 03,10 mezcla 03 Americano,,Urdido
 04,"6,55 mezcla 03 Americano",,Urdido
 05,16 mezcla 02,,Ventas
@@ -57,29 +57,29 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Titulo,Unipacks,Open-End
-"6,55",3,4
-"6,55",8,1
-10,2,3
+"6,55",1,1
+"6,55",2,2
 
 Urdido
 Urdidora,Estilo,Lote,Mh,Mph
-01,Farina,1005,01,14
+01,Farina,2005,04,14
 02,Sin material,,,
-03,Fashion oscuro,3003,03,12
-04,Fashion oscuro,4005,12,12
+03,Indigo oscuro,3004,01,12
+04,Indigo oscuro,4006,07,12
 
 Tenido
 Tren,Estilo,Lote,Mh,Mph,Observacion
-Beloit 02,Fashion oscuro,4005,11,12,
+Beloit 02,Fashion oscuro,302014,12,12,
+En el creel,Indigo oscuro,4006,06,12,
 
 Reurdido
 Estilo,Lote,Mh,Mph
-Fashion oscuro,302012,4,12
+Fashion oscuro,402013,4,12
 
 Engomado
 Metros engomados del dia anterior,10310
 Engomadora,Estilo,Lote,Mh,Mph,Observacion
-Engomadora 01,Indigo oscuro dark blue,402011,12,12,En proceso cadena n 8
+Engomadora 01,Indigo soft,402014,06,12,
 
 Pendientes por Engomar
 Estilo,Lote,Mh,Mph
@@ -88,7 +88,7 @@ Sin material,,,
 Novedades de Engomado
 1,No hay existencia de PVA en planta.
 2,En la Beloitt 01 entra en mantenimiento fin de año.
-3,En la Engomadora 02 se entrega a mantenimiento fin de año
+3,En la Engomadora 02 está en mantenimiento fin de año
 
 == TEJEDURIA ==
 Concepto,Valor
