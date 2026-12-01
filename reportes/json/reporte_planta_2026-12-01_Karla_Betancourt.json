@@ -2,7 +2,7 @@
   "id": "mx4nbg1p1f0ii",
   "fecha": "2026-12-01",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-01T13:13:13.986Z",
+  "creado": "2026-12-01T13:26:42.216Z",
   "hilanderia": {
     "kgsOE": 13012.2,
     "kgsCarda": 12592,
@@ -15,7 +15,7 @@
       },
       {
         "maquina": "02",
-        "titulo": "Escurriendo",
+        "titulo": "6,55 - 5,6",
         "kilos": "",
         "uso": "Urdido"
       },
@@ -115,26 +115,21 @@
     "unipacks": [
       {
         "titulo": "6,55",
-        "unipacks": "3",
-        "openend": "4"
-      },
-      {
-        "titulo": "6,55",
-        "unipacks": "8",
+        "unipacks": "1",
         "openend": "1"
       },
       {
-        "titulo": "10",
+        "titulo": "6,55",
         "unipacks": "2",
-        "openend": "3"
+        "openend": "2"
       }
     ],
     "urdido": [
       {
         "urdidora": "01",
         "estilo": "Farina",
-        "lote": "1005",
-        "mh": "01",
+        "lote": "2005",
+        "mh": "04",
         "mph": "14"
       },
       {
@@ -146,16 +141,16 @@
       },
       {
         "urdidora": "03",
-        "estilo": "Fashion oscuro",
-        "lote": "3003",
-        "mh": "03",
+        "estilo": "Indigo oscuro",
+        "lote": "3004",
+        "mh": "01",
         "mph": "12"
       },
       {
         "urdidora": "04",
-        "estilo": "Fashion oscuro",
-        "lote": "4005",
-        "mh": "12",
+        "estilo": "Indigo oscuro",
+        "lote": "4006",
+        "mh": "07",
         "mph": "12"
       }
     ],
@@ -163,8 +158,16 @@
       {
         "tren": "Beloit 02",
         "estilo": "Fashion oscuro",
-        "lote": "4005",
-        "mh": "11",
+        "lote": "302014",
+        "mh": "12",
+        "mph": "12",
+        "obs": ""
+      },
+      {
+        "tren": "En el creel",
+        "estilo": "Indigo oscuro",
+        "lote": "4006",
+        "mh": "06",
         "mph": "12",
         "obs": ""
       }
@@ -172,7 +175,7 @@
     "reurdido": [
       {
         "estilo": "Fashion oscuro",
-        "lote": "302012",
+        "lote": "402013",
         "mh": "4",
         "mph": "12"
       }
@@ -182,11 +185,11 @@
       "rows": [
         {
           "engomadora": "Engomadora 01",
-          "estilo": "Indigo oscuro dark blue",
-          "lote": "402011",
-          "mh": "12",
+          "estilo": "Indigo soft",
+          "lote": "402014",
+          "mh": "06",
           "mph": "12",
-          "obs": "En proceso cadena n 8"
+          "obs": ""
         }
       ],
       "porEngomar": [
@@ -201,7 +204,7 @@
     "novedades": [
       "No hay existencia de PVA en planta.",
       "En la Beloitt 01 entra en mantenimiento fin de año.",
-      "En la Engomadora 02 se entrega a mantenimiento fin de año"
+      "En la Engomadora 02 está en mantenimiento fin de año"
     ]
   },
   "tejeduria": {
