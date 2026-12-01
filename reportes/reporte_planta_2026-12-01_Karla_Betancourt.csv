@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:50:11.120Z
-Exportado,2026-12-01T12:50:12.181Z
+Creado,2026-12-01T13:13:13.986Z
+Exportado,2026-12-01T13:13:14.894Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -52,6 +52,7 @@ N,Detalle
 4,- open end 03 parada por motor de aspiracion (cambio de rodamiento )se programa de salida.
 5,- Open end 01 se recuperan  19 puestos por cambio de manguera.
 6,-En la open end 02 Se recuperan 32 puestos 07 puestos por ajustes y 25 por  fuentes.
+7,-
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
