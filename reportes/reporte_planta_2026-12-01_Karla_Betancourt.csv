@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:32:32.800Z
-Exportado,2026-12-01T12:32:34.571Z
+Creado,2026-12-01T12:39:12.016Z
+Exportado,2026-12-01T12:39:15.654Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -125,7 +125,7 @@ Inventario Tela Cruda (Noria),39936
 
 Novedades de Acabado
 1,Cibitex:
-2,04 horas de paro por Falla electrica (
+2,04 horas de paro por Falla electrica (motor de la Torre de secado fuera de servicio)
 3,03 horas de paro por falta de tela cruda.
 4,02 horas de paro por cambio de titulo - Cambio estilo - ensarte.
 5,Revision:
@@ -133,3 +133,4 @@ Novedades de Acabado
 7,Corte :
 8,06 horas de paro por Falla de instrumentacion.
 9,02 horas de paro por Falla de sistema.
+10,El dia de hoy Esta parada esmeriladora. ( se revento correa de transmision. Parada desde las 6 am)
