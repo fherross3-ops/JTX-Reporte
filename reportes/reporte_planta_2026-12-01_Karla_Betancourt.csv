@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-01
 Responsable,Karla Betancourt
-Creado,2026-12-01T12:26:57.863Z
-Exportado,2026-12-01T12:26:58.748Z
+Creado,2026-12-01T12:28:26.604Z
+Exportado,2026-12-01T12:28:27.490Z
 Archivo,reporte_planta_2026-12-01_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -92,7 +92,7 @@ Novedades de Engomado
 Concepto,Valor
 Metros tejidos del dia anterior,
 Promedio Rot/hora,
-Telares cargados,82
+Telares cargados,78
 Telares operativos,13
 Telares parados,99
 Cadenas inventario,25
