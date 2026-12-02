@@ -525,10 +525,8 @@
             <div class="table-wrap" data-table="titulos"></div>
           </div>
           
-          <!-- SECCIÓN 1: INACTIVOS -->
           <div class="subcard" style="border-left: 4px solid var(--accent-2);">
-            <h4>1. Puestos Inactivos (Estado actual)</h4>
-            <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Ingrese el total de puestos inactivos por máquina y luego desglose las causas específicas.</p>
+            <h4>Puestos inactivos de la Open-End (Total por máquina)</h4>
             <div class="grid tight">
               <label class="field"><span>Open-End 01</span><input type="number" step="any" id="inact_01"></label>
               <label class="field"><span>Open-End 02</span><input type="number" step="any" id="inact_02"></label>
@@ -548,24 +546,38 @@
             </div>
           </div>
 
-          <!-- SECCIÓN 2: PARADOS -->
-          <div class="subcard" style="border-left: 4px solid var(--danger);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <!-- NUEVO BALANCE DE PARADOS -->
+          <div class="subcard" style="border-left: 4px solid var(--danger); background: rgba(248, 113, 113, 0.02);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
               <div>
-                <h4 style="margin:0">2. Puestos Parados (Estado actual)</h4>
-                <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">La fila "Inactivos" se llena automáticamente del punto 1. Agregue las demás causas de paro.</p>
+                <h4 style="margin:0; font-size:15px;">Balance Diario de Puestos Parados</h4>
+                <p style="font-size:12px;color:var(--muted);margin:4px 0 0; max-width:600px;">
+                  Ingresa los parados que tenías al inicio del día (o tráelos de ayer), registra los corregidos y el sistema calculará automáticamente el estado actual.
+                </p>
               </div>
-              <button type="button" class="btn soft mini" id="btn-traer-ayer">⬇️ Traer Parados de Ayer</button>
+              <button type="button" class="btn soft mini" id="btn-traer-ayer" style="background:#2e4052; border-color:#5bc8e8; color:#c9ecf8;">⬇️ Traer Parados de Ayer</button>
             </div>
-            <div class="table-wrap" id="mat_par"></div>
+
+            <!-- Tabla A: Estado Inicial -->
+            <div style="margin-bottom:16px;">
+              <h5 style="font-size:12px; text-transform:uppercase; color:#a3b4c6; margin-bottom:6px;">1. Estado Inicial (Parados al empezar el día)</h5>
+              <div class="table-wrap" id="mat_ini"></div>
+            </div>
+
+            <!-- Tabla B: Corregidos -->
+            <div style="margin-bottom:16px;">
+              <h5 style="font-size:12px; text-transform:uppercase; color:var(--ok); margin-bottom:6px;">2. Puestos Corregidos (Reparados Hoy)</h5>
+              <div class="table-wrap" id="mat_cor"></div>
+            </div>
+
+            <!-- Tabla C: Estado Final -->
+            <div>
+              <h5 style="font-size:12px; text-transform:uppercase; color:var(--accent-2); margin-bottom:6px;">3. Estado Final (Parados al terminar el día)</h5>
+              <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">Calculado automáticamente como <b>Inicial - Corregidos</b>. Puedes editar esta tabla si hubo <i>nuevos paros</i> durante el día.</p>
+              <div class="table-wrap" id="mat_fin"></div>
+            </div>
           </div>
 
-          <!-- SECCIÓN 3: CORREGIDOS -->
-          <div class="subcard" style="border-left: 4px solid var(--ok);">
-            <h4>3. Puestos Corregidos (Actividad del día)</h4>
-            <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Registre los puestos que fueron reparados hoy. Indique la causa que se corrigió.</p>
-            <div class="table-wrap" id="mat_cor"></div>
-          </div>
         </div>
       </div>
 
@@ -1059,11 +1071,11 @@ function recalcInactDesgloseTotal(){
 }
 
 /* =========================================================================
-   4. MATRICES DINÁMICAS
+   4. MATRICES DE BALANCE (Parados Inicial, Corregidos, Parados Final)
    ========================================================================= */
 const MATRIX_DEFAULTS = {
-  par: [
-    { k:'inactivos', t:'Inactivos' }, // Readonly, se alimenta del bloque superior
+  par_ini: [
+    { k:'inactivos', t:'Inactivos' },
     { k:'ajustes',   t:'Ajustes' },
     { k:'fa',        t:'F.A.' }
   ],
@@ -1072,10 +1084,17 @@ const MATRIX_DEFAULTS = {
     { k:'fuentes',    t:'Fuentes' },
     { k:'fugas',      t:'Fugas' },
     { k:'amortig',    t:'Amortig/Fuga' }
+  ],
+  par_fin: [
+    { k:'inactivos', t:'Inactivos' },
+    { k:'ajustes',   t:'Ajustes' },
+    { k:'fa',        t:'F.A.' }
   ]
 };
-let CURRENT_MATRIX_PAR = JSON.parse(JSON.stringify(MATRIX_DEFAULTS.par));
+
+let CURRENT_MATRIX_INI = JSON.parse(JSON.stringify(MATRIX_DEFAULTS.par_ini));
 let CURRENT_MATRIX_COR = JSON.parse(JSON.stringify(MATRIX_DEFAULTS.cor));
+let CURRENT_MATRIX_FIN = JSON.parse(JSON.stringify(MATRIX_DEFAULTS.par_fin));
 
 function initMatrix(hostId, prefix) {
   const host = $(hostId);
@@ -1105,7 +1124,7 @@ function initMatrix(hostId, prefix) {
 
   const tb = host.querySelector('tbody');
   tb.innerHTML = '';
-  const dataArray = prefix === 'par' ? CURRENT_MATRIX_PAR : CURRENT_MATRIX_COR;
+  const dataArray = prefix === 'par_ini' ? CURRENT_MATRIX_INI : (prefix === 'cor' ? CURRENT_MATRIX_COR : CURRENT_MATRIX_FIN);
   dataArray.forEach(row => {
     tb.insertAdjacentHTML('beforeend', matrixRowHTML(prefix, row));
   });
@@ -1116,8 +1135,9 @@ function initMatrix(hostId, prefix) {
     const newKey = 'custom_' + Date.now();
     const row = { k: newKey, t: '' };
     tb.insertAdjacentHTML('beforeend', matrixRowHTML(p, row));
-    if (p === 'par') CURRENT_MATRIX_PAR.push(row);
-    else CURRENT_MATRIX_COR.push(row);
+    if (p === 'par_ini') CURRENT_MATRIX_INI.push(row);
+    else if (p === 'cor') CURRENT_MATRIX_COR.push(row);
+    else CURRENT_MATRIX_FIN.push(row);
     recalcMatrix(p);
   });
 
@@ -1127,8 +1147,9 @@ function initMatrix(hostId, prefix) {
       const key = e.target.dataset.key;
       if (key === 'inactivos') return;
       e.target.closest('tr').remove();
-      if (prefix === 'par') CURRENT_MATRIX_PAR = CURRENT_MATRIX_PAR.filter(r => r.k !== key);
-      else CURRENT_MATRIX_COR = CURRENT_MATRIX_COR.filter(r => r.k !== key);
+      if (prefix === 'par_ini') CURRENT_MATRIX_INI = CURRENT_MATRIX_INI.filter(r => r.k !== key);
+      else if (prefix === 'cor') CURRENT_MATRIX_COR = CURRENT_MATRIX_COR.filter(r => r.k !== key);
+      else CURRENT_MATRIX_FIN = CURRENT_MATRIX_FIN.filter(r => r.k !== key);
       recalcMatrix(prefix);
     }
   });
@@ -1138,11 +1159,14 @@ function initMatrix(hostId, prefix) {
       const tr = e.target.closest('tr');
       const key = tr.dataset.key;
       const newName = e.target.value;
-      if (prefix === 'par') {
-        const item = CURRENT_MATRIX_PAR.find(r => r.k === key);
+      if (prefix === 'par_ini') {
+        const item = CURRENT_MATRIX_INI.find(r => r.k === key);
+        if (item) item.t = newName;
+      } else if (prefix === 'cor') {
+        const item = CURRENT_MATRIX_COR.find(r => r.k === key);
         if (item) item.t = newName;
       } else {
-        const item = CURRENT_MATRIX_COR.find(r => r.k === key);
+        const item = CURRENT_MATRIX_FIN.find(r => r.k === key);
         if (item) item.t = newName;
       }
     } else {
@@ -1172,6 +1196,88 @@ function matrixRowHTML(prefix, row) {
 }
 
 function recalcMatrix(prefix){
+  const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
+  let grand = 0;
+  const tb = document.querySelector(`#${prefix}-tbody`);
+  if (!tb) return;
+
+  tb.querySelectorAll('tr').forEach(tr => {
+    const rowKey = tr.dataset.key;
+    let rowTot = 0;
+    MAQUINAS.forEach(m => {
+      const inp = $(`${prefix}_${rowKey}_${m}`);
+      const n = inp && inp.value !== '' ? Number(inp.value) || 0 : 0;
+      rowTot += n; colTot[m] += n;
+    });
+    const cell = $(`${prefix}_tot_${rowKey}`);
+    if (cell) cell.textContent = rowTot;
+    grand += rowTot;
+  });
+
+  MAQUINAS.forEach(m => {
+    const c = $(`${prefix}_col_${m}`);
+    if (c) c.textContent = colTot[m];
+  });
+  const g = $(`${prefix}_grand`);
+  if (g) g.textContent = grand;
+
+  // Si cambia el inicial o el corregido, actualizar el final
+  if (prefix === 'par_ini' || prefix === 'cor') {
+    syncState('ini_a_fin');
+  }
+  if (prefix === 'par_fin') {
+    syncState('fin_a_ini');
+  }
+  if (prefix === 'cor') {
+    syncState('ini_a_fin');
+  }
+}
+
+// Lógica de sincronización de matrices
+let isSyncing = false;
+function syncState(direction) {
+  if (isSyncing) return;
+  isSyncing = true;
+
+  const getVal = (prefix, rowKey, m) => {
+    const inp = $(`${prefix}_${rowKey}_${m}`);
+    return inp && inp.value !== '' ? Number(inp.value) || 0 : 0;
+  };
+  const setVal = (prefix, rowKey, m, val) => {
+    const inp = $(`${prefix}_${rowKey}_${m}`);
+    if (inp) inp.value = val === 0 ? '' : val;
+  };
+
+  const keysIni = CURRENT_MATRIX_INI.map(r => r.k);
+  const keysCor = CURRENT_MATRIX_COR.map(r => r.k);
+  const keysFin = CURRENT_MATRIX_FIN.map(r => r.k);
+  const allKeys = Array.from(new Set([...keysIni, ...keysCor, ...keysFin]));
+
+  MAQUINAS.forEach(m => {
+    if (direction === 'ini_a_fin') {
+      allKeys.forEach(k => {
+        const vIni = getVal('par_ini', k, m);
+        const vCor = getVal('cor', k, m);
+        let vFin = vIni - vCor;
+        if (vFin < 0) vFin = 0;
+        setVal('par_fin', k, m, vFin);
+      });
+      recalcMatrixOnly('par_fin');
+    } else if (direction === 'fin_a_ini') {
+      allKeys.forEach(k => {
+        const vFin = getVal('par_fin', k, m);
+        const vCor = getVal('cor', k, m);
+        let vIni = vFin + vCor;
+        setVal('par_ini', k, m, vIni);
+      });
+      recalcMatrixOnly('par_ini');
+    }
+  });
+
+  isSyncing = false;
+}
+
+function recalcMatrixOnly(prefix) {
   const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
   let grand = 0;
   const tb = document.querySelector(`#${prefix}-tbody`);
@@ -1234,29 +1340,34 @@ function fillMatrix(prefix, dataArray) {
       });
     }
   });
-  if (prefix === 'par') CURRENT_MATRIX_PAR = JSON.parse(JSON.stringify(arr));
-  else CURRENT_MATRIX_COR = JSON.parse(JSON.stringify(arr));
+  if (prefix === 'par_ini') CURRENT_MATRIX_INI = JSON.parse(JSON.stringify(arr));
+  else if (prefix === 'cor') CURRENT_MATRIX_COR = JSON.parse(JSON.stringify(arr));
+  else CURRENT_MATRIX_FIN = JSON.parse(JSON.stringify(arr));
   
-  recalcMatrix(prefix);
+  recalcMatrixOnly(prefix);
 }
 
 function updateCausasDatalists() {
   const all = loadAll();
-  const causasPar = new Set();
+  const causasIni = new Set();
   const causasCor = new Set();
+  const causasFin = new Set();
   
   all.forEach(r => {
-    (r.hilanderia?.parados || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasPar.add(row.t); });
+    (r.hilanderia?.parados_ini || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasIni.add(row.t); });
     (r.hilanderia?.corregidos || []).forEach(row => { if (row.t) causasCor.add(row.t); });
+    (r.hilanderia?.parados_fin || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasFin.add(row.t); });
   });
   
-  ['Ajustes','F.A.'].forEach(c => causasPar.add(c));
+  ['Ajustes','F.A.'].forEach(c => { causasIni.add(c); causasFin.add(c); });
   ['Ajuste-Fuga','Fuentes','Fugas','Amortig/Fuga'].forEach(c => causasCor.add(c));
 
-  const dlPar = $('lista-causas-par');
-  if (dlPar) dlPar.innerHTML = Array.from(causasPar).map(c => `<option value="${esc(c)}">`).join('');
+  const dlIni = $('lista-causas-par_ini');
+  if (dlIni) dlIni.innerHTML = Array.from(causasIni).map(c => `<option value="${esc(c)}">`).join('');
   const dlCor = $('lista-causas-cor');
   if (dlCor) dlCor.innerHTML = Array.from(causasCor).map(c => `<option value="${esc(c)}">`).join('');
+  const dlFin = $('lista-causas-par_fin');
+  if (dlFin) dlFin.innerHTML = Array.from(causasFin).map(c => `<option value="${esc(c)}">`).join('');
 }
 
 /* =========================================================================
@@ -1269,15 +1380,15 @@ function recalcInactivos(){
     const v = el && el.value !== '' ? Number(el.value) || 0 : 0;
     total += v;
     
-    // Sincronizar con la fila de Inactivos en la matriz de Parados
-    const matrixInactInput = $(`par_inactivos_${m}`);
-    if (matrixInactInput) {
-      matrixInactInput.value = el && el.value !== '' ? el.value : '';
-    }
+    // Sincronizar con las matrices
+    const iniInput = $(`par_ini_inactivos_${m}`);
+    if (iniInput) iniInput.value = el && el.value !== '' ? el.value : '';
+    const finInput = $(`par_fin_inactivos_${m}`);
+    if (finInput) finInput.value = el && el.value !== '' ? el.value : '';
   });
   $('inact_total').textContent = total;
   $('inact_pct').textContent = ((total / 1440) * 100).toFixed(1);
-  recalcMatrix('par');
+  recalcMatrix('par_ini'); // Forzar recálculo para actualizar finales
   recalcInactDesgloseTotal();
 }
 
@@ -1295,8 +1406,9 @@ function collect(){
       kgsCarda: num('h_kgs_carda'),
       titulos: readTable('titulos'),
       inactivos: { m: MAQUINAS.map(m => num('inact_' + m)), desglose: readTable('inact_desglose') },
-      parados: collectMatrix('par'),
-      corregidos: collectMatrix('cor')
+      parados_ini: collectMatrix('par_ini'),
+      corregidos: collectMatrix('cor'),
+      parados_fin: collectMatrix('par_fin')
     },
     novedadesPlanta: lines('novedades_planta'),
     humedos: {
@@ -1368,8 +1480,9 @@ function fillForm(r){
   setTable('inact_desglose', h.inactivos?.desglose || []);
   recalcInactivos();
   
-  fillMatrix('par', h.parados);
+  fillMatrix('par_ini', h.parados_ini);
   fillMatrix('cor', h.corregidos);
+  fillMatrix('par_fin', h.parados_fin);
   
   $('novedades_planta').value = (r.novedadesPlanta || []).join('\n');
   setTable('unipacks',   hu.unipacks || []);
@@ -1497,10 +1610,20 @@ function renderPanel(r, host){
   html += '<h4>Análisis de causas de inactividad</h4>';
   html += simpleTable(['Causa específica', 'Cantidad'], h.inactivos?.desglose, x => [x.causa, x.cantidad]);
 
-  html += '<h4>Puestos parados por causa</h4>';
-  html += matrixHTML(h.parados);
-  html += '<h4>Puestos corregidos por causa</h4>';
+  html += '<h4>Balance de Puestos Parados</h4>';
+  html += '<div class="kpis">';
+  html += `<div class="kpi" style="border-color:var(--danger)"><span>Parados Ayer</span><b>${(h.parados_ini||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
+  html += `<div class="kpi" style="border-color:var(--ok)"><span>Corregidos Hoy</span><b>${(h.corregidos||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
+  html += `<div class="kpi" style="border-color:var(--accent-2)"><span>Parados Hoy</span><b>${(h.parados_fin||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
+  html += '</div>';
+  
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--danger)">1. Parados al Iniciar el Día</h5>';
+  html += matrixHTML(h.parados_ini);
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--ok)">2. Corregidos en el Día</h5>';
   html += matrixHTML(h.corregidos);
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--accent-2)">3. Parados al Finalizar el Día</h5>';
+  html += matrixHTML(h.parados_fin);
+
   html += '</section>';
   html += '<section class="rep-sec"><h3>Novedades de planta</h3>';
   html += novedadesHTML(r.novedadesPlanta);
@@ -1649,8 +1772,9 @@ function detailedCSV(r){
       MAQUINAS.reduce((s, m) => s + colTot[m], 0));
     P();
   };
-  pushMatrix('Puestos Parados por Causa', h.parados);
-  pushMatrix('Puestos Corregidos por Causa', h.corregidos);
+  pushMatrix('Puestos Parados Iniciales (Ayer)', h.parados_ini);
+  pushMatrix('Puestos Corregidos Hoy', h.corregidos);
+  pushMatrix('Puestos Parados Finales (Hoy)', h.parados_fin);
   P('== NOVEDADES DE PLANTA ==');
   P('N', 'Detalle');
   (r.novedadesPlanta || []).forEach((n, i) => P(i + 1, n));
@@ -1746,7 +1870,7 @@ function summaryCSV(list){
     const t  = r.tejeduria  || {};
     const a  = r.acabado    || {};
     const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
-    const parTot = (h.parados || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m?.[m]) || 0), 0), 0);
+    const parTot = (h.parados_ini || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m?.[m]) || 0), 0), 0);
     const corTot = (h.corregidos || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m?.[m]) || 0), 0), 0);
     
     rows.push([
@@ -1928,8 +2052,9 @@ async function syncFromGitHub(silencioso, force) {
    ========================================================================= */
 function init(){
   Object.keys(TABLES).forEach(k => initTable(k, [{}]));
-  initMatrix('mat_par', 'par');
+  initMatrix('mat_ini', 'par_ini');
   initMatrix('mat_cor', 'cor');
+  initMatrix('mat_fin', 'par_fin');
   
   ['novedades_planta','novedades_engomado','novedades_acabado'].forEach(setupHighlight);
   MAQUINAS.forEach(m => $('inact_' + m).addEventListener('input', recalcInactivos));
@@ -1971,13 +2096,15 @@ $('btn-traer-ayer').addEventListener('click', () => {
   }
   const ult = list[0];
   if (confirm(`¿Copiar el estado de puestos parados del informe del ${fmtDate(ult.fecha)}?`)) {
-    fillMatrix('par', ult.hilanderia?.parados);
+    // Traemos el Estado Final de ayer y lo ponemos como Inicial de hoy
+    fillMatrix('par_ini', ult.hilanderia?.parados_fin || ult.hilanderia?.parados_ini);
     MAQUINAS.forEach((m, i) => {
       const val = (ult.hilanderia?.inactivos?.m || [])[i];
       if (val) $(`inact_${m}`).value = val;
     });
     recalcInactivos();
-    toast('Datos copiados. Edite los cambios del día.');
+    syncState('ini_a_fin');
+    toast('Datos copiados. Registre los corregidos de hoy.');
   }
 });
 
@@ -2232,8 +2359,9 @@ function limpiar(){
   const hoy = new Date();
   $('fecha').value = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
   Object.keys(TABLES).forEach(k => setTable(k, [{}]));
-  fillMatrix('par', MATRIX_DEFAULTS.par);
+  fillMatrix('par_ini', MATRIX_DEFAULTS.par_ini);
   fillMatrix('cor', MATRIX_DEFAULTS.cor);
+  fillMatrix('par_fin', MATRIX_DEFAULTS.par_fin);
   recalcInactivos();
   recalcEngDiasTotal();
   refreshHighlights();
@@ -2374,24 +2502,32 @@ const EJEMPLO = {
       { maquina:'05', titulo:'Ne 16',  kilos:'540',  uso:'Ventas' }
     ],
     inactivos: {
-      m: [4, 64, 79, 52, 0],
+      m: [4, 50, 79, 52, 0],
       desglose: [
         { causa: 'Ajustes', cantidad: '2' },
         { causa: 'F.A.', cantidad: '2' }
       ]
     },
-    parados: [
-      { k:'inactivos', t:'Inactivos', m: { '01':4,  '02':64, '03':79, '04':52, '05':0 } },
+    parados_ini: [
+      { k:'inactivos', t:'Inactivos', m: { '01':4,  '02':60, '03':79, '04':52, '05':0 } },
       { k:'ajustes',   t:'Ajustes',   m: { '01':0,  '02':8,  '03':5,  '04':21, '05':3 } },
       { k:'fa',        t:'F.A.',      m: { '01':0,  '02':64, '03':79, '04':52, '05':0 } },
       { k:'manguera',  t:'Manguera',  m: { '01':1, '02':0, '03':0, '04':0, '05':0 } },
       { k:'fuga',      t:'Fuga de aire', m: { '01':1, '02':0, '03':0, '04':0, '05':0 } }
     ],
     corregidos: [
+      { k:'inactivos', t:'Inactivos', m: { '01':0,  '02':10, '03':0,  '04':0, '05':0 } },
       { k:'ajustefuga', t:'Ajuste-Fuga', m: { '02':7, '01':2 } },
       { k:'fuentes',    t:'Fuentes',     m: { '02':9 } },
       { k:'fugas',      t:'Fugas',       m: { '04':30 } },
       { k:'amortig',    t:'Amortig/Fuga', m: { '01':8 } }
+    ],
+    parados_fin: [
+      { k:'inactivos', t:'Inactivos', m: { '01':4,  '02':50, '03':79, '04':52, '05':0 } },
+      { k:'ajustes',   t:'Ajustes',   m: { '01':0,  '02':8,  '03':5,  '04':21, '05':3 } },
+      { k:'fa',        t:'F.A.',      m: { '01':0,  '02':64, '03':79, '04':52, '05':0 } },
+      { k:'manguera',  t:'Manguera',  m: { '01':1, '02':0, '03':0, '04':0, '05':0 } },
+      { k:'fuga',      t:'Fuga de aire', m: { '01':1, '02':0, '03':0, '04':0, '05':0 } }
     ]
   },
   novedadesPlanta: [
