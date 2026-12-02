@@ -172,6 +172,16 @@
     background:#1a3d52;font-weight:700;color:var(--accent-2);
     border-top:1px solid #1f4b63;font-size:13px;
   }
+  table.matrix tr.row-inactivos td {
+    background: rgba(91, 200, 232, 0.05);
+  }
+  table.matrix tr.row-inactivos input.mini {
+    background: transparent;
+    border: 1px dashed var(--line-2);
+    color: var(--accent-2);
+    font-weight: bold;
+    cursor: not-allowed;
+  }
   .panel-toolbar{
     display:flex;gap:10px;flex-wrap:wrap;
     align-items:center;justify-content:space-between;
@@ -541,7 +551,7 @@
             <div class="grid2">
               <div>
                 <h4>Cantidad / causa — Puestos parados de la Open-End</h4>
-                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">La fila "Inactivos" se alimenta automáticamente del bloque superior. Puede agregar otras causas.</p>
+                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">La fila "Inactivos" se alimenta automáticamente del bloque superior. Agregue otras causas con el botón inferior.</p>
                 <div class="table-wrap" id="mat_par"></div>
               </div>
               <div>
@@ -1048,7 +1058,7 @@ function recalcInactDesgloseTotal(){
    ========================================================================= */
 const MATRIX_DEFAULTS = {
   par: [
-    { k:'inactivos', t:'Inactivos' }, // Ya no es readonly
+    { k:'inactivos', t:'Inactivos' }, // Ya no es readonly en la UI
     { k:'ajustes',   t:'Ajustes' },
     { k:'fa',        t:'F.A.' }
   ],
@@ -1131,7 +1141,7 @@ function initMatrix(hostId, prefix) {
         if (item) item.t = newName;
       }
     } else if (prefix === 'par' && e.target.matches('input[data-row="inactivos"]')) {
-      // Si editan la fila de inactivos en la matriz, actualizar las cajas de arriba
+      // Si editan la fila de inactivos en la matriz (no debería pasar si está readonly, pero por si acaso)
       const m = e.target.dataset.col;
       const val = e.target.value;
       const topInput = $('inact_' + m);
@@ -1147,15 +1157,20 @@ function initMatrix(hostId, prefix) {
 
 function matrixRowHTML(prefix, row) {
   const isInactivos = row.k === 'inactivos';
+  
+  // La fila de inactivos no permite editar el nombre, pero sí permite editar los números 
+  // (los cuales se sincronizan automáticamente con las cajas de arriba)
   const nameInput = isInactivos
-    ? `<input type="text" value="${esc(row.t)}" readonly style="background:transparent;border:none;font-weight:bold;color:var(--ink);outline:none">`
+    ? `<input type="text" value="${esc(row.t)}" readonly style="background:transparent;border:none;font-weight:bold;color:var(--accent-2);outline:none;cursor:not-allowed">`
     : `<input type="text" class="causa-name" data-k="${row.k}" value="${esc(row.t)}" list="lista-causas-${prefix}" placeholder="Escriba causa...">`;
 
-  let h = `<tr data-key="${row.k}">`;
+  const trClass = isInactivos ? 'row-inactivos' : '';
+  let h = `<tr data-key="${row.k}" class="${trClass}">`;
   h += `<td class="rowhead">${nameInput}</td>`;
   MAQUINAS.forEach(m => {
-    // Quitamos el readonly de los inputs numéricos
-    h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" id="${prefix}_${row.k}_${m}"></td>`;
+    // Si es inactivos, el input está readonly para forzar a usar las cajas de arriba
+    const ro = isInactivos ? 'readonly' : '';
+    h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" id="${prefix}_${row.k}_${m}" ${ro}></td>`;
   });
   h += `<td class="tot" id="${prefix}_tot_${row.k}">0</td>`;
   h += `<td class="col-del">${isInactivos ? '' : `<button type="button" class="del btn-del-matrix" data-key="${row.k}">✕</button>`}</td>`;
