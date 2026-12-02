@@ -528,6 +528,7 @@
             
             <div style="margin-top:16px">
               <h4>Análisis de causas de inactividad</h4>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Agregue las causas específicas que explican los puestos inactivos. El total debe coincidir con el "Total Inactivos" de arriba.</p>
               <div class="table-wrap" data-table="inact_desglose"></div>
               <div class="calc" style="display:flex;justify-content:space-between;align-items:center">
                 <span>Suma del desglose: <b id="inact_desglose_total">0</b> puestos</span>
@@ -540,10 +541,12 @@
             <div class="grid2">
               <div>
                 <h4>Cantidad / causa — Puestos parados de la Open-End</h4>
+                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">La fila "Inactivos" se alimenta automáticamente del bloque superior. Puede agregar otras causas.</p>
                 <div class="table-wrap" id="mat_par"></div>
               </div>
               <div>
                 <h4>Cantidad / causa — Puestos corregidos de la Open-End</h4>
+                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Puede agregar o eliminar causas según se requiera.</p>
                 <div class="table-wrap" id="mat_cor"></div>
               </div>
             </div>
@@ -1045,7 +1048,7 @@ function recalcInactDesgloseTotal(){
    ========================================================================= */
 const MATRIX_DEFAULTS = {
   par: [
-    { k:'inactivos', t:'Inactivos', readonly: true },
+    { k:'inactivos', t:'Inactivos' }, // Ya no es readonly
     { k:'ajustes',   t:'Ajustes' },
     { k:'fa',        t:'F.A.' }
   ],
@@ -1085,7 +1088,6 @@ function initMatrix(hostId, prefix) {
     <button type="button" class="btn-mini add-matrix-row" data-prefix="${prefix}">+ Agregar Causa</button>
   `;
 
-  // Rellenar los datos iniciales
   const tb = host.querySelector('tbody');
   tb.innerHTML = '';
   const dataArray = prefix === 'par' ? CURRENT_MATRIX_PAR : CURRENT_MATRIX_COR;
@@ -1101,6 +1103,7 @@ function initMatrix(hostId, prefix) {
     tb.insertAdjacentHTML('beforeend', matrixRowHTML(p, row));
     if (p === 'par') CURRENT_MATRIX_PAR.push(row);
     else CURRENT_MATRIX_COR.push(row);
+    recalcMatrix(p);
   });
 
   // Eventos de entrada y eliminación en la tabla
@@ -1114,6 +1117,7 @@ function initMatrix(hostId, prefix) {
       recalcMatrix(prefix);
     }
   });
+  
   tb.addEventListener('input', e => {
     if (e.target.classList.contains('causa-name')) {
       const tr = e.target.closest('tr');
@@ -1126,11 +1130,21 @@ function initMatrix(hostId, prefix) {
         const item = CURRENT_MATRIX_COR.find(r => r.k === key);
         if (item) item.t = newName;
       }
+    } else if (prefix === 'par' && e.target.matches('input[data-row="inactivos"]')) {
+      // Si editan la fila de inactivos en la matriz, actualizar las cajas de arriba
+      const m = e.target.dataset.col;
+      const val = e.target.value;
+      const topInput = $('inact_' + m);
+      if (topInput) {
+        topInput.value = val;
+        recalcInactivos();
+      }
     } else {
       recalcMatrix(prefix);
     }
   });
 }
+
 function matrixRowHTML(prefix, row) {
   const isInactivos = row.k === 'inactivos';
   const nameInput = isInactivos
@@ -1140,13 +1154,15 @@ function matrixRowHTML(prefix, row) {
   let h = `<tr data-key="${row.k}">`;
   h += `<td class="rowhead">${nameInput}</td>`;
   MAQUINAS.forEach(m => {
-    h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" ${isInactivos ? 'readonly' : ''} id="${prefix}_${row.k}_${m}"></td>`;
+    // Quitamos el readonly de los inputs numéricos
+    h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" id="${prefix}_${row.k}_${m}"></td>`;
   });
   h += `<td class="tot" id="${prefix}_tot_${row.k}">0</td>`;
   h += `<td class="col-del">${isInactivos ? '' : `<button type="button" class="del btn-del-matrix" data-key="${row.k}">✕</button>`}</td>`;
   h += `</tr>`;
   return h;
 }
+
 function recalcMatrix(prefix){
   const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
   let grand = 0;
@@ -1173,6 +1189,7 @@ function recalcMatrix(prefix){
   const g = $(`${prefix}_grand`);
   if (g) g.textContent = grand;
 }
+
 function collectMatrix(prefix) {
   const rows = [];
   const tb = document.querySelector(`#${prefix}-tbody`);
@@ -1192,12 +1209,12 @@ function collectMatrix(prefix) {
   });
   return rows;
 }
+
 function fillMatrix(prefix, dataArray) {
   const tb = document.querySelector(`#${prefix}-tbody`);
   if (!tb) return;
   tb.innerHTML = '';
   
-  // Si no hay data, usar defaults
   const arr = (dataArray && dataArray.length) ? dataArray : MATRIX_DEFAULTS[prefix];
   
   arr.forEach(row => {
@@ -1721,8 +1738,8 @@ function summaryCSV(list){
     const t  = r.tejeduria  || {};
     const a  = r.acabado    || {};
     const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
-    const parTot = (h.parados || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m[m]) || 0), 0), 0);
-    const corTot = (h.corregidos || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m[m]) || 0), 0), 0);
+    const parTot = (h.parados || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m?.[m]) || 0), 0), 0);
+    const corTot = (h.corregidos || []).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row.m?.[m]) || 0), 0), 0);
     
     rows.push([
       r.fecha, r.responsable || '', r.creado || '', exportado,
