@@ -2,7 +2,7 @@
   "id": "mx635uz5wb8k0",
   "fecha": "2026-12-02",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-02T12:12:20.385Z",
+  "creado": "2026-12-02T12:23:36.190Z",
   "hilanderia": {
     "kgsOE": 13235.8,
     "kgsCarda": 9131,
@@ -246,7 +246,7 @@
     "revision": 23225,
     "corte": 17276,
     "calidad": 76.78,
-    "inventario": 39936,
+    "inventario": 13204,
     "novedades": [
       "Cibitex:",
       "04 horas de paro por falta de tela cruda.",
@@ -254,9 +254,10 @@
       "09 horas de paro por falta de tela sanforizada.",
       "Corte :",
       "01 horas de paro por Falla de instrumentacion.",
-      "01 horas de paro por Falla mecanica (",
+      "30 minutos de paro por Falla mecanica (se cambia teflon a la selladora)",
       "04 hora de paro por Falla operativa.  (",
-      "06 hora de paro por Falla electronica ("
+      "(Problema en rectiquetado, rollo proveniente del emporeo)",
+      "06 hora de paro por Falla electronica (Falla con el PLC ) continua la falla."
     ]
   }
 }
