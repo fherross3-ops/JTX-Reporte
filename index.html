@@ -525,8 +525,10 @@
             <div class="table-wrap" data-table="titulos"></div>
           </div>
           
+          <!-- BLOQUE 1: INACTIVOS -->
           <div class="subcard" style="border-left: 4px solid var(--accent-2);">
-            <h4>Puestos inactivos de la Open-End (Total por máquina)</h4>
+            <h4>1. Análisis de Puestos Inactivos (Estado Actual)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:12px">El "Inactivo" es una causa de paro que requiere análisis aparte por sus subcausas. Registre el total actual y su desglose.</p>
             <div class="grid tight">
               <label class="field"><span>Open-End 01</span><input type="number" step="any" id="inact_01"></label>
               <label class="field"><span>Open-End 02</span><input type="number" step="any" id="inact_02"></label>
@@ -537,7 +539,7 @@
             <div class="calc">Total Inactivos: <b id="inact_total">0</b> puestos de 1440 = <b id="inact_pct">0.0</b>%</div>
             
             <div style="margin-top:16px">
-              <h4>Análisis de causas de inactividad</h4>
+              <h4>Desglose de Subcausas (¿Por qué están inactivos?)</h4>
               <div class="table-wrap" data-table="inact_desglose"></div>
               <div class="calc" style="display:flex;justify-content:space-between;align-items:center">
                 <span>Suma del desglose: <b id="inact_desglose_total">0</b> puestos</span>
@@ -546,13 +548,13 @@
             </div>
           </div>
 
-          <!-- NUEVO BALANCE DE PARADOS -->
+          <!-- BLOQUE 2: BALANCE DE PARADOS -->
           <div class="subcard" style="border-left: 4px solid var(--danger); background: rgba(248, 113, 113, 0.02);">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
               <div>
-                <h4 style="margin:0; font-size:15px;">Balance Diario de Puestos Parados</h4>
+                <h4 style="margin:0; font-size:15px;">2. Balance Diario de Puestos Parados</h4>
                 <p style="font-size:12px;color:var(--muted);margin:4px 0 0; max-width:600px;">
-                  Ingresa los parados que tenías al inicio del día (o tráelos de ayer), registra los corregidos y el sistema calculará automáticamente el estado actual.
+                  Ingresa los parados de ayer, los reparados hoy, y el sistema calculará los que quedan hoy. La fila "Inactivos" se sincroniza automáticamente con el Bloque 1.
                 </p>
               </div>
               <button type="button" class="btn soft mini" id="btn-traer-ayer" style="background:#2e4052; border-color:#5bc8e8; color:#c9ecf8;">⬇️ Traer Parados de Ayer</button>
@@ -560,20 +562,20 @@
 
             <!-- Tabla A: Estado Inicial -->
             <div style="margin-bottom:16px;">
-              <h5 style="font-size:12px; text-transform:uppercase; color:#a3b4c6; margin-bottom:6px;">1. Estado Inicial (Parados al empezar el día)</h5>
+              <h5 style="font-size:12px; text-transform:uppercase; color:#a3b4c6; margin-bottom:6px;">A. Parados Ayer (Inicio del día)</h5>
               <div class="table-wrap" id="mat_ini"></div>
             </div>
 
             <!-- Tabla B: Corregidos -->
             <div style="margin-bottom:16px;">
-              <h5 style="font-size:12px; text-transform:uppercase; color:var(--ok); margin-bottom:6px;">2. Puestos Corregidos (Reparados Hoy)</h5>
+              <h5 style="font-size:12px; text-transform:uppercase; color:var(--ok); margin-bottom:6px;">B. Reparados Hoy (Vuelven a producir)</h5>
               <div class="table-wrap" id="mat_cor"></div>
             </div>
 
             <!-- Tabla C: Estado Final -->
             <div>
-              <h5 style="font-size:12px; text-transform:uppercase; color:var(--accent-2); margin-bottom:6px;">3. Estado Final (Parados al terminar el día)</h5>
-              <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">Calculado automáticamente como <b>Inicial - Corregidos</b>. Puedes editar esta tabla si hubo <i>nuevos paros</i> durante el día.</p>
+              <h5 style="font-size:12px; text-transform:uppercase; color:var(--accent-2); margin-bottom:6px;">C. Parados Hoy (Fin del día)</h5>
+              <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">Calculado automáticamente como <b>A - B</b>. La fila "Inactivos" se alimenta de las cajas superiores.</p>
               <div class="table-wrap" id="mat_fin"></div>
             </div>
           </div>
@@ -928,7 +930,7 @@ const TABLES = {
     { k:'uso', t:'Uso', type:'select', opts:['Urdido','Ventas','Trama'] }
   ]},
   inact_desglose: { minRows: 1, cols: [
-    { k:'causa', t:'Causa específica de Inactividad' },
+    { k:'causa', t:'Subcausa del Inactivo' },
     { k:'cantidad', t:'Cantidad', type:'number' }
   ]},
   unipacks: { minRows: 1, cols: [
@@ -1080,6 +1082,7 @@ const MATRIX_DEFAULTS = {
     { k:'fa',        t:'F.A.' }
   ],
   cor: [
+    { k:'inactivos', t:'Inactivos' }, // Agregado para que el balance de inactivos tenga su fila
     { k:'ajustefuga', t:'Ajuste-Fuga' },
     { k:'fuentes',    t:'Fuentes' },
     { k:'fugas',      t:'Fugas' },
@@ -1129,7 +1132,6 @@ function initMatrix(hostId, prefix) {
     tb.insertAdjacentHTML('beforeend', matrixRowHTML(prefix, row));
   });
 
-  // Evento para agregar fila
   host.querySelector('.add-matrix-row').addEventListener('click', (e) => {
     const p = e.target.dataset.prefix;
     const newKey = 'custom_' + Date.now();
@@ -1141,7 +1143,6 @@ function initMatrix(hostId, prefix) {
     recalcMatrix(p);
   });
 
-  // Eventos de entrada y eliminación en la tabla
   tb.addEventListener('click', e => {
     if (e.target.classList.contains('btn-del-matrix')) {
       const key = e.target.dataset.key;
@@ -1178,6 +1179,7 @@ function initMatrix(hostId, prefix) {
 function matrixRowHTML(prefix, row) {
   const isInactivos = row.k === 'inactivos';
   
+  // El nombre de la causa siempre es readonly, se define en el array, excepto si es custom
   const nameInput = isInactivos
     ? `<input type="text" value="${esc(row.t)}" readonly style="background:transparent;border:none;font-weight:bold;color:var(--accent-2);outline:none;cursor:not-allowed">`
     : `<input type="text" class="causa-name" data-k="${row.k}" value="${esc(row.t)}" list="lista-causas-${prefix}" placeholder="Escriba causa...">`;
@@ -1186,7 +1188,12 @@ function matrixRowHTML(prefix, row) {
   let h = `<tr data-key="${row.k}" class="${trClass}">`;
   h += `<td class="rowhead">${nameInput}</td>`;
   MAQUINAS.forEach(m => {
-    const ro = isInactivos ? 'readonly' : '';
+    // En la tabla de reparados, la fila de inactivos NO debe ser readonly, porque se puede calcular
+    let ro = '';
+    if (isInactivos && prefix === 'par_ini') ro = 'readonly'; // En "Ayer" se llena manual
+    if (isInactivos && prefix === 'par_fin') ro = 'readonly'; // En "Hoy" se llena automáticamente
+    // En "Reparados" (cor) sí se puede editar, o se puede calcular automáticamente.
+    
     h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" id="${prefix}_${row.k}_${m}" ${ro}></td>`;
   });
   h += `<td class="tot" id="${prefix}_tot_${row.k}">0</td>`;
@@ -1221,21 +1228,15 @@ function recalcMatrix(prefix){
   const g = $(`${prefix}_grand`);
   if (g) g.textContent = grand;
 
-  // Si cambia el inicial o el corregido, actualizar el final
+  // Lógica de balance cruzado
   if (prefix === 'par_ini' || prefix === 'cor') {
-    syncState('ini_a_fin');
-  }
-  if (prefix === 'par_fin') {
-    syncState('fin_a_ini');
-  }
-  if (prefix === 'cor') {
-    syncState('ini_a_fin');
+    syncState('calcular_fin');
   }
 }
 
 // Lógica de sincronización de matrices
 let isSyncing = false;
-function syncState(direction) {
+function syncState(action) {
   if (isSyncing) return;
   isSyncing = true;
 
@@ -1248,32 +1249,35 @@ function syncState(direction) {
     if (inp) inp.value = val === 0 ? '' : val;
   };
 
-  const keysIni = CURRENT_MATRIX_INI.map(r => r.k);
-  const keysCor = CURRENT_MATRIX_COR.map(r => r.k);
-  const keysFin = CURRENT_MATRIX_FIN.map(r => r.k);
-  const allKeys = Array.from(new Set([...keysIni, ...keysCor, ...keysFin]));
+  const allKeys = Array.from(new Set([...CURRENT_MATRIX_INI.map(r=>r.k), ...CURRENT_MATRIX_COR.map(r=>r.k), ...CURRENT_MATRIX_FIN.map(r=>r.k)]));
 
-  MAQUINAS.forEach(m => {
-    if (direction === 'ini_a_fin') {
+  if (action === 'calcular_fin') {
+    // Fin = Inicial - Corregido
+    MAQUINAS.forEach(m => {
       allKeys.forEach(k => {
         const vIni = getVal('par_ini', k, m);
         const vCor = getVal('cor', k, m);
         let vFin = vIni - vCor;
         if (vFin < 0) vFin = 0;
+        // Si es inactivos, vFin debe ser igual al total de inactivos del bloque 1
+        if (k === 'inactivos') {
+          const inactTop = Number($('inact_' + m).value) || 0;
+          vFin = inactTop; // Forzamos el valor desde arriba
+        }
         setVal('par_fin', k, m, vFin);
       });
-      recalcMatrixOnly('par_fin');
-    } else if (direction === 'fin_a_ini') {
-      allKeys.forEach(k => {
-        const vFin = getVal('par_fin', k, m);
-        const vCor = getVal('cor', k, m);
-        let vIni = vFin + vCor;
-        setVal('par_ini', k, m, vIni);
-      });
-      recalcMatrixOnly('par_ini');
-    }
-  });
-
+    });
+    // Si forzamos inactivos, actualizamos la tabla de corregidos para que A - B = C
+    MAQUINAS.forEach(m => {
+      const vIniInact = getVal('par_ini', 'inactivos', m);
+      const vFinInact = getVal('par_fin', 'inactivos', m);
+      const vCorInact = vIniInact - vFinInact;
+      setVal('cor', 'inactivos', m, vCorInact > 0 ? vCorInact : 0);
+    });
+    recalcMatrixOnly('par_fin');
+    recalcMatrixOnly('cor');
+  }
+  
   isSyncing = false;
 }
 
@@ -1355,7 +1359,7 @@ function updateCausasDatalists() {
   
   all.forEach(r => {
     (r.hilanderia?.parados_ini || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasIni.add(row.t); });
-    (r.hilanderia?.corregidos || []).forEach(row => { if (row.t) causasCor.add(row.t); });
+    (r.hilanderia?.corregidos || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasCor.add(row.t); });
     (r.hilanderia?.parados_fin || []).forEach(row => { if (row.t && row.t !== 'Inactivos') causasFin.add(row.t); });
   });
   
@@ -1380,15 +1384,15 @@ function recalcInactivos(){
     const v = el && el.value !== '' ? Number(el.value) || 0 : 0;
     total += v;
     
-    // Sincronizar con las matrices
-    const iniInput = $(`par_ini_inactivos_${m}`);
-    if (iniInput) iniInput.value = el && el.value !== '' ? el.value : '';
+    // Sincronizar con la tabla de parados finales (HOY)
     const finInput = $(`par_fin_inactivos_${m}`);
     if (finInput) finInput.value = el && el.value !== '' ? el.value : '';
   });
   $('inact_total').textContent = total;
   $('inact_pct').textContent = ((total / 1440) * 100).toFixed(1);
-  recalcMatrix('par_ini'); // Forzar recálculo para actualizar finales
+  
+  // Lanzar recálculo para ajustar la tabla de reparados
+  syncState('calcular_fin');
   recalcInactDesgloseTotal();
 }
 
@@ -1600,28 +1604,28 @@ function renderPanel(r, host){
     </div>`;
   html += '<h4>Títulos Open-End</h4>';
   html += simpleTable(['Open-End','Título','Kilos','Uso'], h.titulos, x => [x.maquina, x.titulo, x.kilos, x.uso]);
-  html += '<h4>Puestos inactivos de la Open-End</h4>';
+  
+  html += '<h4>1. Análisis de Puestos Inactivos</h4>';
   html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Open-End</th><th style="text-align:center">Puestos</th></tr></thead><tbody>';
   MAQUINAS.forEach((m, i) => {
     html += `<tr><td class="lh">Open-End ${m}</td><td class="num">${fmtNum((h.inactivos?.m || [])[i])}</td></tr>`;
   });
   html += `<tr class="totrow"><td>Total</td><td class="num">${inactTotal} de 1440 = ${inactPct}%</td></tr></tbody></table></div>`;
-  
-  html += '<h4>Análisis de causas de inactividad</h4>';
-  html += simpleTable(['Causa específica', 'Cantidad'], h.inactivos?.desglose, x => [x.causa, x.cantidad]);
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:#a3b4c6">Desglose de Subcausas de Inactividad</h5>';
+  html += simpleTable(['Subcausa', 'Cantidad'], h.inactivos?.desglose, x => [x.causa, x.cantidad]);
 
-  html += '<h4>Balance de Puestos Parados</h4>';
+  html += '<h4 style="margin-top:24px;">2. Balance de Puestos Parados</h4>';
   html += '<div class="kpis">';
   html += `<div class="kpi" style="border-color:var(--danger)"><span>Parados Ayer</span><b>${(h.parados_ini||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
-  html += `<div class="kpi" style="border-color:var(--ok)"><span>Corregidos Hoy</span><b>${(h.corregidos||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
+  html += `<div class="kpi" style="border-color:var(--ok)"><span>Reparados Hoy</span><b>${(h.corregidos||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
   html += `<div class="kpi" style="border-color:var(--accent-2)"><span>Parados Hoy</span><b>${(h.parados_fin||[]).reduce((s,r)=>s+MAQUINAS.reduce((x,m)=>x+(Number(r.m?.[m])||0),0),0)}</b></div>`;
   html += '</div>';
   
-  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--danger)">1. Parados al Iniciar el Día</h5>';
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--danger)">A. Parados al Iniciar el Día</h5>';
   html += matrixHTML(h.parados_ini);
-  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--ok)">2. Corregidos en el Día</h5>';
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--ok)">B. Reparados en el Día</h5>';
   html += matrixHTML(h.corregidos);
-  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--accent-2)">3. Parados al Finalizar el Día</h5>';
+  html += '<h5 style="margin:10px 0 4px; font-size:12px; color:var(--accent-2)">C. Parados al Finalizar el Día</h5>';
   html += matrixHTML(h.parados_fin);
 
   html += '</section>';
@@ -2098,13 +2102,16 @@ $('btn-traer-ayer').addEventListener('click', () => {
   if (confirm(`¿Copiar el estado de puestos parados del informe del ${fmtDate(ult.fecha)}?`)) {
     // Traemos el Estado Final de ayer y lo ponemos como Inicial de hoy
     fillMatrix('par_ini', ult.hilanderia?.parados_fin || ult.hilanderia?.parados_ini);
+    
+    // Sincronizar inactivos iniciales
     MAQUINAS.forEach((m, i) => {
       const val = (ult.hilanderia?.inactivos?.m || [])[i];
-      if (val) $(`inact_${m}`).value = val;
+      const iniInp = $(`par_ini_inactivos_${m}`);
+      if (iniInp) iniInp.value = val !== undefined ? val : '';
     });
-    recalcInactivos();
-    syncState('ini_a_fin');
-    toast('Datos copiados. Registre los corregidos de hoy.');
+    
+    recalcMatrix('par_ini');
+    toast('Datos copiados. Registre los reparados de hoy.');
   }
 });
 
@@ -2504,8 +2511,8 @@ const EJEMPLO = {
     inactivos: {
       m: [4, 50, 79, 52, 0],
       desglose: [
-        { causa: 'Ajustes', cantidad: '2' },
-        { causa: 'F.A.', cantidad: '2' }
+        { causa: 'Ajustes especiales', cantidad: '2' },
+        { causa: 'Falta de repuesto', cantidad: '2' }
       ]
     },
     parados_ini: [
