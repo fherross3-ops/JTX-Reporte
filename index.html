@@ -525,8 +525,10 @@
             <div class="table-wrap" data-table="titulos"></div>
           </div>
           
-          <div class="subcard">
-            <h4>Puestos inactivos de la Open-End (Total por máquina)</h4>
+          <!-- SECCIÓN 1: INACTIVOS -->
+          <div class="subcard" style="border-left: 4px solid var(--accent-2);">
+            <h4>1. Puestos Inactivos (Estado actual)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Ingrese el total de puestos inactivos por máquina y luego desglose las causas específicas.</p>
             <div class="grid tight">
               <label class="field"><span>Open-End 01</span><input type="number" step="any" id="inact_01"></label>
               <label class="field"><span>Open-End 02</span><input type="number" step="any" id="inact_02"></label>
@@ -538,7 +540,6 @@
             
             <div style="margin-top:16px">
               <h4>Análisis de causas de inactividad</h4>
-              <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Agregue las causas específicas que explican los puestos inactivos. El total debe coincidir con el "Total Inactivos" de arriba.</p>
               <div class="table-wrap" data-table="inact_desglose"></div>
               <div class="calc" style="display:flex;justify-content:space-between;align-items:center">
                 <span>Suma del desglose: <b id="inact_desglose_total">0</b> puestos</span>
@@ -547,19 +548,23 @@
             </div>
           </div>
 
-          <div class="subcard">
-            <div class="grid2">
+          <!-- SECCIÓN 2: PARADOS -->
+          <div class="subcard" style="border-left: 4px solid var(--danger);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <div>
-                <h4>Cantidad / causa — Puestos parados de la Open-End</h4>
-                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">La fila "Inactivos" se alimenta automáticamente del bloque superior. Agregue otras causas con el botón inferior.</p>
-                <div class="table-wrap" id="mat_par"></div>
+                <h4 style="margin:0">2. Puestos Parados (Estado actual)</h4>
+                <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">La fila "Inactivos" se llena automáticamente del punto 1. Agregue las demás causas de paro.</p>
               </div>
-              <div>
-                <h4>Cantidad / causa — Puestos corregidos de la Open-End</h4>
-                <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Puede agregar o eliminar causas según se requiera.</p>
-                <div class="table-wrap" id="mat_cor"></div>
-              </div>
+              <button type="button" class="btn soft mini" id="btn-traer-ayer">⬇️ Traer Parados de Ayer</button>
             </div>
+            <div class="table-wrap" id="mat_par"></div>
+          </div>
+
+          <!-- SECCIÓN 3: CORREGIDOS -->
+          <div class="subcard" style="border-left: 4px solid var(--ok);">
+            <h4>3. Puestos Corregidos (Actividad del día)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Registre los puestos que fueron reparados hoy. Indique la causa que se corrigió.</p>
+            <div class="table-wrap" id="mat_cor"></div>
           </div>
         </div>
       </div>
@@ -1058,7 +1063,7 @@ function recalcInactDesgloseTotal(){
    ========================================================================= */
 const MATRIX_DEFAULTS = {
   par: [
-    { k:'inactivos', t:'Inactivos' }, // Ya no es readonly en la UI
+    { k:'inactivos', t:'Inactivos' }, // Readonly, se alimenta del bloque superior
     { k:'ajustes',   t:'Ajustes' },
     { k:'fa',        t:'F.A.' }
   ],
@@ -1140,15 +1145,6 @@ function initMatrix(hostId, prefix) {
         const item = CURRENT_MATRIX_COR.find(r => r.k === key);
         if (item) item.t = newName;
       }
-    } else if (prefix === 'par' && e.target.matches('input[data-row="inactivos"]')) {
-      // Si editan la fila de inactivos en la matriz (no debería pasar si está readonly, pero por si acaso)
-      const m = e.target.dataset.col;
-      const val = e.target.value;
-      const topInput = $('inact_' + m);
-      if (topInput) {
-        topInput.value = val;
-        recalcInactivos();
-      }
     } else {
       recalcMatrix(prefix);
     }
@@ -1158,8 +1154,6 @@ function initMatrix(hostId, prefix) {
 function matrixRowHTML(prefix, row) {
   const isInactivos = row.k === 'inactivos';
   
-  // La fila de inactivos no permite editar el nombre, pero sí permite editar los números 
-  // (los cuales se sincronizan automáticamente con las cajas de arriba)
   const nameInput = isInactivos
     ? `<input type="text" value="${esc(row.t)}" readonly style="background:transparent;border:none;font-weight:bold;color:var(--accent-2);outline:none;cursor:not-allowed">`
     : `<input type="text" class="causa-name" data-k="${row.k}" value="${esc(row.t)}" list="lista-causas-${prefix}" placeholder="Escriba causa...">`;
@@ -1168,7 +1162,6 @@ function matrixRowHTML(prefix, row) {
   let h = `<tr data-key="${row.k}" class="${trClass}">`;
   h += `<td class="rowhead">${nameInput}</td>`;
   MAQUINAS.forEach(m => {
-    // Si es inactivos, el input está readonly para forzar a usar las cajas de arriba
     const ro = isInactivos ? 'readonly' : '';
     h += `<td><input type="number" step="any" class="mini matrix-input" data-row="${row.k}" data-col="${m}" id="${prefix}_${row.k}_${m}" ${ro}></td>`;
   });
@@ -1944,6 +1937,7 @@ function init(){
   const hoy = new Date();
   const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
   $('fecha').value = iso;
+  
   if (!loadAll().length){
     const semilla = Object.assign({}, EJEMPLO, { id: uid() });
     saveAll([semilla]);
@@ -1966,6 +1960,25 @@ document.querySelectorAll('.tab').forEach(tab => {
     if (tab.dataset.view === 'panel') refreshPanelSelect();
     if (tab.dataset.view === 'hist')  renderHistory();
   });
+});
+
+// BOTÓN: Traer parados de ayer
+$('btn-traer-ayer').addEventListener('click', () => {
+  const list = sortByFechaDesc(loadAll());
+  if (list.length === 0) {
+    toast('No hay informes anteriores', true);
+    return;
+  }
+  const ult = list[0];
+  if (confirm(`¿Copiar el estado de puestos parados del informe del ${fmtDate(ult.fecha)}?`)) {
+    fillMatrix('par', ult.hilanderia?.parados);
+    MAQUINAS.forEach((m, i) => {
+      const val = (ult.hilanderia?.inactivos?.m || [])[i];
+      if (val) $(`inact_${m}`).value = val;
+    });
+    recalcInactivos();
+    toast('Datos copiados. Edite los cambios del día.');
+  }
 });
 
 function buildSummaryRow(r) {
@@ -2361,20 +2374,21 @@ const EJEMPLO = {
       { maquina:'05', titulo:'Ne 16',  kilos:'540',  uso:'Ventas' }
     ],
     inactivos: {
-      m: [0, 64, 79, 52, 0],
+      m: [4, 64, 79, 52, 0],
       desglose: [
-        { causa: 'Fuentes de poder dañadas', cantidad: '150' },
-        { causa: 'Falta de repuesto mecánico', cantidad: '45' }
+        { causa: 'Ajustes', cantidad: '2' },
+        { causa: 'F.A.', cantidad: '2' }
       ]
     },
     parados: [
-      { k:'inactivos', t:'Inactivos', m: { '01':0,  '02':64, '03':79, '04':52, '05':0 } },
-      { k:'ajustes',   t:'Ajustes',   m: { '01':8,  '02':8,  '03':5,  '04':21, '05':3 } },
+      { k:'inactivos', t:'Inactivos', m: { '01':4,  '02':64, '03':79, '04':52, '05':0 } },
+      { k:'ajustes',   t:'Ajustes',   m: { '01':0,  '02':8,  '03':5,  '04':21, '05':3 } },
       { k:'fa',        t:'F.A.',      m: { '01':0,  '02':64, '03':79, '04':52, '05':0 } },
-      { k:'custom_1',  t:'Falta de personal', m: { '01':2, '02':0, '03':0, '04':0, '05':0 } }
+      { k:'manguera',  t:'Manguera',  m: { '01':1, '02':0, '03':0, '04':0, '05':0 } },
+      { k:'fuga',      t:'Fuga de aire', m: { '01':1, '02':0, '03':0, '04':0, '05':0 } }
     ],
     corregidos: [
-      { k:'ajustefuga', t:'Ajuste-Fuga', m: { '02':7 } },
+      { k:'ajustefuga', t:'Ajuste-Fuga', m: { '02':7, '01':2 } },
       { k:'fuentes',    t:'Fuentes',     m: { '02':9 } },
       { k:'fugas',      t:'Fugas',       m: { '04':30 } },
       { k:'amortig',    t:'Amortig/Fuga', m: { '01':8 } }
@@ -2423,7 +2437,7 @@ const EJEMPLO = {
       rows: [
         { engomadora:'01', estilo:'', lote:'', mh:'', mph:'', obs:'Sin material' },
         { engomadora:'02', estilo:'Mulberry', lote:'301184', mh:'14', mph:'14', obs:'En proceso cadena Nro. 3' },
-        { engomadora:'02', estilo:'Fashion', lote:'412186', mh:'', mph:'', obs:'En el Creel cargado — Stand By' }
+        { engomadora:'02', estilo:'Fashion', lote:'412186', mh:'', mph:'', obs:'En espera de Stand By' }
       ],
       porEngomar: [
         { estilo:'Amazonas XIII', lote:'1039', mh:'18', mph:'18' },
