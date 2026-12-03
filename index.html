@@ -1,373 +1,2397 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reporte Diario de Planta</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Reporte Diario de Planta — Formulario</title>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
 <style>
-  :root {
-    --bg-main: #0d1117; --bg-panel: #161b22; --bg-input: #010409;
-    --border: #30363d; --text-main: #c9d1d9; --text-muted: #8b949e;
-    --accent: #58a6ff; --accent-hover: #79c0ff; --success: #238636;
-    --danger: #da3633; --header-bg: #1a3a5c;
+  :root{
+    --bg:#0f141a; --bg-2:#131a22; --card:#1a222c; --card-2:#202a36;
+    --ink:#e8eef4; --muted:#8b9aad; --line:#2a3644; --line-2:#354252;
+    --accent:#5bc8e8; --accent-2:#7ddaf2; --input-bg:#131a22;
+    --danger:#f87171; --danger-bg:#3d1a1a; --ok:#34d399;
+    --radius:10px; --shadow:0 2px 6px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.25);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); padding: 20px; line-height: 1.5; }
-  
-  /* Header & Nav */
-  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-  header h1 { color: var(--accent); font-size: 22px; }
-  header .subtitle { color: var(--text-muted); font-size: 13px; }
-  .top-actions { display: flex; gap: 10px; }
-  
-  /* Buttons */
-  button { cursor: pointer; font-family: inherit; border: none; border-radius: 6px; font-weight: 600; transition: all 0.2s; }
-  .btn { padding: 8px 16px; font-size: 13px; }
-  .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-hover); }
-  .btn-success { background: var(--success); color: #fff; } .btn-success:hover { background: #2ea043; }
-  .btn-danger { background: var(--danger); color: #fff; } .btn-danger:hover { background: #f85149; }
-  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); } .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-  
-  /* Layout */
-  .section { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
-  .section-title { color: var(--accent); font-size: 16px; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  
-  .form-group { display: flex; flex-direction: column; gap: 5px; }
-  .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-  input, select, textarea { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 13px; width: 100%; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(88,166,255,0.15); }
-  textarea { resize: vertical; min-height: 60px; }
+  html{ color-scheme: dark; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0}
+  input,select,textarea,button{font-family:inherit;font-size:14px;color:var(--ink)}
+  input,select,textarea{
+    background:var(--input-bg); border:1px solid var(--line-2);
+    border-radius:7px; padding:8px 10px; transition:.15s;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--accent-2);
+    box-shadow:0 0 0 3px rgba(125,218,242,.18);
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button{
+    filter: invert(.85) brightness(1.1); cursor:pointer;
+  }
+  input:-webkit-autofill{
+    -webkit-box-shadow:0 0 0 100px var(--input-bg) inset;
+    -webkit-text-fill-color:var(--ink);
+  }
+  .topbar{
+    background:linear-gradient(135deg,#0a1a26,#0d2f42 60%,#0b4a63);
+    color:#fff; padding:12px 18px;
+    display:flex; flex-wrap:wrap; gap:12px;
+    align-items:center; justify-content:space-between;
+    border-bottom:1px solid #12455c;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(91,200,232,.18);
+    border:1px solid rgba(125,218,242,.4);
+    font-weight:800;font-size:13px;letter-spacing:.5px;color:var(--accent-2);
+  }
+  .brand h1{font-size:18px;font-weight:700;color:#e8f4fb}
+  .brand p{margin:2px 0 0;font-size:12px;color:#8fb6cc}
+  .topbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    border:1px solid transparent;border-radius:8px;
+    padding:8px 14px;cursor:pointer;
+    font-weight:600;font-size:13.5px;
+    transition:.15s;white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:#f59e0b;color:#1b1200}
+  .btn.primary:hover{background:#fbbf24}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#e8f4fb;border-color:rgba(125,218,242,.3)}
+  .btn.ghost:hover{background:rgba(125,218,242,.15)}
+  .btn.soft{background:#26343f;color:#cfe3f0;border-color:#35485a}
+  .btn.soft:hover{background:#2e4052}
+  .btn.mini{padding:5px 10px;font-size:12px;border-radius:6px}
+  .btn.danger{background:var(--danger-bg);color:var(--danger);border-color:#5b2323}
+  .btn.danger:hover{background:#4d2020}
+  .btn-mini{
+    margin-top:8px;background:#1e2c3a;
+    border:1px dashed #3d5a75;color:#9ed4ea;
+    border-radius:7px;padding:6px 12px;
+    cursor:pointer;font-weight:600;font-size:12.5px;transition:.15s;
+  }
+  .btn-mini:hover{background:#26384a;border-color:#5bc8e8;color:#c9ecf8}
+  .tabs{
+    display:flex;gap:4px;padding:0 14px;
+    background:var(--card);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;overflow-x:auto;
+  }
+  .tab{
+    background:none;border:none;padding:13px 18px;cursor:pointer;
+    color:var(--muted);font-weight:600;font-size:14px;
+    border-bottom:3px solid transparent;white-space:nowrap;transition:.15s;
+  }
+  .tab:hover{color:var(--accent)}
+  .tab.active{color:var(--accent-2);border-bottom-color:var(--accent-2)}
+  .badge{
+    display:inline-block;background:#1a3a4a;color:var(--accent-2);
+    border-radius:20px;padding:1px 8px;
+    font-size:11.5px;margin-left:5px;font-weight:700;
+  }
+  main{padding:16px;max-width:1240px;margin:0 auto}
+  .view{display:none}
+  .view.active{display:block}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    margin-bottom:14px;overflow:hidden;
+  }
+  .card-head{
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    background:var(--card-2);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;flex-wrap:wrap;
+  }
+  .card-head h3{
+    font-size:13px;text-transform:uppercase;letter-spacing:.7px;
+    color:var(--accent-2);font-weight:700;
+  }
+  .card-head .hint{font-size:12px;color:var(--muted);font-weight:500}
+  .card-body{padding:14px 16px}
+  .subcard{
+    border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;margin-bottom:12px;background:var(--bg-2);
+  }
+  .subcard:last-child{margin-bottom:0}
+  .subcard h4{
+    font-size:13px;color:var(--accent);
+    margin-bottom:10px;letter-spacing:.3px;font-weight:700;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .grid.tight{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field>span{font-size:12px;font-weight:600;color:#a3b4c6;letter-spacing:.3px}
+  .field input,.field select,.field textarea{width:100%}
+  .field textarea{resize:vertical;min-height:72px;line-height:1.5}
+  .calc{
+    margin-top:10px;background:#0e2a3a;border:1px solid #1f4b63;
+    border-radius:7px;padding:8px 12px;font-size:13px;color:#9ed4ea;
+  }
+  .calc b{font-size:15px;color:var(--accent-2)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.dyn{width:100%;border-collapse:collapse;min-width:460px}
+  table.dyn th{
+    text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;
+    color:#9aabbd;background:#1e2a36;padding:8px 10px;
+    border-bottom:1px solid var(--line-2);font-weight:700;
+  }
+  table.dyn td{padding:5px 6px;border-bottom:1px solid #232f3c;vertical-align:middle}
+  table.dyn input,table.dyn select{width:100%;padding:7px 9px;font-size:13px;border-radius:6px}
+  .col-del{width:38px;text-align:center}
+  .del{
+    border:none;background:var(--danger-bg);color:var(--danger);
+    border-radius:6px;width:26px;height:26px;
+    cursor:pointer;font-weight:700;line-height:1;font-size:11px;transition:.15s;
+  }
+  .del:hover{background:#4d2020;color:#fca5a5}
+  table.matrix{width:100%;border-collapse:collapse;min-width:420px}
+  table.matrix th{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;
+    color:#9aabbd;background:#1e2a36;padding:7px 5px;
+    border-bottom:1px solid var(--line-2);text-align:center;
+  }
+  table.matrix th:first-child{text-align:left;min-width:120px}
+  table.matrix td{border-bottom:1px solid #232f3c;padding:5px 5px;text-align:center}
+  table.matrix td.rowhead{text-align:left;font-weight:600;color:#c1d2e2;font-size:13px}
+  table.matrix input.mini{
+    width:64px;text-align:center;border:1px solid var(--line-2);
+    border-radius:6px;padding:6px 4px;background:var(--input-bg);font-size:13px;
+  }
+  table.matrix td.tot{font-weight:700;background:#16232e;color:var(--accent-2);font-size:13px}
+  table.matrix tr.totrow td{
+    background:#1a3d52;font-weight:700;color:var(--accent-2);
+    border-top:1px solid #1f4b63;font-size:13px;
+  }
+  .panel-toolbar{
+    display:flex;gap:10px;flex-wrap:wrap;
+    align-items:center;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:12px 16px;
+    margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .panel-toolbar .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .panel-toolbar select{
+    border:1px solid var(--line-2);border-radius:7px;
+    padding:7px 10px;background:var(--input-bg);
+    min-width:230px;font-size:13.5px;
+  }
+  .filename-hint{
+    font-size:11.5px;color:var(--muted);
+    font-family:ui-monospace,Consolas,monospace;
+    background:#0e1a24;border:1px dashed #2a3644;
+    border-radius:6px;padding:4px 9px;word-break:break-all;
+  }
+  .filename-hint b{color:var(--accent-2);font-weight:600}
+  .report{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .rep-head{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;padding:16px 22px;
+    background:linear-gradient(135deg,#0a1a26,#0d2f42 70%,#0b4a63);
+    color:#fff;
+  }
+  .rep-kicker{font-size:11px;letter-spacing:2px;color:#8fb6cc;font-weight:700}
+  .rep-head h2{font-size:19px;margin-top:3px;color:#e8f4fb}
+  .rep-date{
+    background:rgba(91,200,232,.18);
+    border:1px solid rgba(125,218,242,.45);
+    padding:7px 14px;border-radius:8px;
+    font-weight:700;font-size:14px;color:var(--accent-2);
+  }
+  .rep-sec{padding:16px 22px;border-bottom:1px solid var(--line)}
+  .rep-sec:last-child{border-bottom:none}
+  .rep-sec h3{
+    font-size:13px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--accent-2);margin-bottom:12px;padding-bottom:8px;
+    border-bottom:2px solid #1a4559;
+  }
+  .rep-sec h4{font-size:13px;color:#a3b4c6;margin:14px 0 8px;font-weight:700}
+  .rep-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+  .rep-table-wrap table.rep{margin-bottom:0}
+  table.rep{width:100%;border-collapse:collapse;font-size:13px;min-width:400px}
+  table.rep th{
+    background:#1e2a36;color:#9aabbd;
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;
+    padding:8px 10px;border-bottom:1px solid var(--line-2);text-align:left;
+  }
+  table.rep td{padding:7px 10px;border-bottom:1px solid #232f3c;color:#d6e0eb}
+  table.rep td.num{text-align:center;font-variant-numeric:tabular-nums}
+  table.rep td.lh{font-weight:600;color:#c1d2e2}
+  table.rep td.tot{font-weight:700;background:#16232e;color:var(--accent-2)}
+  table.rep tr.totrow td{
+    background:#1a3d52;font-weight:700;color:var(--accent-2);
+    border-top:1px solid #1f4b63;
+  }
+  .kpis{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px;margin-bottom:10px;
+  }
+  .kpi{
+    border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;background:var(--bg-2);
+  }
+  .kpi span{
+    display:block;font-size:11px;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--muted);margin-bottom:2px;
+  }
+  .kpi b{font-size:18px;color:var(--accent-2);font-variant-numeric:tabular-nums;line-height:1.2}
+  .novedades{margin:0;padding-left:22px}
+  .novedades li{margin-bottom:6px;color:#d6e0eb;font-size:13.5px;line-height:1.5}
+  .empty{
+    color:var(--muted);text-align:center;padding:40px 20px;
+    font-style:italic;font-size:13.5px;
+  }
+  .hist-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.hist th{
+    background:#1e2a36;color:#9aabbd;
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;
+    padding:11px 12px;text-align:left;border-bottom:1px solid var(--line-2);
+  }
+  table.hist td{padding:11px 12px;border-bottom:1px solid #232f3c;vertical-align:middle}
+  table.hist tr:hover td{background:#202c39}
+  table.hist td.acts{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    display:inline-block;background:#1a3a4a;color:var(--accent-2);
+    border-radius:6px;padding:3px 9px;font-size:12.5px;
+    font-weight:700;white-space:nowrap;
+  }
+  #toast{
+    position:fixed;bottom:22px;right:22px;
+    background:#0e2433;color:#e8f4fb;
+    border:1px solid var(--accent);
+    padding:12px 18px;border-radius:9px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    opacity:0;transform:translateY(12px);
+    transition:.25s;pointer-events:none;z-index:100;
+    font-weight:600;font-size:13.5px;max-width:calc(100vw - 44px);
+  }
+  #toast.show{opacity:1;transform:translateY(0)}
+  #toast.err{background:#3d1a1a;border-color:#5b2323;color:#fca5a5}
+  #modal-share{
+    position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  #modal-share.show{display:flex}
+  .modal-card{
+    background:var(--card);border:1px solid var(--line-2);
+    border-radius:14px;padding:26px 24px;
+    max-width:420px;width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;
+  }
+  .modal-card h3{font-size:18px;color:var(--accent-2);margin-bottom:8px}
+  .modal-card p{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.5}
+  .modal-card .modal-actions{display:flex;flex-direction:column;gap:10px}
+  .modal-card .btn{padding:14px 18px;font-size:15px;width:100%}
+  .modal-card .btn.ghost{background:#26343f;color:#cfe3f0;border-color:#35485a}
+  .modal-card .btn.ghost:hover{background:#2e4052}
+  @media (max-width:480px){
+    .modal-card{padding:22px 18px}
+    .modal-card h3{font-size:16px}
+  }
+  @media (max-width:760px){
+    body{font-size:14.5px}
+    .brand h1{font-size:16px}
+    .brand p{font-size:11px}
+    .topbar{padding:10px 12px;gap:10px}
+    .topbar-actions{width:100%;justify-content:stretch}
+    .topbar-actions .btn{flex:1;text-align:center;padding:10px 6px;font-size:13px}
+    .btn{padding:9px 14px}
+    .tabs{padding:0 8px}
+    .tab{padding:14px 14px;font-size:14px}
+    main{padding:10px}
+    .grid, .grid.tight{grid-template-columns:1fr;gap:10px}
+    .grid2{grid-template-columns:1fr;gap:12px}
+    .card-body{padding:12px}
+    .subcard{padding:11px 12px}
+    .card-head{padding:10px 12px}
+    .panel-toolbar{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+    .panel-toolbar .grp{width:100%}
+    .panel-toolbar select{width:100%;min-width:0;font-size:14px}
+    .panel-toolbar .btn{flex:1}
+    .filename-hint{font-size:11px;text-align:center}
+    .rep-head{padding:14px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+    .rep-head h2{font-size:17px}
+    .rep-date{align-self:flex-end;font-size:13px}
+    .rep-sec{padding:14px 16px}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+    .kpi{padding:9px 12px}
+    .kpi span{font-size:10.5px}
+    .kpi b{font-size:17px}
+    .field>span{font-size:12.5px}
+    .field input,.field select,.field textarea{font-size:16px;padding:10px 12px}
+    .field textarea{min-height:88px}
+    table.dyn input,table.dyn select{font-size:15px;padding:8px 10px}
+    table.matrix input.mini{font-size:15px;padding:7px 3px;width:52px}
+    table.hist td.acts{flex-direction:column}
+    table.hist td.acts .btn{width:100%}
+    .del{width:30px;height:30px;font-size:13px}
+    .btn-mini{padding:8px 12px;font-size:13px}
+    .novedades li{font-size:14px}
+    .rep-kicker{font-size:10.5px}
+    .rep-sec h3{font-size:12px}
+    .rep-sec h4{font-size:12.5px}
+    #toast{bottom:14px;right:14px;left:14px;max-width:none;text-align:center}
+  }
+  @media (max-width:420px){
+    .kpis{grid-template-columns:1fr}
+    table.matrix input.mini{width:46px}
+    .brand p{display:none}
+  }
 
-  /* Tables (Open-End) */
-  .table-container { overflow-x: auto; margin-bottom: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: var(--header-bg); color: #fff; padding: 8px 6px; text-align: center; font-weight: 600; border: 1px solid var(--border); }
-  th:first-child { text-align: left; min-width: 130px; }
-  td { padding: 4px 3px; text-align: center; border: 1px solid var(--border); }
-  td:first-child { text-align: left; padding-left: 8px; font-weight: 500; color: #e6edf3; position: relative; }
-  td input[type="number"] { width: 100%; max-width: 50px; padding: 4px; text-align: center; border: 1px solid transparent; background: transparent; }
-  td input[type="number"]:focus { border-color: var(--accent); background: var(--bg-input); }
-  .total-cell { font-weight: 700; color: var(--accent); background: rgba(88,166,255,0.05); }
-  tfoot td { background: var(--header-bg); color: #fff; font-weight: 700; padding: 8px; }
+  /* Resaltado en vivo de "operativo/operativa" en las novedades */
+  .hl-wrap{position:relative;width:100%;display:block}
+  .hl-wrap textarea{
+    position:relative;z-index:2;width:100%;
+    background:transparent !important;
+    color:transparent !important;
+    caret-color:var(--ink) !important;
+  }
+  .hl-wrap textarea::placeholder{color:var(--muted);opacity:1}
+  .hl-wrap textarea::selection{background:rgba(91,200,232,.35);color:transparent}
+  .hl-wrap .hl-back{
+    position:absolute;inset:0;z-index:1;
+    padding:8px 10px;border:1px solid transparent;border-radius:7px;
+    background:var(--input-bg);color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.5;
+    white-space:pre-wrap;overflow-wrap:break-word;
+    overflow:auto;pointer-events:none;
+  }
+  .hl-op{color:var(--ok);font-weight:800}
+  @media (max-width:760px){
+    .hl-wrap .hl-back{font-size:16px;padding:10px 12px}
+  }
 
-  /* Row Actions */
-  .row-actions { display: inline-flex; gap: 4px; margin-left: 8px; opacity: 0; transition: opacity 0.15s; }
-  tr:hover .row-actions { opacity: 1; }
-  .btn-icon { background: none; border: none; color: var(--text-muted); font-size: 12px; padding: 2px 4px; border-radius: 3px; }
-  .btn-icon:hover { background: var(--border); }
-  .btn-icon.edit:hover { color: var(--accent); }
-  .btn-icon.delete:hover { color: var(--danger); }
-  .edit-input { background: var(--bg-input); border: 1px solid var(--accent); color: #fff; padding: 3px 6px; border-radius: 4px; font-size: 13px; width: 120px; }
+  /* Verde negrita para la palabra resaltada en panel / PDF */
+  .palabra-verde-negrita {
+    color: #15803d !important;
+    font-weight: 700 !important;
+  }
 
-  .btn-add { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; background: var(--success); color: #fff; font-size: 12px; margin-top: 5px; }
-  .btn-add:hover { background: #2ea043; }
+  /* === ESTILOS PARA CAUSAS DINÁMICAS === */
+  .btn-add-causa{
+    margin-top:10px;background:#238636;color:#fff;
+    border:1px solid #2ea043;border-radius:7px;
+    padding:7px 14px;cursor:pointer;font-weight:600;font-size:12.5px;
+    transition:.15s;display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn-add-causa:hover{background:#2ea043}
+  .row-actions{display:inline-flex;gap:4px;margin-left:8px;opacity:0;transition:opacity .15s}
+  table.matrix tr:hover .row-actions{opacity:1}
+  .btn-icon-action{
+    background:none;border:none;cursor:pointer;font-size:12px;
+    padding:2px 5px;border-radius:4px;color:#8b9aad;transition:.15s;
+  }
+  .btn-icon-action:hover{background:#30363d}
+  .btn-icon-action.edit:hover{color:#5bc8e8}
+  .btn-icon-action.delete:hover{color:#f87171}
+  .input-edit-causa{
+    background:#0f141a;border:1px solid #5bc8e8;color:#e8eef4;
+    padding:3px 6px;border-radius:4px;font-size:13px;width:120px;outline:none;
+  }
 
-  /* Modal */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; }
-  .modal-overlay.active { display: flex; }
-  .modal-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; max-width: 380px; width: 90%; text-align: center; }
-  .modal-box p { margin-bottom: 18px; }
-  .modal-btns { display: flex; gap: 10px; justify-content: center; }
+  @media print{
+    @page{ size:A4 portrait; margin:10mm; }
+    html, body{
+      color-scheme: light !important;
+      forced-color-adjust: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+    body{ font-size: 11px !important; }
+    .topbar, .tabs, .panel-toolbar, #toast, #modal-share,
+    #view-form, #view-hist { display:none !important; }
+    main{ padding:0 !important; max-width:100% !important; }
+    #view-panel{ display:block !important; background: #ffffff !important; }
+    #panel-body{ padding:0 !important; background: #ffffff !important; }
+    .report{
+      box-shadow:none !important;
+      border:1px solid #bbb !important;
+      border-radius:0 !important;
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+    .rep-head{
+      background:linear-gradient(135deg,#0a1a26,#0d2f42 70%,#0b4a63) !important;
+      color:#fff !important; padding:10px 14px !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .rep-head h2, .rep-head .rep-kicker{ color:#fff !important; }
+    .rep-date{
+      background:rgba(91,200,232,.25) !important;
+      color:#fff !important; border:1px solid #5bc8e8 !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .rep-sec, .rep-sec *{ color:#111 !important; background: #ffffff !important; }
+    .rep-sec h3{ color:#0b4a63 !important; border-bottom:2px solid #cfe6f1 !important; }
+    .rep-sec h4{ color:#334 !important; }
+    .rep-sec{ page-break-inside:auto; padding:10px 14px !important; }
+    .rep-sec h3, .rep-sec h4{ page-break-after: avoid; }
+    .rep-table-wrap{ overflow:visible !important; }
+    table.rep{ min-width:0 !important; background: #ffffff !important; }
+    table.rep th{
+      background:#eef4f8 !important; color:#333 !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    table.rep td{ border-bottom:1px solid #ddd !important; color:#111 !important; background: #ffffff !important; }
+    table.rep td.lh{ color:#222 !important; }
+    table.rep td.tot{
+      background:#e8f1f6 !important; color:#0b4a63 !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    table.rep tr.totrow td{
+      background:#dbe9f2 !important; color:#0b4a63 !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .kpis{ page-break-inside:avoid; }
+    .kpi{ background:#f5f8fb !important; border:1px solid #ccc !important; }
+    .kpi span{ color:#556 !important; }
+    .kpi b{ color:#0b4a63 !important; }
+    .novedades li{ color:#333 !important; }
+    .empty{ color:#888 !important; }
 
-  /* Toast */
-  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--success); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; opacity: 0; transform: translateY(10px); transition: all 0.3s; z-index: 2000; }
-  .toast.show { opacity: 1; transform: translateY(0); }
-  .toast.error { background: var(--danger); }
+    /* Forzar verde también en impresión */
+    .rep-sec .palabra-verde-negrita,
+    .novedades .palabra-verde-negrita,
+    .palabra-verde-negrita{
+      color:#15803d !important;
+      font-weight:700 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
 
-  @media (max-width: 900px) { .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; } }
+    /* Evitar que un bloque se corte a la mitad entre páginas del PDF */
+    .kpi,
+    table.rep tr,
+    .novedades li{
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    table.rep{ page-break-inside: auto !important; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <h1>Reporte Diario de Planta</h1>
-    <div class="subtitle">Hilandería · Procesos Húmedos · Tejeduría · Acabado</div>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">RP</div>
+    <div>
+      <h1>Reporte Diario de Planta</h1>
+      <p>Hilandería · Procesos Húmedos · Tejeduría · Acabado</p>
+    </div>
   </div>
-  <div class="top-actions">
-    <button class="btn btn-outline" onclick="limpiarFormulario()">Limpiar</button>
-    <button class="btn btn-success" onclick="guardarInforme()">Guardar Informe</button>
-    <button class="btn btn-primary" onclick="exportarCSV()">Exportar CSV</button>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="btn-ejemplo" type="button">Informe adjunto</button>
+    <button class="btn ghost" id="btn-limpiar" type="button">Limpiar</button>
+    <button class="btn primary" id="btn-guardar" type="button">Guardar</button>
   </div>
 </header>
 
-<!-- DATOS GENERALES & HILANDERÍA -->
-<div class="section">
-  <div class="section-title">Datos generales & Hilandería</div>
-  <div class="grid-4" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Fecha del informe</label><input type="date" id="fechaInforme"></div>
-    <div class="form-group"><label>Responsable / Turno</label><input type="text" placeholder="Ej: Juan Pérez - Turno A"></div>
-    <div class="form-group"><label>Kgs producidos Open-End</label><input type="number" step="0.01"></div>
-    <div class="form-group"><label>Kgs producidos Carda</label><input type="number" step="0.01"></div>
-  </div>
-  <div class="form-group" style="margin-bottom: 15px;">
-    <label>Títulos Open-End</label>
-    <textarea placeholder="Detalle de títulos producidos..."></textarea>
-  </div>
+<nav class="tabs">
+  <button class="tab active" data-view="form" type="button">Formulario</button>
+  <button class="tab" data-view="panel" type="button">Panel</button>
+  <button class="tab" data-view="hist" type="button">Histórico <span class="badge" id="hist-count">0</span></button>
+</nav>
 
-  <h3 style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">Puestos inactivos de la Open-End</h3>
-  <div class="grid-5">
-    <div class="form-group"><label>Open-End 01</label><input type="number"></div>
-    <div class="form-group"><label>Open-End 02</label><input type="number"></div>
-    <div class="form-group"><label>Open-End 03</label><input type="number"></div>
-    <div class="form-group"><label>Open-End 04</label><input type="number"></div>
-    <div class="form-group"><label>Open-End 05</label><input type="number"></div>
-  </div>
-</div>
+<main>
 
-<!-- OPEN-END: TABLAS DINÁMICAS -->
-<div class="grid-2">
-  <div class="section">
-    <div class="section-title">Cantidad / causa — Puestos parados</div>
-    <div class="table-container">
-      <table id="tableParados">
-        <thead><tr><th>CAUSA</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>TOTAL</th></tr></thead>
-        <tbody id="bodyParados"></tbody>
-        <tfoot><tr id="footParados"><td>Total</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tfoot>
-      </table>
+  <section class="view active" id="view-form">
+    <form id="report-form" autocomplete="off" onsubmit="return false;">
+      <div class="card">
+        <div class="card-head"><h3>Datos generales</h3></div>
+        <div class="card-body">
+          <div class="grid">
+            <label class="field"><span>Fecha del informe</span><input type="date" id="fecha"></label>
+            <label class="field"><span>Responsable / Turno (opcional)</span><input type="text" id="responsable" placeholder="Ej. Turno 1 — J. Pérez"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Hilandería</h3>
+          <span class="hint">Producción, títulos y estado Open-End</span>
+        </div>
+        <div class="card-body">
+          <div class="grid tight" style="margin-bottom:14px">
+            <label class="field"><span>Kgs producidos en Open-End</span><input type="number" step="any" id="h_kgs_oe"></label>
+            <label class="field"><span>Kgs producidos en Carda</span><input type="number" step="any" id="h_kgs_carda"></label>
+          </div>
+          <div class="subcard">
+            <h4>Títulos Open-End</h4>
+            <div class="table-wrap" data-table="titulos"></div>
+          </div>
+          <div class="subcard">
+            <h4>Puestos inactivos de la Open-End</h4>
+            <div class="grid tight">
+              <label class="field"><span>Open-End 01</span><input type="number" step="any" id="inact_01"></label>
+              <label class="field"><span>Open-End 02</span><input type="number" step="any" id="inact_02"></label>
+              <label class="field"><span>Open-End 03</span><input type="number" step="any" id="inact_03"></label>
+              <label class="field"><span>Open-End 04</span><input type="number" step="any" id="inact_04"></label>
+              <label class="field"><span>Open-End 05</span><input type="number" step="any" id="inact_05"></label>
+            </div>
+            <div style="margin-top:12px">
+              <label class="field"><span>Causa</span><input type="text" id="inact_causa" placeholder="Ej. Fuentes de poder 195 puestos"></label>
+            </div>
+            <div class="calc">Total: <b id="inact_total">0</b> puestos de 1440 = <b id="inact_pct">0.0</b>%</div>
+          </div>
+          <div class="subcard">
+            <div class="grid2">
+              <div>
+                <h4>Cantidad / causa — Puestos parados de la Open-End</h4>
+                <div class="table-wrap" id="mat_par"></div>
+              </div>
+              <div>
+                <h4>Cantidad / causa — Puestos corregidos de la Open-End</h4>
+                <div class="table-wrap" id="mat_cor"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Novedades de planta</h3><span class="hint">Una novedad por línea</span></div>
+        <div class="card-body">
+          <label class="field">
+            <span>Detalle de novedades</span>
+            <textarea id="novedades_planta" rows="4" placeholder="1.- Parada la Recuperadora de Cinta...&#10;2.- CL-R en espera de repuestos..."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Procesos húmedos</h3>
+          <span class="hint">Urdido · Teñido · Reurdido · Engomado</span>
+        </div>
+        <div class="card-body">
+          <div class="subcard">
+            <h4>Inventario de Unipacks en Urdido</h4>
+            <div class="table-wrap" data-table="unipacks"></div>
+          </div>
+          <div class="subcard">
+            <h4>Urdido</h4>
+            <div class="table-wrap" data-table="urdido"></div>
+          </div>
+          <div class="subcard">
+            <h4>Teñido</h4>
+            <div class="table-wrap" data-table="tenido"></div>
+          </div>
+          <div class="subcard">
+            <h4>Reurdido</h4>
+            <div class="table-wrap" data-table="reurdido"></div>
+          </div>
+          <div class="subcard">
+            <h4>Engomado</h4>
+            <div class="grid tight" style="margin-bottom:12px">
+              <label class="field"><span>Metros engomados del día anterior</span><input type="number" step="any" id="eng_metros"></label>
+            </div>
+            <h4 style="margin-top:16px">Registro diario de metros engomados</h4>
+            <div class="table-wrap" data-table="eng_dias"></div>
+            <div class="calc">Total registrado: <b id="eng_dias_total">0</b> m</div>
+            <h4 style="margin-top:16px">Detalle de engomadoras</h4>
+            <div class="table-wrap" data-table="engomado"></div>
+            <h4 style="margin-top:16px">Pendientes por engomar</h4>
+            <div class="table-wrap" data-table="porengomar"></div>
+          </div>
+          <div class="subcard">
+            <h4>Novedades de engomado</h4>
+            <label class="field">
+              <span>Una novedad por línea</span>
+              <textarea id="novedades_engomado" rows="3" placeholder="1.- No hay existencia de PVA en planta..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Tejeduría</h3></div>
+        <div class="card-body">
+          <div class="grid tight" style="margin-bottom:14px">
+            <label class="field"><span>Metros tejidos del día anterior</span><input type="number" step="any" id="t_metros"></label>
+            <label class="field"><span>Promedio Rot / hora</span><input type="number" step="any" id="t_rot"></label>
+            <label class="field"><span>Telares cargados</span><input type="number" step="any" id="t_cargados"></label>
+            <label class="field"><span>Telares operativos</span><input type="number" step="any" id="t_operativos"></label>
+            <label class="field"><span>Telares parados</span><input type="number" step="any" id="t_parados"></label>
+            <label class="field"><span>Cadenas en inventario</span><input type="number" step="any" id="t_cadenas"></label>
+          </div>
+          <div class="subcard">
+            <h4>Causas de telares parados</h4>
+            <div class="grid tight">
+              <label class="field"><span>Mecánica</span><input type="number" step="any" id="c_mecanica"></label>
+              <label class="field"><span>Electrónica</span><input type="number" step="any" id="c_electronica"></label>
+              <label class="field"><span>Eléctrica</span><input type="number" step="any" id="c_electrica"></label>
+              <label class="field"><span>Montaje</span><input type="number" step="any" id="c_montaje"></label>
+              <label class="field"><span>Repuesto</span><input type="number" step="any" id="c_repuesto"></label>
+            </div>
+            <div style="margin-top:12px">
+              <label class="field"><span>Telares afectados por repuesto</span><input type="text" id="c_repuesto_telares" placeholder="Ej. 5, 47, 73, 33, 108, 43"></label>
+            </div>
+          </div>
+          <div class="subcard">
+            <h4>Otros paros</h4>
+            <div class="grid tight">
+              <label class="field"><span>Presión de aire</span><input type="number" step="any" id="o_presion"></label>
+              <label class="field"><span>Orden superior</span><input type="number" step="any" id="o_orden"></label>
+              <label class="field"><span>Falta de urdimbre</span><input type="number" step="any" id="o_urdimbre"></label>
+              <label class="field"><span>Calidad</span><input type="number" step="any" id="o_calidad"></label>
+              <label class="field"><span>E.C.U.</span><input type="number" step="any" id="o_ecu"></label>
+              <label class="field"><span>Falta de trama</span><input type="number" step="any" id="o_trama"></label>
+              <label class="field"><span>Otros</span><input type="number" step="any" id="o_otros"></label>
+            </div>
+            <div style="margin-top:12px">
+              <label class="field"><span>Detalle falta de urdimbre</span><input type="text" id="o_urdimbre_det" placeholder="Ej. Amazonas (4), Indigo Oscuro (1)"></label>
+            </div>
+            <div style="margin-top:12px">
+              <label class="field"><span>Detalle Otros</span><input type="text" id="o_otros_det" placeholder="Ej. Ausentismo: 3 telares"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Planta de acabado</h3></div>
+        <div class="card-body">
+          <div class="grid tight" style="margin-bottom:14px">
+            <label class="field"><span>Sanforizado (m)</span><input type="number" step="any" id="a_sanforizado"></label>
+            <label class="field"><span>Revisión (m)</span><input type="number" step="any" id="a_revision"></label>
+            <label class="field"><span>Corte (m)</span><input type="number" step="any" id="a_corte"></label>
+            <label class="field"><span>General valor 1ª calidad (%)</span><input type="number" step="any" id="a_calidad"></label>
+            <label class="field"><span>Inventario tela cruda — Noria (m)</span><input type="number" step="any" id="a_inventario"></label>
+          </div>
+          <label class="field">
+            <span>Novedades de acabado (una por línea)</span>
+            <textarea id="novedades_acabado" rows="3" placeholder="1.- Cibitex, 1 hora de paro por cambio de título...&#10;2.- Corte, 7 horas de paro por falta de tela revisada."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-bottom:28px;flex-wrap:wrap">
+        <button class="btn soft" type="button" id="btn-limpiar-2">Limpiar</button>
+        <button class="btn primary" type="button" id="btn-guardar-2">Guardar informe</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="view" id="view-panel">
+    <div class="panel-toolbar">
+      <div class="grp">
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px">
+          <span style="white-space:nowrap;font-size:12.5px">Informe:</span>
+          <select id="panel-select"></select>
+        </label>
+      </div>
+      <div class="grp">
+        <button class="btn soft mini" type="button" id="btn-panel-cargar">Cargar en formulario</button>
+        <button class="btn soft mini" type="button" id="btn-panel-csv">Exportar CSV</button>
+        <button class="btn soft mini" type="button" id="btn-panel-pdf">Descargar PDF</button>
+        <button class="btn soft mini" type="button" id="btn-panel-print">Imprimir / PDF</button>
+        <button class="btn danger mini" type="button" id="btn-panel-borrar">Eliminar</button>
+      </div>
     </div>
-    <button class="btn-add" onclick="addRow('parados')">➕ Agregar causa</button>
-  </div>
+    <div class="filename-hint" id="filename-hint" style="margin-bottom:14px;display:none"></div>
+    <div id="panel-body"></div>
+  </section>
 
-  <div class="section">
-    <div class="section-title">Cantidad / causa — Puestos corregidos</div>
-    <div class="table-container">
-      <table id="tableCorregidos">
-        <thead><tr><th>CAUSA</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>TOTAL</th></tr></thead>
-        <tbody id="bodyCorregidos"></tbody>
-        <tfoot><tr id="footCorregidos"><td>Total</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tfoot>
-      </table>
+  <section class="view" id="view-hist">
+    <div class="panel-toolbar">
+      <div class="grp"><strong style="font-size:14px">Informes guardados</strong></div>
+      <div class="grp">
+        <button class="btn soft mini" type="button" id="btn-hist-sync">⟳ Sincronizar</button>
+        <button class="btn soft mini" type="button" id="btn-hist-resumen">Exportar resumen CSV</button>
+        <button class="btn soft mini" type="button" id="btn-hist-todo">Exportar todo (detallado)</button>
+      </div>
     </div>
-    <button class="btn-add" onclick="addRow('corregidos')">➕ Agregar causa</button>
-  </div>
-</div>
+    <div class="card">
+      <div class="hist-wrap">
+        <table class="hist" id="hist-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Kgs Open-End</th>
+              <th>Metros tejidos</th>
+              <th>1ª calidad</th>
+              <th>Telares parados</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<!-- NOVEDADES DE PLANTA -->
-<div class="section">
-  <div class="section-title">Novedades de planta</div>
-  <div class="grid-2">
-    <div class="form-group"><label>Una novedad por línea</label><textarea placeholder="Escriba las novedades..."></textarea></div>
-    <div class="form-group"><label>Detalle de novedades</label><textarea placeholder="Detalles adicionales..."></textarea></div>
-  </div>
-</div>
+</main>
 
-<!-- PROCESOS HÚMEDOS -->
-<div class="section">
-  <div class="section-title">Procesos húmedos (Urdido · Teñido · Reurdido · Engomado)</div>
-  <div class="grid-4" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Urdido</label><textarea placeholder="Estado / Metros"></textarea></div>
-    <div class="form-group"><label>Teñido</label><textarea placeholder="Estado / Lotes"></textarea></div>
-    <div class="form-group"><label>Reurdido</label><textarea placeholder="Estado / Metros"></textarea></div>
-    <div class="form-group"><label>Engomado</label><textarea placeholder="Estado / Metros"></textarea></div>
-  </div>
-  <div class="grid-3">
-    <div class="form-group"><label>Metros engomados día anterior</label><input type="number"></div>
-    <div class="form-group"><label>Pendientes por engomar</label><input type="number"></div>
-    <div class="form-group"><label>Novedades de engomado</label><input type="text"></div>
-  </div>
-</div>
-
-<!-- TEJEDURÍA -->
-<div class="section">
-  <div class="section-title">Tejeduría</div>
-  <div class="grid-4" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Metros tejidos día anterior</label><input type="number"></div>
-    <div class="form-group"><label>Promedio Rot / hora</label><input type="number" step="0.01"></div>
-    <div class="form-group"><label>Telares cargados</label><input type="number"></div>
-    <div class="form-group"><label>Telares operativos</label><input type="number"></div>
-  </div>
-  <div class="grid-3" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Telares parados</label><input type="number"></div>
-    <div class="form-group"><label>Cadenas en inventario</label><input type="number"></div>
-  </div>
-
-  <h3 style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">Causas de telares parados</h3>
-  <div class="grid-4" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Mecánica</label><input type="number"></div>
-    <div class="form-group"><label>Electrónica</label><input type="number"></div>
-    <div class="form-group"><label>Eléctrica</label><input type="number"></div>
-    <div class="form-group"><label>Montaje</label><input type="number"></div>
-  </div>
-  <div class="grid-3" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Repuesto</label><input type="number"></div>
-    <div class="form-group"><label>Telares afectados por repuesto</label><input type="number"></div>
-  </div>
-
-  <h3 style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">Otros paros</h3>
-  <div class="grid-4">
-    <div class="form-group"><label>Presión de aire</label><input type="number"></div>
-    <div class="form-group"><label>Orden superior</label><input type="number"></div>
-    <div class="form-group"><label>Falta de urdimbre</label><input type="number"></div>
-    <div class="form-group"><label>Calidad</label><input type="number"></div>
-  </div>
-  <div class="grid-3" style="margin-top: 10px;">
-    <div class="form-group"><label>E.C.U.</label><input type="number"></div>
-    <div class="form-group"><label>Falta de trama</label><input type="number"></div>
-    <div class="form-group"><label>Otros</label><input type="number"></div>
-  </div>
-  <div class="grid-2" style="margin-top: 10px;">
-    <div class="form-group"><label>Detalle falta de urdimbre</label><textarea></textarea></div>
-    <div class="form-group"><label>Detalle Otros</label><textarea></textarea></div>
-  </div>
-</div>
-
-<!-- PLANTA DE ACABADO -->
-<div class="section">
-  <div class="section-title">Planta de acabado</div>
-  <div class="grid-4" style="margin-bottom: 15px;">
-    <div class="form-group"><label>Sanforizado (m)</label><input type="number"></div>
-    <div class="form-group"><label>Revisión (m)</label><input type="number"></div>
-    <div class="form-group"><label>Corte (m)</label><input type="number"></div>
-    <div class="form-group"><label>1ª calidad (%)</label><input type="number" step="0.01"></div>
-  </div>
-  <div class="grid-2">
-    <div class="form-group"><label>Inventario tela cruda — Noria (m)</label><input type="number"></div>
-    <div class="form-group"><label>Novedades de acabado</label><textarea></textarea></div>
-  </div>
-</div>
-
-<!-- MODAL ELIMINAR -->
-<div class="modal-overlay" id="modalDelete">
-  <div class="modal-box">
-    <p>¿Eliminar la causa <strong id="modalCauseName"></strong>?</p>
-    <div class="modal-btns">
-      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-danger" id="btnConfirmDel">Eliminar</button>
+<div id="modal-share" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3>✅ Informe guardado</h3>
+    <p>¿Quieres descargar el PDF del reporte?</p>
+    <div class="modal-actions">
+      <button class="btn primary" id="modal-btn-pdf" type="button">📥 Descargar PDF</button>
+      <button class="btn soft" id="modal-btn-print" type="button">🖨️ Guardar como PDF (Imprimir)</button>
+      <button class="btn ghost" id="modal-btn-cerrar" type="button">Cerrar</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="toast"></div>
 
 <script>
-// ============================================================
-//  LÓGICA DE TABLAS DINÁMICAS (OPEN-END)
-// ============================================================
-const initialData = {
-  parados: [
-    { name: 'Inactivos', values: [0,0,0,0,0] },
-    { name: 'Ajustes', values: [0,0,0,0,0] },
-    { name: 'F.A.', values: [0,0,0,0,0] }
-  ],
-  corregidos: [
-    { name: 'Ajuste-Fuga', values: [0,0,0,0,0] },
-    { name: 'Fuentes', values: [0,0,0,0,0] },
-    { name: 'Fugas', values: [0,0,0,0,0] },
-    { name: 'Amortig/Fuga', values: [0,0,0,0,0] }
-  ]
+/* =========================================================================
+   1. UTILIDADES
+   ========================================================================= */
+const $  = id => document.getElementById(id);
+const val = id => ($(id) ? $(id).value.trim() : '');
+const num = id => { const v = val(id); return v === '' ? '' : Number(v); };
+const nz  = v => (v === '' || v === null || v === undefined) ? '' : v;
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDate(iso){
+  if(!iso) return '—';
+  const p = String(iso).split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+}
+function fmtNum(v){
+  if(v === '' || v === null || v === undefined) return '—';
+  const n = Number(v);
+  if(isNaN(n)) return esc(v);
+  return n.toLocaleString('es-MX');
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function toast(msg, isErr){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', !!isErr);
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('show'), 3000);
+}
+function lines(id){
+  return val(id).split('\n').map(s => s.replace(/^\s*\d+[\.\-]\s*/,'').trim()).filter(Boolean);
+}
+
+/* =========================================================================
+   1.2. RESALTADO EN VIVO: operativo / operativa (todas las variantes)
+   ========================================================================= */
+function renderHighlighted(text){
+  const esc = String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const withZ = esc.endsWith('\n') ? esc + '\u200b' : esc;
+  return withZ.replace(/\boperativ[oa]s?\b/gi, m => `<span class="hl-op">${m}</span>`);
+}
+function setupHighlight(id){
+  const ta = $(id);
+  if (!ta || ta._hlReady) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'hl-wrap';
+  ta.parentNode.insertBefore(wrap, ta);
+  const back = document.createElement('div');
+  back.className = 'hl-back';
+  back.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(back);
+  wrap.appendChild(ta);
+  const update = () => {
+    back.innerHTML = renderHighlighted(ta.value);
+    back.scrollTop = ta.scrollTop;
+    back.scrollLeft = ta.scrollLeft;
+  };
+  ta.addEventListener('input', update);
+  ta.addEventListener('scroll', () => {
+    back.scrollTop = ta.scrollTop;
+    back.scrollLeft = ta.scrollLeft;
+  });
+  ta._hlReady  = true;
+  ta._updateHL = update;
+  update();
+}
+function refreshHighlights(){
+  ['novedades_planta','novedades_engomado','novedades_acabado'].forEach(id => {
+    const ta = $(id);
+    if (ta && ta._updateHL) ta._updateHL();
+  });
+}
+
+/* =========================================================================
+   1.3. RESALTADO EN CONTENEDOR (panel / PDF / impresión)
+   ========================================================================= */
+function resaltarPalabraEnContenedor(contenedor, palabra) {
+  if (!palabra || !contenedor) return;
+  const base = String(palabra).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`\\b(${base}[oa]s?)\\b`, 'gi');
+
+  const walker = document.createTreeWalker(contenedor, NodeFilter.SHOW_TEXT, null, false);
+  const nodosTexto = [];
+  let nodo;
+  while ((nodo = walker.nextNode())) {
+    regex.lastIndex = 0;
+    if (regex.test(nodo.nodeValue)) nodosTexto.push(nodo);
+  }
+  nodosTexto.forEach(textNode => {
+    const spanTemp = document.createElement('span');
+    regex.lastIndex = 0;
+    spanTemp.innerHTML = textNode.nodeValue.replace(
+      regex,
+      '<span class="palabra-verde-negrita" style="color:#15803d !important;font-weight:700 !important;">$1</span>'
+    );
+    textNode.parentNode.replaceChild(spanTemp, textNode);
+  });
+}
+function blindarVerde(scope){
+  if (!scope) return;
+  scope.querySelectorAll('.palabra-verde-negrita').forEach(el => {
+    el.style.setProperty('color', '#15803d', 'important');
+    el.style.setProperty('font-weight', '700', 'important');
+  });
+}
+
+/* =========================================================================
+   1.1. NOMBRES DE ARCHIVO
+   ========================================================================= */
+function todayISO(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function sanitizeFilename(s){
+  return String(s || '').trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\-]+/g, '_').replace(/_+/g, '_')
+    .replace(/^_|_$/g, '').substring(0, 40);
+}
+function fileBaseName(r){
+  const fecha = (r && r.fecha) ? r.fecha : 'sin_fecha';
+  const resp  = sanitizeFilename(r && r.responsable);
+  return resp ? `reporte_planta_${fecha}_${resp}` : `reporte_planta_${fecha}`;
+}
+function dateRangeFromList(list){
+  const fechas = (list || []).map(r => r.fecha).filter(Boolean).sort();
+  if (!fechas.length) return { desde: 'sin_fecha', hasta: 'sin_fecha', single: true };
+  return { desde: fechas[0], hasta: fechas[fechas.length - 1], single: fechas[0] === fechas[fechas.length - 1] };
+}
+function aggregateBaseName(prefix, list){
+  const { desde, hasta, single } = dateRangeFromList(list);
+  return single
+    ? `reporte_planta_${prefix}_${desde}`
+    : `reporte_planta_${prefix}_${desde}_a_${hasta}`;
+}
+function updateFilenameHint(){
+  const hint = $('filename-hint');
+  if (!hint) return;
+  const r = getById($('panel-select').value);
+  if (!r){ hint.style.display = 'none'; return; }
+  const base = fileBaseName(r);
+  hint.style.display = 'block';
+  hint.innerHTML = `Nombre de archivo al exportar: <b>${esc(base)}.csv</b> / <b>${esc(base)}.pdf</b>`;
+}
+
+/* =========================================================================
+   2. DEFINICIÓN DE TABLAS DINÁMICAS
+   ========================================================================= */
+const TABLES = {
+  titulos: { minRows: 1, cols: [
+    { k:'maquina', t:'Open-End' },
+    { k:'titulo',  t:'Título' },
+    { k:'kilos',   t:'Kilos', type:'number' },
+    { k:'uso', t:'Uso', type:'select', opts:['Urdido','Ventas','Trama'] }
+  ]},
+  unipacks: { minRows: 1, cols: [
+    { k:'titulo', t:'Título' }, { k:'unipacks', t:'Unipacks', type:'number' },
+    { k:'openend', t:'Open-End' }
+  ]},
+  urdido: { minRows: 1, cols: [
+    { k:'urdidora', t:'Urdidora' }, { k:'estilo', t:'Estilo' },
+    { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+  ]},
+  tenido: { minRows: 1, cols: [
+    { k:'tren', t:'Tren' }, { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
+    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }, { k:'obs', t:'Observación' }
+  ]},
+  reurdido: { minRows: 1, cols: [
+    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
+    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+  ]},
+  eng_dias: { minRows: 1, cols: [
+    { k:'fecha',  t:'Fecha',            type:'date'   },
+    { k:'dia',    t:'Día'                              },
+    { k:'metros', t:'Metros Engomados', type:'number'  }
+  ]},
+  engomado: { minRows: 1, cols: [
+    { k:'engomadora', t:'Engomadora' }, { k:'estilo', t:'Estilo' },
+    { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' },
+    { k:'obs', t:'Observación' }
+  ]},
+  porengomar: { minRows: 1, cols: [
+    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
+    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+  ]}
 };
 
-let data = {
-  parados: JSON.parse(JSON.stringify(initialData.parados)),
-  corregidos: JSON.parse(JSON.stringify(initialData.corregidos))
-};
+// === CAUSAS DINÁMICAS (ahora mutables) ===
+let PARADOS_ROWS = [
+  { k:'inactivos', t:'Inactivos' },
+  { k:'ajustes',   t:'Ajustes'   },
+  { k:'fa',        t:'F.A.'      }
+];
+let CORREGIDOS_ROWS = [
+  { k:'ajustefuga', t:'Ajuste-Fuga'  },
+  { k:'fuentes',    t:'Fuentes'      },
+  { k:'fugas',      t:'Fugas'        },
+  { k:'amortig',    t:'Amortig/Fuga' }
+];
+const MAQUINAS = ['01','02','03','04','05'];
 
-function render(type) {
-  const tbody = document.getElementById(type === 'parados' ? 'bodyParados' : 'bodyCorregidos');
-  tbody.innerHTML = '';
-  data[type].forEach((row, idx) => {
-    const tr = document.createElement('tr');
-    let tdName = document.createElement('td');
-    tdName.innerHTML = `<span class="cause-name">${row.name}</span>
-      <span class="row-actions">
-        <button class="btn-icon edit" title="Editar" onclick="startEdit('${type}', ${idx}, this)">✎</button>
-        <button class="btn-icon delete" title="Eliminar" onclick="confirmDelete('${type}', ${idx})">✕</button>
-      </span>`;
-    tr.appendChild(tdName);
-    for (let c = 0; c < 5; c++) {
-      let td = document.createElement('td');
-      let inp = document.createElement('input');
-      inp.type = 'number'; inp.min = '0'; inp.value = row.values[c] || 0;
-      inp.addEventListener('input', (e) => { data[type][idx].values[c] = parseInt(e.target.value)||0; updateTotals(type); });
-      td.appendChild(inp); tr.appendChild(td);
+/* =========================================================================
+   3. TABLAS DINÁMICAS
+   ========================================================================= */
+function rowHTML(cfg, r){
+  r = r || {};
+  let h = '<tr>';
+  cfg.cols.forEach(c => {
+    const v = r[c.k] ?? '';
+    if (c.type === 'select'){
+      const opts = c.opts.map(o =>
+        `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(o)}</option>`
+      ).join('');
+      h += `<td><select data-k="${c.k}">${opts}</select></td>`;
+    } else {
+      const step = c.type === 'number' ? ' step="any"' : '';
+      h += `<td><input type="${c.type || 'text'}" data-k="${c.k}" value="${esc(v)}"${step}></td>`;
     }
-    let tdTot = document.createElement('td'); tdTot.className = 'total-cell';
-    tdTot.textContent = row.values.reduce((a,b)=>a+(parseInt(b)||0),0);
-    tr.appendChild(tdTot); tbody.appendChild(tr);
   });
-  updateTotals(type);
+  h += '<td class="col-del"><button type="button" class="del" title="Eliminar fila">✕</button></td></tr>';
+  return h;
 }
-
-function updateTotals(type) {
-  const tbody = document.getElementById(type === 'parados' ? 'bodyParados' : 'bodyCorregidos');
-  const rows = tbody.querySelectorAll('tr');
-  const colTotals = [0,0,0,0,0]; let grandTotal = 0;
-  rows.forEach(tr => {
-    const inps = tr.querySelectorAll('input[type="number"]'); let rowSum = 0;
-    inps.forEach((inp, c) => { const v = parseInt(inp.value)||0; colTotals[c]+=v; rowSum+=v; });
-    tr.querySelector('.total-cell').textContent = rowSum; grandTotal += rowSum;
+function initTable(key, rows){
+  const host = document.querySelector(`[data-table="${key}"]`);
+  if (!host) return;
+  const cfg = TABLES[key];
+  const head = cfg.cols.map(c => `<th>${c.t}</th>`).join('');
+  host.innerHTML =
+    `<table class="dyn"><thead><tr>${head}<th class="col-del"></th></tr></thead><tbody></tbody></table>
+     <button type="button" class="btn-mini add-row">+ Agregar fila</button>`;
+  const tb = host.querySelector('tbody');
+  const seed = (rows && rows.length) ? rows : [{}];
+  seed.forEach(r => tb.insertAdjacentHTML('beforeend', rowHTML(cfg, r)));
+  host.querySelector('.add-row').addEventListener('click', () => {
+    tb.insertAdjacentHTML('beforeend', rowHTML(cfg, {}));
   });
-  const foot = document.getElementById(type === 'parados' ? 'footParados' : 'footCorregidos');
-  const tds = foot.querySelectorAll('td');
-  colTotals.forEach((v,c)=>{ tds[c+1].textContent = v; }); tds[6].textContent = grandTotal;
+  tb.addEventListener('click', e => {
+    if (e.target.classList.contains('del')){
+      if (tb.querySelectorAll('tr').length > 1) e.target.closest('tr').remove();
+      else toast('Debe quedar al menos una fila', true);
+    }
+  });
+}
+function setTable(key, rows){
+  const host = document.querySelector(`[data-table="${key}"]`);
+  if (!host) return;
+  const tb = host.querySelector('tbody');
+  tb.innerHTML = '';
+  const cfg = TABLES[key];
+  const seed = (rows && rows.length) ? rows : [{}];
+  seed.forEach(r => tb.insertAdjacentHTML('beforeend', rowHTML(cfg, r)));
+}
+function readTable(key){
+  const host = document.querySelector(`[data-table="${key}"] tbody`);
+  if (!host) return [];
+  return [...host.querySelectorAll('tr')].map(tr => {
+    const o = {};
+    tr.querySelectorAll('[data-k]').forEach(inp => { o[inp.dataset.k] = inp.value.trim(); });
+    return o;
+  }).filter(o => Object.values(o).some(x => x !== ''));
 }
 
-let addCounter = 0;
-function addRow(type) {
-  const name = prompt('Nombre de la nueva causa:', `Causa ${++addCounter}`);
-  if (name && name.trim()) { data[type].push({ name: name.trim(), values: [0,0,0,0,0] }); render(type); showToast(`Causa "${name.trim()}" agregada`); }
+/* =========================================================================
+   3.1. AUTO-RELLENO DE DÍA Y TOTAL PARA eng_dias
+   ========================================================================= */
+const NOMBRES_DIA = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+function setupEngDiasListeners(){
+  const host = document.querySelector('[data-table="eng_dias"] tbody');
+  if (!host) return;
+  host.addEventListener('input', e => {
+    if (e.target.matches('input[data-k="fecha"]')){
+      const tr = e.target.closest('tr');
+      const diaInput = tr ? tr.querySelector('input[data-k="dia"]') : null;
+      if (diaInput){
+        if (e.target.value){
+          const d = new Date(e.target.value + 'T12:00:00');
+          if (!isNaN(d.getTime())) diaInput.value = NOMBRES_DIA[d.getDay()];
+        } else {
+          diaInput.value = '';
+        }
+      }
+    }
+    recalcEngDiasTotal();
+  });
+}
+function recalcEngDiasTotal(){
+  const host = document.querySelector('[data-table="eng_dias"] tbody');
+  if (!host) return;
+  let total = 0;
+  host.querySelectorAll('input[data-k="metros"]').forEach(inp => {
+    total += inp.value !== '' ? Number(inp.value) || 0 : 0;
+  });
+  const el = $('eng_dias_total');
+  if (el) el.textContent = total.toLocaleString('es-MX');
 }
 
-function startEdit(type, idx, btn) {
-  const tr = btn.closest('tr'); const nameSpan = tr.querySelector('.cause-name'); const actions = tr.querySelector('.row-actions');
-  const currentName = data[type][idx].name; actions.style.display = 'none';
-  const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'edit-input'; inp.value = currentName;
-  nameSpan.replaceWith(inp); inp.focus(); inp.select();
-  const finish = () => { const newName = inp.value.trim(); if(newName && newName !== currentName) { data[type][idx].name = newName; showToast(`Causa renombrada a "${newName}"`); } render(type); };
-  inp.addEventListener('blur', finish); inp.addEventListener('keydown', e => { if(e.key==='Enter') inp.blur(); if(e.key==='Escape') { inp.value=currentName; inp.blur(); } });
+/* =========================================================================
+   4. MATRICES (CON CAUSAS DINÁMICAS)
+   ========================================================================= */
+function buildMatrix(hostId, defs, prefix){
+  const host = $(hostId);
+  let h = '<table class="matrix"><thead><tr><th>Causa</th>';
+  MAQUINAS.forEach(m => h += `<th>${m}</th>`);
+  h += '<th>Total</th><th style="width:80px"></th></tr></thead><tbody>';
+  defs.forEach((d, idx) => {
+    h += `<tr data-idx="${idx}"><td class="rowhead">
+      <span class="cause-name">${d.t}</span>
+      <span class="row-actions">
+        <button type="button" class="btn-icon-action edit" title="Editar" onclick="editarCausa('${prefix}', ${idx}, this)">✎</button>
+        <button type="button" class="btn-icon-action delete" title="Eliminar" onclick="eliminarCausa('${prefix}', ${idx})">✕</button>
+      </span>
+    </td>`;
+    MAQUINAS.forEach(m => {
+      h += `<td><input type="number" step="any" class="mini"
+              id="${prefix}_${d.k}_${m}" data-row="${d.k}" data-col="${m}"></td>`;
+    });
+    h += `<td class="tot" id="${prefix}_tot_${d.k}">0</td><td></td></tr>`;
+  });
+  h += '<tr class="totrow"><td class="rowhead">Total</td>';
+  MAQUINAS.forEach(m => h += `<td class="tot" id="${prefix}_col_${m}">0</td>`);
+  h += `<td class="tot" id="${prefix}_grand">0</td><td></td></tr></tbody></table>`;
+  h += `<button type="button" class="btn-add-causa" onclick="agregarCausa('${prefix}')">➕ Agregar causa</button>`;
+  host.innerHTML = h;
+  host.addEventListener('input', () => recalcMatrix(prefix, defs));
+}
+function recalcMatrix(prefix, defs){
+  const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
+  let grand = 0;
+  defs.forEach(d => {
+    let rowTot = 0;
+    MAQUINAS.forEach(m => {
+      const el = $(`${prefix}_${d.k}_${m}`);
+      const n = el && el.value !== '' ? Number(el.value) || 0 : 0;
+      rowTot += n; colTot[m] += n;
+    });
+    const cell = $(`${prefix}_tot_${d.k}`);
+    if (cell) cell.textContent = rowTot;
+    grand += rowTot;
+  });
+  MAQUINAS.forEach(m => {
+    const c = $(`${prefix}_col_${m}`);
+    if (c) c.textContent = colTot[m];
+  });
+  const g = $(`${prefix}_grand`);
+  if (g) g.textContent = grand;
+}
+function readMatrix(prefix, defs){
+  const o = {};
+  defs.forEach(d => {
+    o[d.k] = {};
+    MAQUINAS.forEach(m => {
+      const el = $(`${prefix}_${d.k}_${m}`);
+      const v = el ? el.value.trim() : '';
+      o[d.k][m] = v === '' ? '' : Number(v);
+    });
+  });
+  return o;
+}
+function setMatrix(prefix, defs, data){
+  defs.forEach(d => {
+    MAQUINAS.forEach(m => {
+      const el = $(`${prefix}_${d.k}_${m}`);
+      if (!el) return;
+      const v = data && data[d.k] ? data[d.k][m] : '';
+      el.value = (v === '' || v === undefined || v === null) ? '' : v;
+    });
+  });
+  recalcMatrix(prefix, defs);
 }
 
-let pendingDelete = null;
-function confirmDelete(type, idx) { pendingDelete = {type, idx}; document.getElementById('modalCauseName').textContent = data[type][idx].name; document.getElementById('modalDelete').classList.add('active'); }
-document.getElementById('btnConfirmDel').addEventListener('click', () => {
-  if(pendingDelete) { const {type, idx} = pendingDelete; const name = data[type][idx].name; data[type].splice(idx,1); render(type); showToast(`Causa "${name}" eliminada`, 'error'); pendingDelete=null; } closeModal();
-});
-function closeModal() { document.getElementById('modalDelete').classList.remove('active'); pendingDelete=null; }
-document.getElementById('modalDelete').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
-
-// ============================================================
-//  UTILIDADES DEL FORMULARIO
-// ============================================================
-function showToast(msg, type='success') {
-  const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show' + (type==='error'?' error':'');
-  setTimeout(()=>{ t.className='toast'; }, 2500);
-}
-
-function guardarInforme() {
-  // Aquí iría la lógica para guardar en LocalStorage o enviar a servidor
-  showToast('✅ Informe guardado exitosamente');
-}
-
-function limpiarFormulario() {
-  if(confirm('¿Estás seguro de limpiar todos los campos del formulario?')) {
-    document.querySelectorAll('input, textarea').forEach(el => el.value = '');
-    data = { parados: JSON.parse(JSON.stringify(initialData.parados)), corregidos: JSON.parse(JSON.stringify(initialData.corregidos)) };
-    render('parados'); render('corregidos');
-    showToast('Formulario limpiado', 'error');
+/* =========================================================================
+   4.1. FUNCIONES PARA CAUSAS DINÁMICAS
+   ========================================================================= */
+let causaCounter = 0;
+function agregarCausa(prefix){
+  const nombre = prompt('Nombre de la nueva causa:');
+  if (!nombre || !nombre.trim()) return;
+  causaCounter++;
+  const nuevaCausa = {
+    k: `causa_${causaCounter}_${Date.now()}`,
+    t: nombre.trim()
+  };
+  if (prefix === 'par') {
+    PARADOS_ROWS.push(nuevaCausa);
+    buildMatrix('mat_par', PARADOS_ROWS, 'par');
+    toast(`Causa "${nombre.trim()}" agregada a Puestos parados`);
+  } else if (prefix === 'cor') {
+    CORREGIDOS_ROWS.push(nuevaCausa);
+    buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
+    toast(`Causa "${nombre.trim()}" agregada a Puestos corregidos`);
   }
 }
 
-function exportarCSV() {
-  let csv = "Sección,Campo,Valor\n";
-  document.querySelectorAll('.section').forEach(sec => {
-    const title = sec.querySelector('.section-title')?.innerText || 'General';
-    sec.querySelectorAll('input, textarea').forEach(inp => {
-      if(inp.value) csv += `"${title}","${inp.previousElementSibling?.innerText || 'Sin etiqueta'}","${inp.value}"\n`;
-    });
+function editarCausa(prefix, idx, btn){
+  const defs = prefix === 'par' ? PARADOS_ROWS : CORREGIDOS_ROWS;
+  const tr = btn.closest('tr');
+  const nameSpan = tr.querySelector('.cause-name');
+  const actions = tr.querySelector('.row-actions');
+  const currentName = defs[idx].t;
+  
+  actions.style.display = 'none';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'input-edit-causa';
+  input.value = currentName;
+  nameSpan.replaceWith(input);
+  input.focus();
+  input.select();
+  
+  const finishEdit = () => {
+    const newName = input.value.trim();
+    if (newName && newName !== currentName) {
+      defs[idx].t = newName;
+      toast(`Causa renombrada a "${newName}"`);
+    }
+    const hostId = prefix === 'par' ? 'mat_par' : 'mat_cor';
+    buildMatrix(hostId, defs, prefix);
+    // Restaurar valores después de reconstruir
+    setTimeout(() => {
+      const data = readMatrix(prefix, defs);
+      setMatrix(prefix, defs, data);
+    }, 10);
+  };
+  
+  input.addEventListener('blur', finishEdit);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') input.blur();
+    if (e.key === 'Escape') {
+      input.value = currentName;
+      input.blur();
+    }
   });
-  const blob = new Blob([csv], {type: 'text/csv'}); const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `Reporte_Planta_${new Date().toISOString().slice(0,10)}.csv`; a.click();
-  showToast('CSV exportado correctamente');
 }
 
-// INIT
-document.getElementById('fechaInforme').valueAsDate = new Date();
-render('parados'); render('corregidos');
+function eliminarCausa(prefix, idx){
+  const defs = prefix === 'par' ? PARADOS_ROWS : CORREGIDOS_ROWS;
+  const nombre = defs[idx].t;
+  if (!confirm(`¿Eliminar la causa "${nombre}"?`)) return;
+  defs.splice(idx, 1);
+  const hostId = prefix === 'par' ? 'mat_par' : 'mat_cor';
+  buildMatrix(hostId, defs, prefix);
+  toast(`Causa "${nombre}" eliminada`, true);
+}
+
+/* =========================================================================
+   5. TOTALES INACTIVOS
+   ========================================================================= */
+function recalcInactivos(){
+  let total = 0;
+  MAQUINAS.forEach(m => {
+    const el = $('inact_' + m);
+    total += el && el.value !== '' ? Number(el.value) || 0 : 0;
+  });
+  $('inact_total').textContent = total;
+  $('inact_pct').textContent = ((total / 1440) * 100).toFixed(1);
+}
+
+/* =========================================================================
+   6. RECOLECTAR / RELLENAR
+   ========================================================================= */
+function collect(){
+  return {
+    id: uid(),
+    fecha: val('fecha'),
+    responsable: val('responsable'),
+    creado: new Date().toISOString(),
+    hilanderia: {
+      kgsOE: num('h_kgs_oe'),
+      kgsCarda: num('h_kgs_carda'),
+      titulos: readTable('titulos'),
+      inactivos: { m: MAQUINAS.map(m => num('inact_' + m)), causa: val('inact_causa') },
+      parados: readMatrix('par', PARADOS_ROWS),
+      corregidos: readMatrix('cor', CORREGIDOS_ROWS),
+      paradosDefs: JSON.parse(JSON.stringify(PARADOS_ROWS)),
+      corregidosDefs: JSON.parse(JSON.stringify(CORREGIDOS_ROWS))
+    },
+    novedadesPlanta: lines('novedades_planta'),
+    humedos: {
+      unipacks: readTable('unipacks'),
+      urdido: readTable('urdido'),
+      tenido: readTable('tenido'),
+      reurdido: readTable('reurdido'),
+      engomado: {
+        metros: num('eng_metros'),
+        dias: readTable('eng_dias'),
+        rows: readTable('engomado'),
+        porEngomar: readTable('porengomar')
+      },
+      novedades: lines('novedades_engomado')
+    },
+    tejeduria: {
+      metros: num('t_metros'),
+      rot: num('t_rot'),
+      cargados: num('t_cargados'),
+      operativos: num('t_operativos'),
+      parados: num('t_parados'),
+      cadenas: num('t_cadenas'),
+      causas: {
+        mecanica: num('c_mecanica'),
+        electronica: num('c_electronica'),
+        electrica: num('c_electrica'),
+        montaje: num('c_montaje'),
+        repuesto: num('c_repuesto'),
+        repuestoTelares: val('c_repuesto_telares')
+      },
+      otros: {
+        presion: num('o_presion'),
+        orden: num('o_orden'),
+        urdimbre: num('o_urdimbre'),
+        urdimbreDet: val('o_urdimbre_det'),
+        calidad: num('o_calidad'),
+        ecu: num('o_ecu'),
+        trama: num('o_trama'),
+        otros: num('o_otros'),
+        otrosDet: val('o_otros_det')
+      }
+    },
+    acabado: {
+      sanforizado: num('a_sanforizado'),
+      revision: num('a_revision'),
+      corte: num('a_corte'),
+      calidad: num('a_calidad'),
+      inventario: num('a_inventario'),
+      novedades: lines('novedades_acabado')
+    }
+  };
+}
+
+function fillForm(r){
+  if (!r) return;
+  $('fecha').value = r.fecha || '';
+  $('responsable').value = r.responsable || '';
+  const h  = r.hilanderia || {};
+  const hu = r.humedos    || {};
+  const t  = r.tejeduria  || {};
+  const a  = r.acabado    || {};
+  $('h_kgs_oe').value    = nz(h.kgsOE);
+  $('h_kgs_carda').value = nz(h.kgsCarda);
+  setTable('titulos', h.titulos || []);
+  MAQUINAS.forEach((m, i) => {
+    $('inact_' + m).value = nz((h.inactivos?.m || [])[i]);
+  });
+  $('inact_causa').value = h.inactivos?.causa || '';
+  recalcInactivos();
+  
+  // Restaurar definiciones de causas si existen
+  if (h.paradosDefs && h.paradosDefs.length) {
+    PARADOS_ROWS = JSON.parse(JSON.stringify(h.paradosDefs));
+  }
+  if (h.corregidosDefs && h.corregidosDefs.length) {
+    CORREGIDOS_ROWS = JSON.parse(JSON.stringify(h.corregidosDefs));
+  }
+  
+  buildMatrix('mat_par', PARADOS_ROWS, 'par');
+  buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
+  setMatrix('par', PARADOS_ROWS, h.parados || {});
+  setMatrix('cor', CORREGIDOS_ROWS, h.corregidos || {});
+  
+  $('novedades_planta').value = (r.novedadesPlanta || []).join('\n');
+  setTable('unipacks',   hu.unipacks || []);
+  setTable('urdido',     hu.urdido   || []);
+  setTable('tenido',     hu.tenido   || []);
+  setTable('reurdido',   hu.reurdido || []);
+  $('eng_metros').value = nz(hu.engomado?.metros);
+  setTable('eng_dias',   hu.engomado?.dias || []);
+  setTable('engomado',   hu.engomado?.rows || []);
+  setTable('porengomar', hu.engomado?.porEngomar || []);
+  recalcEngDiasTotal();
+  $('novedades_engomado').value = (hu.novedades || []).join('\n');
+  $('t_metros').value     = nz(t.metros);
+  $('t_rot').value        = nz(t.rot);
+  $('t_cargados').value   = nz(t.cargados);
+  $('t_operativos').value = nz(t.operativos);
+  $('t_parados').value    = nz(t.parados);
+  $('t_cadenas').value    = nz(t.cadenas);
+  $('c_mecanica').value    = nz(t.causas?.mecanica);
+  $('c_electronica').value = nz(t.causas?.electronica);
+  $('c_electrica').value   = nz(t.causas?.electrica);
+  $('c_montaje').value     = nz(t.causas?.montaje);
+  $('c_repuesto').value    = nz(t.causas?.repuesto);
+  $('c_repuesto_telares').value = t.causas?.repuestoTelares || '';
+  $('o_presion').value  = nz(t.otros?.presion);
+  $('o_orden').value    = nz(t.otros?.orden);
+  $('o_urdimbre').value = nz(t.otros?.urdimbre);
+  $('o_urdimbre_det').value = t.otros?.urdimbreDet || '';
+  $('o_calidad').value  = nz(t.otros?.calidad);
+  $('o_ecu').value      = nz(t.otros?.ecu);
+  $('o_trama').value    = nz(t.otros?.trama);
+  $('o_otros').value    = nz(t.otros?.otros);
+  $('o_otros_det').value = t.otros?.otrosDet || '';
+  $('a_sanforizado').value = nz(a.sanforizado);
+  $('a_revision').value    = nz(a.revision);
+  $('a_corte').value       = nz(a.corte);
+  $('a_calidad').value     = nz(a.calidad);
+  $('a_inventario').value  = nz(a.inventario);
+  $('novedades_acabado').value = (a.novedades || []).join('\n');
+  refreshHighlights();
+}
+
+/* =========================================================================
+   7. ALMACENAMIENTO
+   ========================================================================= */
+const STORE_KEY = 'reportes_planta_diario_v1';
+function loadAll(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function saveAll(arr){ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
+function sortByFechaDesc(arr){ return arr.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); }
+
+/* =========================================================================
+   8. RENDER DEL PANEL
+   ========================================================================= */
+function matrixHTML(defs, data, firstHeader){
+  let h = `<div class="rep-table-wrap"><table class="rep"><thead><tr><th>${firstHeader || 'Causa'}</th>`;
+  MAQUINAS.forEach(m => h += `<th style="text-align:center">${m}</th>`);
+  h += '<th style="text-align:center">Total</th></tr></thead><tbody>';
+  const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
+  defs.forEach(d => {
+    const row = (data && data[d.k]) || {};
+    let rowTot = 0;
+    h += `<tr><td class="lh">${d.t}</td>`;
+    MAQUINAS.forEach(m => {
+      const v = row[m];
+      const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
+      rowTot += n; colTot[m] += n;
+      h += `<td class="num">${(v === '' || v === undefined || v === null) ? '—' : n}</td>`;
+    });
+    h += `<td class="num tot">${rowTot}</td></tr>`;
+  });
+  const grand = MAQUINAS.reduce((s, m) => s + colTot[m], 0);
+  h += '<tr class="totrow"><td class="lh">Total</td>';
+  MAQUINAS.forEach(m => h += `<td class="num">${colTot[m]}</td>`);
+  h += `<td class="num">${grand}</td></tr></tbody></table></div>`;
+  return h;
+}
+function simpleTable(cols, rows, mapper){
+  if (!rows || !rows.length) return '<p class="empty" style="padding:14px">Sin registros</p>';
+  let h = '<div class="rep-table-wrap"><table class="rep"><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    h += '<tr>' + mapper(r).map(c => `<td>${esc(c ?? '')}</td>`).join('') + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function novedadesHTML(list){
+  if (!list || !list.length) return '<p class="empty" style="padding:10px">Sin novedades</p>';
+  return '<ol class="novedades">' + list.map(n => `<li>${esc(n)}</li>`).join('') + '</ol>';
+}
+function renderPanel(r, host){
+  if (!r){
+    host.innerHTML = '<div class="report"><p class="empty">No hay informes guardados todavía.<br>Captura uno en la pestaña <b>Formulario</b>.</p></div>';
+    return;
+  }
+  const h  = r.hilanderia || {};
+  const hu = r.humedos    || {};
+  const t  = r.tejeduria  || {};
+  const a  = r.acabado    || {};
+  const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
+  const inactPct   = ((inactTotal / 1440) * 100).toFixed(1);
+  let html = '<div class="report">';
+  html += `<div class="rep-head">
+      <div>
+        <div class="rep-kicker">INFORME PLANTA</div>
+        <h2>Reporte Diario de Operación</h2>
+      </div>
+      <div class="rep-date">${fmtDate(r.fecha)}</div>
+    </div>`;
+  html += '<section class="rep-sec"><h3>Hilandería</h3>';
+  html += `<div class="kpis">
+      <div class="kpi"><span>Kgs Open-End</span><b>${fmtNum(h.kgsOE)}</b></div>
+      <div class="kpi"><span>Kgs Carda</span><b>${fmtNum(h.kgsCarda)}</b></div>
+      <div class="kpi"><span>Puestos inactivos</span><b>${inactTotal}</b></div>
+      <div class="kpi"><span>% de 1440 puestos</span><b>${inactPct}%</b></div>
+    </div>`;
+  html += '<h4>Títulos Open-End</h4>';
+  html += simpleTable(['Open-End','Título','Kilos','Uso'], h.titulos, x => [x.maquina, x.titulo, x.kilos, x.uso]);
+  html += '<h4>Puestos inactivos de la Open-End</h4>';
+  html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Open-End</th><th style="text-align:center">Puestos</th></tr></thead><tbody>';
+  MAQUINAS.forEach((m, i) => {
+    html += `<tr><td class="lh">Open-End ${m}</td><td class="num">${fmtNum((h.inactivos?.m || [])[i])}</td></tr>`;
+  });
+  html += `<tr class="totrow"><td>Total</td><td class="num">${inactTotal} de 1440 = ${inactPct}%</td></tr></tbody></table></div>`;
+  if (h.inactivos?.causa) html += `<p style="margin:6px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Causa:</b> ${esc(h.inactivos.causa)}</p>`;
+  html += '<h4>Puestos parados por causa</h4>';
+  const paradosDefs = h.paradosDefs || PARADOS_ROWS;
+  html += matrixHTML(paradosDefs, h.parados, 'Causa');
+  html += '<h4>Puestos corregidos por causa</h4>';
+  const corregidosDefs = h.corregidosDefs || CORREGIDOS_ROWS;
+  html += matrixHTML(corregidosDefs, h.corregidos, 'Causa');
+  html += '</section>';
+  html += '<section class="rep-sec"><h3>Novedades de planta</h3>';
+  html += novedadesHTML(r.novedadesPlanta);
+  html += '</section>';
+  html += '<section class="rep-sec"><h3>Procesos húmedos</h3>';
+  html += '<h4>Inventario de Unipacks en Urdido</h4>';
+  html += simpleTable(['Título','Unipacks','Open-End'], hu.unipacks, x => [x.titulo, x.unipacks, x.openend]);
+  html += '<h4>Urdido</h4>';
+  html += simpleTable(['Urdidora','Estilo','Lote','(Mh-Mph)'], hu.urdido,
+    x => [x.urdidora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += '<h4>Teñido</h4>';
+  html += simpleTable(['Tren','Estilo','Lote','(Mh-Mph)','Observación'], hu.tenido,
+    x => [x.tren, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
+  html += '<h4>Reurdido</h4>';
+  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.reurdido,
+    x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += '<h4>Engomado</h4>';
+  html += `<div class="kpis"><div class="kpi"><span>Metros engomados (día anterior)</span><b>${fmtNum(hu.engomado?.metros)}</b></div></div>`;
+  html += '<h4>Registro diario de metros engomados</h4>';
+  html += simpleTable(['Fecha','Día','Metros Engomados'], hu.engomado?.dias,
+    x => [fmtDate(x.fecha), x.dia, x.metros]);
+  const totalDias = (hu.engomado?.dias || []).reduce((s, x) => s + (Number(x.metros) || 0), 0);
+  if (totalDias > 0){
+    html += `<p style="margin:4px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Total registrado:</b> ${fmtNum(totalDias)} m</p>`;
+  }
+  html += '<h4>Detalle de engomadoras</h4>';
+  html += simpleTable(['Engomadora','Estilo','Lote','(Mh-Mph)','Observación'], hu.engomado?.rows,
+    x => [x.engomadora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
+  html += '<h4>Pendientes por engomar</h4>';
+  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.engomado?.porEngomar,
+    x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += '<h4>Novedades de engomado</h4>';
+  html += novedadesHTML(hu.novedades);
+  html += '</section>';
+  html += '<section class="rep-sec"><h3>Tejeduría</h3>';
+  html += `<div class="kpis">
+      <div class="kpi"><span>Metros tejidos</span><b>${fmtNum(t.metros)}</b></div>
+      <div class="kpi"><span>Rot / hora</span><b>${fmtNum(t.rot)}</b></div>
+      <div class="kpi"><span>Telares cargados</span><b>${fmtNum(t.cargados)}</b></div>
+      <div class="kpi"><span>Telares operativos</span><b>${fmtNum(t.operativos)}</b></div>
+      <div class="kpi"><span>Telares parados</span><b>${fmtNum(t.parados)}</b></div>
+      <div class="kpi"><span>Cadenas en inventario</span><b>${fmtNum(t.cadenas)}</b></div>
+    </div>`;
+  const causas = t.causas || {};
+  const totalCausas = ['mecanica','electronica','electrica','montaje','repuesto']
+    .reduce((s, k) => s + (Number(causas[k]) || 0), 0);
+  html += '<h4>Causas de telares parados</h4>';
+  html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Causa</th><th style="text-align:center">Cantidad</th><th>Detalle</th></tr></thead><tbody>';
+  html += `<tr><td class="lh">Mecánica</td><td class="num">${fmtNum(causas.mecanica)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Electrónica</td><td class="num">${fmtNum(causas.electronica)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Eléctrica</td><td class="num">${fmtNum(causas.electrica)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Montaje</td><td class="num">${fmtNum(causas.montaje)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Repuesto</td><td class="num">${fmtNum(causas.repuesto)}</td><td>${esc(causas.repuestoTelares || '')}</td></tr>`;
+  html += `<tr class="totrow"><td>Total</td><td class="num">${totalCausas}</td><td></td></tr></tbody></table></div>`;
+  const otros = t.otros || {};
+  html += '<h4>Otros paros</h4>';
+  html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Causa</th><th style="text-align:center">Cantidad</th><th>Detalle</th></tr></thead><tbody>';
+  html += `<tr><td class="lh">Presión de aire</td><td class="num">${fmtNum(otros.presion)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Orden superior</td><td class="num">${fmtNum(otros.orden)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Falta de urdimbre</td><td class="num">${fmtNum(otros.urdimbre)}</td><td>${esc(otros.urdimbreDet || '')}</td></tr>`;
+  html += `<tr><td class="lh">Calidad</td><td class="num">${fmtNum(otros.calidad)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">E.C.U.</td><td class="num">${fmtNum(otros.ecu)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Falta de trama</td><td class="num">${fmtNum(otros.trama)}</td><td></td></tr>`;
+  html += `<tr><td class="lh">Otros</td><td class="num">${fmtNum(otros.otros)}</td><td>${esc(otros.otrosDet || '')}</td></tr>`;
+  html += '</tbody></table></div>';
+  html += '</section>';
+  html += '<section class="rep-sec"><h3>Planta de Acabado</h3>';
+  html += `<div class="kpis">
+      <div class="kpi"><span>Sanforizado</span><b>${fmtNum(a.sanforizado)}</b></div>
+      <div class="kpi"><span>Revisión</span><b>${fmtNum(a.revision)}</b></div>
+      <div class="kpi"><span>Corte</span><b>${fmtNum(a.corte)}</b></div>
+      <div class="kpi"><span>1ª calidad</span><b>${fmtNum(a.calidad)}%</b></div>
+      <div class="kpi"><span>Inventario tela cruda</span><b>${fmtNum(a.inventario)}</b></div>
+    </div>`;
+  html += '<h4>Novedades de acabado</h4>';
+  html += novedadesHTML(a.novedades);
+  html += '</section></div>';
+  host.innerHTML = html;
+}
+
+/* =========================================================================
+   9. EXPORTACIÓN CSV
+   ========================================================================= */
+function csvEscape(v){
+  const s = String(v ?? '');
+  return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCSV(rows){ return rows.map(r => r.map(csvEscape).join(',')).join('\r\n'); }
+function downloadCSV(filename, content){
+  const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function detailedCSV(r){
+  const L = [];
+  const P = (...c) => L.push(c);
+  const h  = r.hilanderia || {};
+  const hu = r.humedos    || {};
+  const t  = r.tejeduria  || {};
+  const a  = r.acabado    || {};
+  P('Tipo', 'Informe Planta - Reporte Diario');
+  P('Fecha del informe', r.fecha || '');
+  P('Responsable', r.responsable || '');
+  P('Creado', r.creado || '');
+  P('Exportado', new Date().toISOString());
+  P('Archivo', fileBaseName(r) + '.csv');
+  P();
+  P('== HILANDERIA ==');
+  P('Concepto', 'Valor');
+  P('Kgs producidos en Open-End', nz(h.kgsOE));
+  P('Kgs producidos en Carda', nz(h.kgsCarda));
+  P();
+  P('Titulos Open-End');
+  P('Open-End', 'Titulo', 'Kilos', 'Uso');
+  (h.titulos || []).forEach(x => P(x.maquina, x.titulo, x.kilos, x.uso));
+  P();
+  P('Puestos Inactivos Open-End');
+  P('Open-End', 'Puestos');
+  const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
+  MAQUINAS.forEach((m, i) => P(m, nz((h.inactivos?.m || [])[i])));
+  P('Total', inactTotal);
+  P('Porcentaje de 1440', ((inactTotal / 1440) * 100).toFixed(1) + '%');
+  P('Causa', h.inactivos?.causa || '');
+  P();
+  const pushMatrix = (titulo, defs, data) => {
+    P(titulo);
+    P('Causa', ...MAQUINAS, 'Total');
+    const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
+    defs.forEach(d => {
+      const row = (data && data[d.k]) || {};
+      let rt = 0;
+      const cells = MAQUINAS.map(m => {
+        const v = row[m];
+        const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
+        rt += n; colTot[m] += n;
+        return (v === '' || v === undefined || v === null) ? '' : n;
+      });
+      P(d.t, ...cells, rt);
+    });
+    P('Total', ...MAQUINAS.map(m => colTot[m]),
+      MAQUINAS.reduce((s, m) => s + colTot[m], 0));
+    P();
+  };
+  const paradosDefs = h.paradosDefs || PARADOS_ROWS;
+  const corregidosDefs = h.corregidosDefs || CORREGIDOS_ROWS;
+  pushMatrix('Puestos Parados por Causa', paradosDefs, h.parados);
+  pushMatrix('Puestos Corregidos por Causa', corregidosDefs, h.corregidos);
+  P('== NOVEDADES DE PLANTA ==');
+  P('N', 'Detalle');
+  (r.novedadesPlanta || []).forEach((n, i) => P(i + 1, n));
+  P();
+  P('== PROCESOS HUMEDOS ==');
+  P('Inventario de Unipacks en Urdido');
+  P('Titulo', 'Unipacks', 'Open-End');
+  (hu.unipacks || []).forEach(x => P(x.titulo, x.unipacks, x.openend));
+  P();
+  P('Urdido');
+  P('Urdidora', 'Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.urdido || []).forEach(x => P(x.urdidora, x.estilo, x.lote, x.mh, x.mph));
+  P();
+  P('Tenido');
+  P('Tren', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
+  (hu.tenido || []).forEach(x => P(x.tren, x.estilo, x.lote, x.mh, x.mph, x.obs));
+  P();
+  P('Reurdido');
+  P('Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.reurdido || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph));
+  P();
+  P('Engomado');
+  P('Metros engomados del dia anterior', nz(hu.engomado?.metros));
+  P('Registro diario de metros engomados');
+  P('Fecha', 'Dia', 'Metros Engomados');
+  (hu.engomado?.dias || []).forEach(x => P(x.fecha, x.dia, x.metros));
+  P();
+  P('Detalle de engomadoras');
+  P('Engomadora', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
+  (hu.engomado?.rows || []).forEach(x => P(x.engomadora, x.estilo, x.lote, x.mh, x.mph, x.obs));
+  P();
+  P('Pendientes por Engomar');
+  P('Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.engomado?.porEngomar || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph));
+  P();
+  P('Novedades de Engomado');
+  (hu.novedades || []).forEach((n, i) => P(i + 1, n));
+  P();
+  P('== TEJEDURIA ==');
+  P('Concepto', 'Valor');
+  P('Metros tejidos del dia anterior', nz(t.metros));
+  P('Promedio Rot/hora', nz(t.rot));
+  P('Telares cargados', nz(t.cargados));
+  P('Telares operativos', nz(t.operativos));
+  P('Telares parados', nz(t.parados));
+  P('Cadenas inventario', nz(t.cadenas));
+  P();
+  P('Causas de telares parados');
+  P('Causa', 'Cantidad', 'Detalle');
+  P('Mecanica', nz(t.causas?.mecanica), '');
+  P('Electronica', nz(t.causas?.electronica), '');
+  P('Electrica', nz(t.causas?.electrica), '');
+  P('Montaje', nz(t.causas?.montaje), '');
+  P('Repuesto', nz(t.causas?.repuesto), t.causas?.repuestoTelares || '');
+  P();
+  P('Otros paros');
+  P('Causa', 'Cantidad', 'Detalle');
+  P('Presion de aire', nz(t.otros?.presion), '');
+  P('Orden superior', nz(t.otros?.orden), '');
+  P('Falta de urdimbre', nz(t.otros?.urdimbre), t.otros?.urdimbreDet || '');
+  P('Calidad', nz(t.otros?.calidad), '');
+  P('E.C.U.', nz(t.otros?.ecu), '');
+  P('Falta de trama', nz(t.otros?.trama), '');
+  P('Otros', nz(t.otros?.otros), t.otros?.otrosDet || '');
+  P();
+  P('== PLANTA ACABADO ==');
+  P('Seccion', 'Metros');
+  P('Sanforizado', nz(a.sanforizado));
+  P('Revision', nz(a.revision));
+  P('Corte', nz(a.corte));
+  P('General valor primera calidad (%)', nz(a.calidad));
+  P('Inventario Tela Cruda (Noria)', nz(a.inventario));
+  P();
+  P('Novedades de Acabado');
+  (a.novedades || []).forEach((n, i) => P(i + 1, n));
+  return toCSV(L);
+}
+function summaryCSV(list){
+  const exportado = new Date().toISOString();
+  const headers = [
+    'Fecha','Responsable','Creado','Exportado',
+    'Kgs Open-End','Kgs Carda',
+    'Puestos Inactivos','% Inactivos','Puestos Parados','Puestos Corregidos',
+    'Urdidoras','Registros Teñido','Metros Engomados',
+    'Metros Tejidos','Rot/hora','Telares Cargados','Telares Operativos','Telares Parados',
+    'Cadenas Inventario','Sanforizado','Revision','Corte','Primera Calidad %',
+    'Inventario Tela Cruda','Novedades Planta','Novedades Engomado','Novedades Acabado'
+  ];
+  const rows = [headers];
+  list.forEach(r => {
+    const h  = r.hilanderia || {};
+    const hu = r.humedos    || {};
+    const t  = r.tejeduria  || {};
+    const a  = r.acabado    || {};
+    const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
+    const paradosDefs = h.paradosDefs || PARADOS_ROWS;
+    const corregidosDefs = h.corregidosDefs || CORREGIDOS_ROWS;
+    const parTot = Object.values(h.parados || {}).reduce(
+      (s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
+    const corTot = Object.values(h.corregidos || {}).reduce(
+      (s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
+    rows.push([
+      r.fecha, r.responsable || '', r.creado || '', exportado,
+      nz(h.kgsOE), nz(h.kgsCarda),
+      inactTotal, ((inactTotal / 1440) * 100).toFixed(1) + '%',
+      parTot, corTot,
+      (hu.urdido || []).length, (hu.tenido || []).length,
+      nz(hu.engomado?.metros),
+      nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados),
+      nz(t.cadenas),
+      nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario),
+      (r.novedadesPlanta || []).join(' | '),
+      (hu.novedades || []).join(' | '),
+      (a.novedades || []).join(' | ')
+    ]);
+  });
+  return toCSV(rows);
+}
+
+/* =========================================================================
+   10. HISTÓRICO
+   ========================================================================= */
+function renderHistory(){
+  const list = sortByFechaDesc(loadAll());
+  const tb = document.querySelector('#hist-table tbody');
+  $('hist-count').textContent = list.length;
+  if (!list.length){
+    tb.innerHTML = '<tr><td colspan="6" class="empty">No hay informes guardados.</td></tr>';
+    return;
+  }
+  tb.innerHTML = list.map(r => {
+    const t = r.tejeduria || {};
+    const a = r.acabado || {};
+    const h = r.hilanderia || {};
+    return `<tr>
+      <td><span class="tag">${fmtDate(r.fecha)}</span></td>
+      <td>${fmtNum(h.kgsOE)}</td>
+      <td>${fmtNum(t.metros)}</td>
+      <td>${a.calidad !== '' && a.calidad !== undefined ? fmtNum(a.calidad) + '%' : '—'}</td>
+      <td>${fmtNum(t.parados)}</td>
+      <td class="acts">
+        <button class="btn soft mini" data-act="ver"  data-id="${r.id}">Ver</button>
+        <button class="btn soft mini" data-act="cargar" data-id="${r.id}">Cargar</button>
+        <button class="btn soft mini" data-act="csv"  data-id="${r.id}">CSV</button>
+        <button class="btn soft mini" data-act="pdf"  data-id="${r.id}">PDF</button>
+        <button class="btn danger mini" data-act="del" data-id="${r.id}">Eliminar</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* =========================================================================
+   11. PANEL
+   ========================================================================= */
+function refreshPanelSelect(){
+  const list = sortByFechaDesc(loadAll());
+  const sel = $('panel-select');
+  const prev = sel.value;
+  if (!list.length){
+    sel.innerHTML = '<option value="">— sin informes —</option>';
+    renderPanel(null, $('panel-body'));
+    updateFilenameHint();
+    return;
+  }
+  sel.innerHTML = list.map(r =>
+    `<option value="${r.id}">${fmtDate(r.fecha)} — ${r.responsable ? esc(r.responsable) : 'Sin responsable'}</option>`
+  ).join('');
+  if (list.some(r => r.id === prev)) sel.value = prev;
+  renderPanel(getById(sel.value), $('panel-body'));
+  updateFilenameHint();
+}
+function getById(id){ return loadAll().find(r => r.id === id) || null; }
+
+/* =========================================================================
+   12. SINCRONIZACIÓN DESDE GITHUB
+   ========================================================================= */
+const GITHUB_OWNER  = 'fherross3-ops';
+const GITHUB_REPO   = 'JTX-Reporte';
+const GITHUB_BRANCH = 'main';
+const SYNC_CACHE_KEY = 'reportes_sync_ts';
+const SYNC_INTERVAL_MS = 5 * 60 * 1000;
+
+async function syncFromGitHub(silencioso, force) {
+  try {
+    if (!force) {
+      const lastSync = Number(sessionStorage.getItem(SYNC_CACHE_KEY) || '0');
+      if (Date.now() - lastSync < SYNC_INTERVAL_MS) {
+        if (!silencioso) toast('Ya sincronizado hace poco');
+        return;
+      }
+    }
+    if (!silencioso) toast('Sincronizando con GitHub…');
+
+    const listUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/reportes/json?ref=${GITHUB_BRANCH}`;
+    const res = await fetch(listUrl, { headers: { Accept: 'application/vnd.github+json' } });
+    if (res.status === 404) { sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now())); return; }
+    if (!res.ok) throw new Error(`GitHub list → ${res.status}`);
+    const files = await res.json();
+    if (!Array.isArray(files) || !files.length) { sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now())); return; }
+
+    const descargados = [];
+    for (const file of files) {
+      if (!file.name.endsWith('.json')) continue;
+      const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/reportes/json/${file.name}`;
+      const rres = await fetch(rawUrl + '?t=' + Date.now());
+      if (!rres.ok) continue;
+      let report;
+      try { report = await rres.json(); } catch(e) { continue; }
+      if (!report || !report.fecha) continue;
+      descargados.push(report);
+    }
+
+    const pesoReporte = (r) => {
+      let n = 0;
+      const h = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
+      if (h.kgsOE) n += 10;
+      if (h.kgsCarda) n += 5;
+      if ((h.titulos||[]).length) n += 5;
+      if ((hu.urdido||[]).length) n += 5;
+      if ((hu.tenido||[]).length) n += 5;
+      if ((hu.reurdido||[]).length) n += 5;
+      if ((hu.engomado?.rows||[]).length) n += 5;
+      if (t.cargados) n += 5; if (t.parados) n += 5;
+      if (a.calidad) n += 5; if (a.inventario) n += 3;
+      if ((r.novedadesPlanta||[]).length) n += 3;
+      if ((a.novedades||[]).length) n += 3;
+      return n;
+    };
+
+    const porFecha = new Map();
+    for (const rep of descargados) {
+      const actual = porFecha.get(rep.fecha);
+      if (!actual || pesoReporte(rep) > pesoReporte(actual)) {
+        porFecha.set(rep.fecha, rep);
+      }
+    }
+
+    const local = loadAll();
+    let nuevos = 0, actualizados = 0;
+    for (const [fecha, remote] of porFecha) {
+      const idx = local.findIndex(r => r.fecha === fecha);
+      if (idx >= 0) {
+        if (pesoReporte(remote) >= pesoReporte(local[idx])) {
+          if (JSON.stringify(local[idx]) !== JSON.stringify(remote)) {
+            remote.id = local[idx].id;
+            local[idx] = remote;
+            actualizados++;
+          }
+        }
+      } else {
+        if (!remote.id) remote.id = uid();
+        local.push(remote);
+        nuevos++;
+      }
+    }
+
+    sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now()));
+    if (nuevos > 0 || actualizados > 0) {
+      saveAll(local);
+      renderHistory();
+      refreshPanelSelect();
+      const partes = [];
+      if (nuevos > 0) partes.push(`${nuevos} nuevo(s)`);
+      if (actualizados > 0) partes.push(`${actualizados} actualizado(s)`);
+      toast(`Sincronizado: ${partes.join(', ')}`);
+    } else {
+      if (!silencioso) toast('Todo sincronizado');
+    }
+  } catch (error) {
+    console.error('Sync error:', error);
+    if (!silencioso) toast('Error al sincronizar: ' + error.message, true);
+  }
+}
+
+/* =========================================================================
+   13. INICIALIZACIÓN
+   ========================================================================= */
+function init(){
+  Object.keys(TABLES).forEach(k => initTable(k, [{}]));
+  buildMatrix('mat_par', PARADOS_ROWS, 'par');
+  buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
+  ['novedades_planta','novedades_engomado','novedades_acabado'].forEach(setupHighlight);
+  setupEngDiasListeners();
+  MAQUINAS.forEach(m => $('inact_' + m).addEventListener('input', recalcInactivos));
+  const hoy = new Date();
+  const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+  $('fecha').value = iso;
+  if (!loadAll().length){
+    const semilla = Object.assign({}, EJEMPLO, { id: uid() });
+    saveAll([semilla]);
+  }
+  renderHistory();
+  refreshPanelSelect();
+  syncFromGitHub(true);
+}
+
+/* =========================================================================
+   14. EVENTOS
+   ========================================================================= */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    tab.classList.add('active');
+    $('view-' + tab.dataset.view).classList.add('active');
+    if (tab.dataset.view === 'panel') refreshPanelSelect();
+    if (tab.dataset.view === 'hist')  renderHistory();
+  });
+});
+
+function buildSummaryRow(r) {
+  const h  = r.hilanderia || {};
+  const hu = r.humedos    || {};
+  const t  = r.tejeduria  || {};
+  const a  = r.acabado    || {};
+  const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
+  const pctInact   = ((inactTotal / 1440) * 100).toFixed(1);
+  return [
+    r.fecha || '', r.responsable || '',
+    nz(h.kgsOE), nz(h.kgsCarda), inactTotal, pctInact,
+    nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados),
+    nz(t.cadenas), nz(hu.engomado?.metros),
+    nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario),
+    (r.novedadesPlanta || []).join(' | ')
+  ];
+}
+
+async function guardar() {
+  const r = collect();
+  if (!r.fecha) { toast('Debes indicar la fecha del informe', true); return; }
+
+  const all = loadAll();
+  const existente = all.find(x => x.fecha === r.fecha);
+  if (existente) {
+    if (!confirm(`Ya existe un informe con fecha ${fmtDate(r.fecha)}.\n¿Deseas reemplazarlo?`)) return;
+    r.id = existente.id;
+    const idx = all.findIndex(x => x.id === existente.id);
+    all[idx] = r;
+  } else {
+    all.push(r);
+  }
+  saveAll(all);
+  renderHistory();
+  refreshPanelSelect();
+
+  const filename = fileBaseName(r) + '.csv';
+  const csvContent = detailedCSV(r);
+  const summaryRow = buildSummaryRow(r);
+
+  try {
+    const response = await fetch('/.netlify/functions/guardar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename, csvContent, summaryRow, reportJSON: r }),
+    });
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || 'Error al guardar en GitHub');
+    }
+    const result = await response.json();
+    const accion = result.replaced ? 'actualizado' : 'añadido';
+    toast(`Guardado OK: CSV + JSON + ${accion} en consolidado`);
+    sessionStorage.removeItem(SYNC_CACHE_KEY);
+  } catch (error) {
+    toast('Guardado local OK, pero falló la subida a GitHub: ' + error.message, true);
+  }
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelector('.tab[data-view="panel"]').classList.add('active');
+  $('view-panel').classList.add('active');
+
+  abrirModalCompartir(r);
+}
+$('btn-guardar').addEventListener('click', guardar);
+$('btn-guardar-2').addEventListener('click', guardar);
+
+/* =========================================================================
+   15. GENERACIÓN Y DESCARGA DE PDF
+   ========================================================================= */
+let _pendingRegistro = null;
+
+async function generarPDFBlob(registro) {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `
+    position: fixed; inset: 0; z-index: 999999;
+    background: rgba(15,20,26,0.92); color: #e8eef4;
+    display: flex; flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center;
+    font-family: "Segoe UI",Roboto,system-ui,sans-serif;
+    font-size: 16px; font-weight: 600; text-align: center; padding: 20px;
+  `;
+  overlay.innerHTML = `
+    <div style="font-size:36px">⏳</div>
+    <div>Generando PDF…</div>
+    <div style="font-size:12px;opacity:.7;font-weight:400;max-width:280px">
+      Espera unos segundos mientras se prepara el documento.
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const temp = document.createElement('div');
+  temp.style.cssText = `
+    position: absolute;
+    top: 0; left: 0;
+    width: 190mm;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Segoe UI",Roboto,system-ui,sans-serif;
+    z-index: 1;
+  `;
+  document.body.appendChild(temp);
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+
+  try {
+    const inner = document.createElement('div');
+    renderPanel(registro, inner);
+    temp.appendChild(inner);
+
+    const forceStyle = (sel, styles) => {
+      temp.querySelectorAll(sel).forEach(el => Object.assign(el.style, styles));
+    };
+    forceStyle('.report, .rep-sec, .subcard, .kpis, .rep-table-wrap', {
+      background: '#ffffff', border: 'none', boxShadow: 'none'
+    });
+    forceStyle('.rep-sec h3', { color: '#0b4a63', borderBottom: '2px solid #cfe6f1' });
+    forceStyle('.rep-sec h4', { color: '#334455' });
+    forceStyle('table.rep th', { background: '#eef4f8', color: '#333333' });
+    forceStyle('table.rep td', { color: '#111111', borderBottom: '1px solid #dddddd' });
+    forceStyle('table.rep td.tot', { background: '#e8f1f6', color: '#0b4a63' });
+    forceStyle('table.rep tr.totrow td', { background: '#dbe9f2', color: '#0b4a63' });
+    forceStyle('.kpi', { background: '#f5f8fb', border: '1px solid #cccccc' });
+    forceStyle('.kpi span', { color: '#555566' });
+    forceStyle('.kpi b', { color: '#0b4a63' });
+    forceStyle('.rep-head', { background: '#0b4a63', color: '#ffffff', padding: '10px 14px' });
+    forceStyle('.rep-head h2, .rep-head .rep-kicker', { color: '#ffffff' });
+    forceStyle('.rep-date', { background: '#c9ecf8', color: '#0b4a63', border: '1px solid #5bc8e8' });
+    forceStyle('.novedades li, .rep-sec *', { color: '#111111' });
+    forceStyle('.empty', { color: '#666666' });
+
+    resaltarPalabraEnContenedor(temp, 'operativ');
+    blindarVerde(temp);
+
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    const opt = {
+      margin: [10, 10, 10, 10],
+      filename: fileBaseName(registro) + '.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: temp.scrollWidth,
+        windowHeight: temp.scrollHeight
+      },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'avoid-all'] }
+    };
+
+    const blob = await html2pdf().set(opt).from(temp).outputPdf('blob');
+
+    if (!blob || blob.size < 5000) {
+      throw new Error('PDF vacío o demasiado pequeño (canvas excedido)');
+    }
+
+    document.body.removeChild(temp);
+    document.body.removeChild(overlay);
+    document.body.style.overflow = prevOverflow;
+    return { blob, filename: opt.filename };
+  } catch (error) {
+    if (temp.parentNode) document.body.removeChild(temp);
+    if (overlay.parentNode) document.body.removeChild(overlay);
+    document.body.style.overflow = prevOverflow;
+    throw error;
+  }
+}
+
+async function descargarPDF(registro) {
+  try {
+    toast('Generando PDF…');
+    const { blob, filename } = await generarPDFBlob(registro);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('PDF descargado: ' + filename);
+  } catch (error) {
+    console.warn('html2pdf falló, usando impresión:', error);
+    toast('PDF grande detectado, usando "Guardar como PDF"…', true);
+    await imprimirPDF(registro);
+  }
+}
+
+async function imprimirPDF(registro) {
+  $('panel-select').value = registro.id || '';
+  renderPanel(registro, $('panel-body'));
+
+  resaltarPalabraEnContenedor($('panel-body'), 'operativ');
+  blindarVerde($('panel-body'));
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelector('.tab[data-view="panel"]').classList.add('active');
+  $('view-panel').classList.add('active');
+  updateFilenameHint();
+
+  await new Promise(r => setTimeout(r, 300));
+
+  const baseName = fileBaseName(registro);
+  const originalTitle = document.title;
+  document.title = baseName;
+
+  const restoreTitle = () => {
+    document.title = originalTitle;
+    window.removeEventListener('afterprint', restoreTitle);
+  };
+  window.addEventListener('afterprint', restoreTitle);
+
+  toast('En el diálogo, elige "Guardar como PDF"');
+  setTimeout(() => {
+    window.print();
+    setTimeout(restoreTitle, 3000);
+  }, 200);
+}
+
+function abrirModalCompartir(registro) {
+  _pendingRegistro = registro;
+  $('modal-share').classList.add('show');
+}
+function cerrarModalCompartir() {
+  $('modal-share').classList.remove('show');
+  _pendingRegistro = null;
+}
+$('modal-btn-pdf').addEventListener('click', async () => {
+  const r = _pendingRegistro;
+  cerrarModalCompartir();
+  if (r) await descargarPDF(r);
+});
+$('modal-btn-print').addEventListener('click', async () => {
+  const r = _pendingRegistro;
+  cerrarModalCompartir();
+  if (r) await imprimirPDF(r);
+});
+$('modal-btn-cerrar').addEventListener('click', cerrarModalCompartir);
+$('modal-share').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-share') cerrarModalCompartir();
+});
+
+function limpiar(){
+  if (!confirm('¿Vaciar todos los campos del formulario?')) return;
+  $('report-form').reset();
+  const hoy = new Date();
+  $('fecha').value = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+  Object.keys(TABLES).forEach(k => setTable(k, [{}]));
+  // Restaurar causas por defecto
+  PARADOS_ROWS = [
+    { k:'inactivos', t:'Inactivos' },
+    { k:'ajustes',   t:'Ajustes'   },
+    { k:'fa',        t:'F.A.'      }
+  ];
+  CORREGIDOS_ROWS = [
+    { k:'ajustefuga', t:'Ajuste-Fuga'  },
+    { k:'fuentes',    t:'Fuentes'      },
+    { k:'fugas',      t:'Fugas'        },
+    { k:'amortig',    t:'Amortig/Fuga' }
+  ];
+  buildMatrix('mat_par', PARADOS_ROWS, 'par');
+  buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
+  recalcInactivos();
+  recalcEngDiasTotal();
+  refreshHighlights();
+  toast('Formulario limpio');
+}
+$('btn-limpiar').addEventListener('click', limpiar);
+$('btn-limpiar-2').addEventListener('click', limpiar);
+
+$('btn-ejemplo').addEventListener('click', () => {
+  if (!confirm('Se cargarán en el formulario los datos del informe adjunto (04/09/2026).\n¿Continuar?')) return;
+  fillForm(EJEMPLO);
+  toast('Informe adjunto cargado en el formulario');
+});
+
+$('panel-select').addEventListener('change', e => {
+  renderPanel(getById(e.target.value), $('panel-body'));
+  updateFilenameHint();
+});
+
+$('btn-panel-cargar').addEventListener('click', () => {
+  const r = getById($('panel-select').value);
+  if (!r){ toast('No hay informe seleccionado', true); return; }
+  fillForm(r);
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelector('.tab[data-view="form"]').classList.add('active');
+  $('view-form').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('Informe cargado en el formulario');
+});
+
+$('btn-panel-csv').addEventListener('click', () => {
+  const r = getById($('panel-select').value);
+  if (!r){ toast('No hay informe seleccionado', true); return; }
+  const nombre = fileBaseName(r) + '.csv';
+  downloadCSV(nombre, detailedCSV(r));
+  toast('CSV exportado: ' + nombre);
+});
+
+$('btn-panel-pdf').addEventListener('click', async () => {
+  const r = getById($('panel-select').value);
+  if (!r){ toast('No hay informe seleccionado', true); return; }
+  await descargarPDF(r);
+});
+
+$('btn-panel-print').addEventListener('click', async () => {
+  const r = getById($('panel-select').value);
+  if (!r){ toast('No hay informe seleccionado', true); return; }
+  await imprimirPDF(r);
+});
+
+$('btn-panel-borrar').addEventListener('click', () => {
+  const id = $('panel-select').value;
+  const r = getById(id);
+  if (!r){ toast('No hay informe seleccionado', true); return; }
+  if (!confirm(`¿Eliminar el informe del ${fmtDate(r.fecha)}?`)) return;
+  saveAll(loadAll().filter(x => x.id !== id));
+  renderHistory();
+  refreshPanelSelect();
+  toast('Informe eliminado');
+});
+
+document.querySelector('#hist-table tbody').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const act = btn.dataset.act;
+  const r = getById(id);
+  if (!r) return;
+
+  if (act === 'ver'){
+    $('panel-select').value = id;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelector('.tab[data-view="panel"]').classList.add('active');
+    $('view-panel').classList.add('active');
+    renderPanel(r, $('panel-body'));
+    updateFilenameHint();
+  } else if (act === 'cargar'){
+    fillForm(r);
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelector('.tab[data-view="form"]').classList.add('active');
+    $('view-form').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('Informe cargado en el formulario');
+  } else if (act === 'csv'){
+    const nombre = fileBaseName(r) + '.csv';
+    downloadCSV(nombre, detailedCSV(r));
+    toast('CSV exportado: ' + nombre);
+  } else if (act === 'pdf'){
+    await descargarPDF(r);
+  } else if (act === 'del'){
+    if (!confirm(`¿Eliminar el informe del ${fmtDate(r.fecha)}?`)) return;
+    saveAll(loadAll().filter(x => x.id !== id));
+    renderHistory();
+    refreshPanelSelect();
+    toast('Informe eliminado');
+  }
+});
+
+$('btn-hist-sync').addEventListener('click', () => syncFromGitHub(false, true));
+
+$('btn-hist-resumen').addEventListener('click', () => {
+  const list = sortByFechaDesc(loadAll());
+  if (!list.length){ toast('No hay informes para exportar', true); return; }
+  const nombre = aggregateBaseName('resumen', list) + '.csv';
+  downloadCSV(nombre, summaryCSV(list));
+  toast(`Resumen exportado: ${nombre} (${list.length} informes)`);
+});
+
+$('btn-hist-todo').addEventListener('click', () => {
+  const list = sortByFechaDesc(loadAll());
+  if (!list.length){ toast('No hay informes para exportar', true); return; }
+  const partes = list.map(r => {
+    const head = [`INFORME DEL ${fmtDate(r.fecha)}`, ''];
+    return toCSV([head]) + '\r\n' + detailedCSV(r);
+  });
+  const nombre = aggregateBaseName('detallado', list) + '.csv';
+  downloadCSV(nombre, partes.join('\r\n\r\n'));
+  toast(`Detallado exportado: ${nombre} (${list.length} informes)`);
+});
+
+/* =========================================================================
+   16. DATOS DEL INFORME ADJUNTO
+   ========================================================================= */
+const EJEMPLO = {
+  fecha: '2026-09-04', responsable: '',
+  hilanderia: {
+    kgsOE: '', kgsCarda: '',
+    titulos: [
+      { maquina:'01', titulo:'Ne 10',  kilos:'1200', uso:'Urdido' },
+      { maquina:'02', titulo:'Ne 20',  kilos:'850',  uso:'Ventas' },
+      { maquina:'02', titulo:'Ne 5.6', kilos:'640',  uso:'Trama'  },
+      { maquina:'02', titulo:'Ne 8',   kilos:'980',  uso:'Trama'  },
+      { maquina:'03', titulo:'Ne 8',   kilos:'1100', uso:'Urdido' },
+      { maquina:'04', titulo:'Ne 10',  kilos:'720',  uso:'Urdido' },
+      { maquina:'05', titulo:'Ne 16',  kilos:'540',  uso:'Ventas' }
+    ],
+    inactivos: { m: [0, 64, 79, 52, 0], causa: 'Fuentes de poder — 195 puestos' },
+    parados: {
+      inactivos: { '01':11, '02':11, '03':11, '04':11, '05':6 },
+      ajustes:   { '01':8,  '02':8,  '03':5,  '04':21, '05':3 },
+      fa:        { '01':0,  '02':64, '03':79, '04':52, '05':0 }
+    },
+    corregidos: {
+      ajustefuga: { '02':7 }, fuentes: { '02':9 },
+      fugas: { '04':30 }, amortig: { '01':8 }
+    }
+  },
+  novedadesPlanta: [
+    'Parada la Recuperadora de Cinta (Abridora BO-R) y regletas de púas. Sigue la novedad.',
+    'CL-R de sala de recuperación (máquina trabajando) en espera de repuestos.',
+    'Se para Carda Nr.3; se presume que la guarnición del tambor principal se despega, provocando daños graves en la estructura de la carda.',
+    'Se para motor de prefiltro de 75 HP y se va a montar uno de 100 HP para poder arrancar el área de cardado. Se paró todo el 3er turno, línea 2.'
+  ],
+  humedos: {
+    unipacks: [
+      { titulo:'Ne 10', unipacks:'14', openend:'01' },
+      { titulo:'Ne 10', unipacks:'06', openend:'04' },
+      { titulo:'Ne 8',  unipacks:'13', openend:'05' },
+      { titulo:'Ne 8',  unipacks:'02', openend:'03' },
+      { titulo:'Ne 10 slub', unipacks:'2.5', openend:'???' }
+    ],
+    urdido: [
+      { urdidora:'01', estilo:'Victoria 250.', lote:'1054', mh:'12', mph:'16' },
+      { urdidora:'02', estilo:'Arandano Dark', lote:'2079', mh:'11', mph:'14' },
+      { urdidora:'03', estilo:'Arandano Negro', lote:'3058', mh:'01', mph:'14' },
+      { urdidora:'04', estilo:'Indigo Soft', lote:'4070', mh:'01', mph:'12' }
+    ],
+    tenido: [
+      { tren:'Belloit 1', estilo:'Arandano Negro', lote:'301189', mh:'14', mph:'14', obs:'Arrancó a las 6:40 AM' },
+      { tren:'Belloit 2', estilo:'Victoria 250.', lote:'1054', mh:'11', mph:'16', obs:'' },
+      { tren:'Belloit 2', estilo:'Arandano Dark', lote:'2079', mh:'10', mph:'16', obs:'En el Creel' }
+    ],
+    reurdido: [
+      { estilo:'Fashion', lote:'102187', mh:'10', mph:'14' },
+      { estilo:'Cepe Dark', lote:'202188', mh:'12', mph:'12' }
+    ],
+    engomado: {
+      metros: 29016,
+      dias: [
+        { fecha:'2026-08-29', dia:'Sábado',    metros:'28500' },
+        { fecha:'2026-08-30', dia:'Domingo',   metros:'0'     },
+        { fecha:'2026-08-31', dia:'Lunes',     metros:'30120' },
+        { fecha:'2026-09-01', dia:'Martes',    metros:'29840' },
+        { fecha:'2026-09-02', dia:'Miércoles', metros:'31050' },
+        { fecha:'2026-09-03', dia:'Jueves',    metros:'29600' },
+        { fecha:'2026-09-04', dia:'Viernes',   metros:'29016' }
+      ],
+      rows: [
+        { engomadora:'01', estilo:'', lote:'', mh:'', mph:'', obs:'Sin material' },
+        { engomadora:'02', estilo:'Mulberry', lote:'301184', mh:'14', mph:'14', obs:'En proceso cadena Nro. 3' },
+        { engomadora:'02', estilo:'Fashion', lote:'412186', mh:'', mph:'', obs:'En el Creel cargado — Stand By' }
+      ],
+      porEngomar: [
+        { estilo:'Amazonas XIII', lote:'1039', mh:'18', mph:'18' },
+        { estilo:'Fashion Oscuro', lote:'4022186', mh:'12', mph:'12' }
+      ]
+    },
+    novedades: ['No hay existencia de PVA en planta. Sigue la novedad.']
+  },
+  tejeduria: {
+    metros: 20208, rot: 1.09, cargados: 91, operativos: 66, parados: 46, cadenas: 56,
+    causas: { mecanica: 8, electronica: 4, electrica: 0, montaje: 1, repuesto: 6,
+      repuestoTelares: '5, 47, 73, 33, 108, 43' },
+    otros: { presion: 0, orden: 15, urdimbre: 5,
+      urdimbreDet: 'Amazonas (4), Indigo Oscuro (1)',
+      calidad: 0, ecu: 2, trama: 0,
+      otros: 3, otrosDet: 'Ausentismo: 3 telares' }
+  },
+  acabado: {
+    sanforizado: 29768, revision: 20824, corte: 19501,
+    calidad: 71.23, inventario: 55858,
+    novedades: [
+      'Cibitex: 1 hora de paro por cambio de título / cambio de estilo / ensarte.',
+      'Corte: 7 horas de paro por falta de tela revisada.'
+    ]
+  }
+};
+
+document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
