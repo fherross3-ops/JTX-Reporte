@@ -135,9 +135,12 @@
   .field textarea{resize:vertical;min-height:72px;line-height:1.5}
   .calc{
     margin-top:10px;background:#0e2a3a;border:1px solid #1f4b63;
-    border-radius:7px;padding:8px 12px;font-size:13px;color:#9ed4ea;
+    border-radius:7px;padding:10px 14px;font-size:13.5px;color:#9ed4ea;line-height:1.5;
   }
   .calc b{font-size:15px;color:var(--accent-2)}
+  .calc.ok{background:#0e2a1a;border-color:#1f6340;color:#34d399}
+  .calc.err{background:#2a1a1a;border-color:#631f1f;color:#fca5a5}
+  .calc.warn{background:#2a2410;border-color:#63551f;color:#fbbf24}
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.dyn{width:100%;border-collapse:collapse;min-width:460px}
   table.dyn th{
@@ -351,7 +354,6 @@
     .brand p{display:none}
   }
 
-  /* Resaltado en vivo de "operativo/operativa" en las novedades */
   .hl-wrap{position:relative;width:100%;display:block}
   .hl-wrap textarea{
     position:relative;z-index:2;width:100%;
@@ -374,13 +376,11 @@
     .hl-wrap .hl-back{font-size:16px;padding:10px 12px}
   }
 
-  /* Verde negrita para la palabra resaltada en panel / PDF */
   .palabra-verde-negrita {
     color: #15803d !important;
     font-weight: 700 !important;
   }
 
-  /* === ESTILOS PARA CAUSAS DINÁMICAS === */
   .btn-add-causa{
     margin-top:10px;background:#238636;color:#fff;
     border:1px solid #2ea043;border-radius:7px;
@@ -464,7 +464,6 @@
     .novedades li{ color:#333 !important; }
     .empty{ color:#888 !important; }
 
-    /* Forzar verde también en impresión */
     .rep-sec .palabra-verde-negrita,
     .novedades .palabra-verde-negrita,
     .palabra-verde-negrita{
@@ -474,7 +473,6 @@
       print-color-adjust: exact !important;
     }
 
-    /* Evitar que un bloque se corte a la mitad entre páginas del PDF */
     .kpi,
     table.rep tr,
     .novedades li{
@@ -561,6 +559,12 @@
                 <div class="table-wrap" id="mat_cor"></div>
               </div>
             </div>
+          </div>
+          
+          <!-- ALERTA DE BALANCE (sin tabla) -->
+          <div class="subcard">
+            <h4>Validación de balance</h4>
+            <div class="calc" id="balance-resumen">—</div>
           </div>
         </div>
       </div>
@@ -790,7 +794,7 @@ function lines(id){
 }
 
 /* =========================================================================
-   1.2. RESALTADO EN VIVO: operativo / operativa (todas las variantes)
+   1.2. RESALTADO EN VIVO
    ========================================================================= */
 function renderHighlighted(text){
   const esc = String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -830,13 +834,12 @@ function refreshHighlights(){
 }
 
 /* =========================================================================
-   1.3. RESALTADO EN CONTENEDOR (panel / PDF / impresión)
+   1.3. RESALTADO EN CONTENEDOR
    ========================================================================= */
 function resaltarPalabraEnContenedor(contenedor, palabra) {
   if (!palabra || !contenedor) return;
   const base = String(palabra).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const regex = new RegExp(`\\b(${base}[oa]s?)\\b`, 'gi');
-
   const walker = document.createTreeWalker(contenedor, NodeFilter.SHOW_TEXT, null, false);
   const nodosTexto = [];
   let nodo;
@@ -865,10 +868,6 @@ function blindarVerde(scope){
 /* =========================================================================
    1.1. NOMBRES DE ARCHIVO
    ========================================================================= */
-function todayISO(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
 function sanitizeFilename(s){
   return String(s || '').trim()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -887,9 +886,7 @@ function dateRangeFromList(list){
 }
 function aggregateBaseName(prefix, list){
   const { desde, hasta, single } = dateRangeFromList(list);
-  return single
-    ? `reporte_planta_${prefix}_${desde}`
-    : `reporte_planta_${prefix}_${desde}_a_${hasta}`;
+  return single ? `reporte_planta_${prefix}_${desde}` : `reporte_planta_${prefix}_${desde}_a_${hasta}`;
 }
 function updateFilenameHint(){
   const hint = $('filename-hint');
@@ -906,54 +903,37 @@ function updateFilenameHint(){
    ========================================================================= */
 const TABLES = {
   titulos: { minRows: 1, cols: [
-    { k:'maquina', t:'Open-End' },
-    { k:'titulo',  t:'Título' },
-    { k:'kilos',   t:'Kilos', type:'number' },
-    { k:'uso', t:'Uso', type:'select', opts:['Urdido','Ventas','Trama'] }
+    { k:'maquina', t:'Open-End' }, { k:'titulo', t:'Título' },
+    { k:'kilos', t:'Kilos', type:'number' }, { k:'uso', t:'Uso', type:'select', opts:['Urdido','Ventas','Trama'] }
   ]},
   unipacks: { minRows: 1, cols: [
-    { k:'titulo', t:'Título' }, { k:'unipacks', t:'Unipacks', type:'number' },
-    { k:'openend', t:'Open-End' }
+    { k:'titulo', t:'Título' }, { k:'unipacks', t:'Unipacks', type:'number' }, { k:'openend', t:'Open-End' }
   ]},
   urdido: { minRows: 1, cols: [
-    { k:'urdidora', t:'Urdidora' }, { k:'estilo', t:'Estilo' },
-    { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+    { k:'urdidora', t:'Urdidora' }, { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
   ]},
   tenido: { minRows: 1, cols: [
-    { k:'tren', t:'Tren' }, { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
-    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }, { k:'obs', t:'Observación' }
+    { k:'tren', t:'Tren' }, { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }, { k:'obs', t:'Observación' }
   ]},
   reurdido: { minRows: 1, cols: [
-    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
-    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
   ]},
   eng_dias: { minRows: 1, cols: [
-    { k:'fecha',  t:'Fecha',            type:'date'   },
-    { k:'dia',    t:'Día'                              },
-    { k:'metros', t:'Metros Engomados', type:'number'  }
+    { k:'fecha', t:'Fecha', type:'date' }, { k:'dia', t:'Día' }, { k:'metros', t:'Metros Engomados', type:'number' }
   ]},
   engomado: { minRows: 1, cols: [
-    { k:'engomadora', t:'Engomadora' }, { k:'estilo', t:'Estilo' },
-    { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' },
-    { k:'obs', t:'Observación' }
+    { k:'engomadora', t:'Engomadora' }, { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }, { k:'obs', t:'Observación' }
   ]},
   porengomar: { minRows: 1, cols: [
-    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' },
-    { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
+    { k:'estilo', t:'Estilo' }, { k:'lote', t:'Lote' }, { k:'mh', t:'Mh' }, { k:'mph', t:'Mph' }
   ]}
 };
 
-// === CAUSAS DINÁMICAS (ahora mutables) ===
 let PARADOS_ROWS = [
-  { k:'inactivos', t:'Inactivos' },
-  { k:'ajustes',   t:'Ajustes'   },
-  { k:'fa',        t:'F.A.'      }
+  { k:'inactivos', t:'Inactivos' }, { k:'ajustes', t:'Ajustes' }, { k:'fa', t:'F.A.' }
 ];
 let CORREGIDOS_ROWS = [
-  { k:'ajustefuga', t:'Ajuste-Fuga'  },
-  { k:'fuentes',    t:'Fuentes'      },
-  { k:'fugas',      t:'Fugas'        },
-  { k:'amortig',    t:'Amortig/Fuga' }
+  { k:'ajustefuga', t:'Ajuste-Fuga' }, { k:'fuentes', t:'Fuentes' }, { k:'fugas', t:'Fugas' }, { k:'amortig', t:'Amortig/Fuga' }
 ];
 const MAQUINAS = ['01','02','03','04','05'];
 
@@ -966,9 +946,7 @@ function rowHTML(cfg, r){
   cfg.cols.forEach(c => {
     const v = r[c.k] ?? '';
     if (c.type === 'select'){
-      const opts = c.opts.map(o =>
-        `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(o)}</option>`
-      ).join('');
+      const opts = c.opts.map(o => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
       h += `<td><select data-k="${c.k}">${opts}</select></td>`;
     } else {
       const step = c.type === 'number' ? ' step="any"' : '';
@@ -983,15 +961,11 @@ function initTable(key, rows){
   if (!host) return;
   const cfg = TABLES[key];
   const head = cfg.cols.map(c => `<th>${c.t}</th>`).join('');
-  host.innerHTML =
-    `<table class="dyn"><thead><tr>${head}<th class="col-del"></th></tr></thead><tbody></tbody></table>
-     <button type="button" class="btn-mini add-row">+ Agregar fila</button>`;
+  host.innerHTML = `<table class="dyn"><thead><tr>${head}<th class="col-del"></th></tr></thead><tbody></tbody></table><button type="button" class="btn-mini add-row">+ Agregar fila</button>`;
   const tb = host.querySelector('tbody');
   const seed = (rows && rows.length) ? rows : [{}];
   seed.forEach(r => tb.insertAdjacentHTML('beforeend', rowHTML(cfg, r)));
-  host.querySelector('.add-row').addEventListener('click', () => {
-    tb.insertAdjacentHTML('beforeend', rowHTML(cfg, {}));
-  });
+  host.querySelector('.add-row').addEventListener('click', () => tb.insertAdjacentHTML('beforeend', rowHTML(cfg, {})));
   tb.addEventListener('click', e => {
     if (e.target.classList.contains('del')){
       if (tb.querySelectorAll('tr').length > 1) e.target.closest('tr').remove();
@@ -1022,7 +996,6 @@ function readTable(key){
    3.1. AUTO-RELLENO DE DÍA Y TOTAL PARA eng_dias
    ========================================================================= */
 const NOMBRES_DIA = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-
 function setupEngDiasListeners(){
   const host = document.querySelector('[data-table="eng_dias"] tbody');
   if (!host) return;
@@ -1034,9 +1007,7 @@ function setupEngDiasListeners(){
         if (e.target.value){
           const d = new Date(e.target.value + 'T12:00:00');
           if (!isNaN(d.getTime())) diaInput.value = NOMBRES_DIA[d.getDay()];
-        } else {
-          diaInput.value = '';
-        }
+        } else { diaInput.value = ''; }
       }
     }
     recalcEngDiasTotal();
@@ -1046,9 +1017,7 @@ function recalcEngDiasTotal(){
   const host = document.querySelector('[data-table="eng_dias"] tbody');
   if (!host) return;
   let total = 0;
-  host.querySelectorAll('input[data-k="metros"]').forEach(inp => {
-    total += inp.value !== '' ? Number(inp.value) || 0 : 0;
-  });
+  host.querySelectorAll('input[data-k="metros"]').forEach(inp => { total += inp.value !== '' ? Number(inp.value) || 0 : 0; });
   const el = $('eng_dias_total');
   if (el) el.textContent = total.toLocaleString('es-MX');
 }
@@ -1070,8 +1039,7 @@ function buildMatrix(hostId, defs, prefix){
       </span>
     </td>`;
     MAQUINAS.forEach(m => {
-      h += `<td><input type="number" step="any" class="mini"
-              id="${prefix}_${d.k}_${m}" data-row="${d.k}" data-col="${m}"></td>`;
+      h += `<td><input type="number" step="any" class="mini" id="${prefix}_${d.k}_${m}" data-row="${d.k}" data-col="${m}"></td>`;
     });
     h += `<td class="tot" id="${prefix}_tot_${d.k}">0</td><td></td></tr>`;
   });
@@ -1080,7 +1048,7 @@ function buildMatrix(hostId, defs, prefix){
   h += `<td class="tot" id="${prefix}_grand">0</td><td></td></tr></tbody></table>`;
   h += `<button type="button" class="btn-add-causa" onclick="agregarCausa('${prefix}')">➕ Agregar causa</button>`;
   host.innerHTML = h;
-  host.addEventListener('input', () => recalcMatrix(prefix, defs));
+  host.oninput = () => { recalcMatrix(prefix, defs); calcularCongruencia(); };
 }
 function recalcMatrix(prefix, defs){
   const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
@@ -1096,12 +1064,8 @@ function recalcMatrix(prefix, defs){
     if (cell) cell.textContent = rowTot;
     grand += rowTot;
   });
-  MAQUINAS.forEach(m => {
-    const c = $(`${prefix}_col_${m}`);
-    if (c) c.textContent = colTot[m];
-  });
-  const g = $(`${prefix}_grand`);
-  if (g) g.textContent = grand;
+  MAQUINAS.forEach(m => { const c = $(`${prefix}_col_${m}`); if (c) c.textContent = colTot[m]; });
+  const g = $(`${prefix}_grand`); if (g) g.textContent = grand;
 }
 function readMatrix(prefix, defs){
   const o = {};
@@ -1130,24 +1094,24 @@ function setMatrix(prefix, defs, data){
 /* =========================================================================
    4.1. FUNCIONES PARA CAUSAS DINÁMICAS
    ========================================================================= */
+function reconstruirMatriz(prefix){
+  const defs = prefix === 'par' ? PARADOS_ROWS : CORREGIDOS_ROWS;
+  const data = readMatrix(prefix, defs);
+  const hostId = prefix === 'par' ? 'mat_par' : 'mat_cor';
+  buildMatrix(hostId, defs, prefix);
+  setMatrix(prefix, defs, data);
+  calcularCongruencia();
+}
+
 let causaCounter = 0;
 function agregarCausa(prefix){
   const nombre = prompt('Nombre de la nueva causa:');
   if (!nombre || !nombre.trim()) return;
   causaCounter++;
-  const nuevaCausa = {
-    k: `causa_${causaCounter}_${Date.now()}`,
-    t: nombre.trim()
-  };
-  if (prefix === 'par') {
-    PARADOS_ROWS.push(nuevaCausa);
-    buildMatrix('mat_par', PARADOS_ROWS, 'par');
-    toast(`Causa "${nombre.trim()}" agregada a Puestos parados`);
-  } else if (prefix === 'cor') {
-    CORREGIDOS_ROWS.push(nuevaCausa);
-    buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
-    toast(`Causa "${nombre.trim()}" agregada a Puestos corregidos`);
-  }
+  (prefix === 'par' ? PARADOS_ROWS : CORREGIDOS_ROWS)
+    .push({ k:`causa_${causaCounter}_${Date.now()}`, t:nombre.trim() });
+  reconstruirMatriz(prefix);
+  toast(`Causa "${nombre.trim()}" agregada`);
 }
 
 function editarCausa(prefix, idx, btn){
@@ -1156,38 +1120,20 @@ function editarCausa(prefix, idx, btn){
   const nameSpan = tr.querySelector('.cause-name');
   const actions = tr.querySelector('.row-actions');
   const currentName = defs[idx].t;
-  
   actions.style.display = 'none';
   const input = document.createElement('input');
-  input.type = 'text';
-  input.className = 'input-edit-causa';
-  input.value = currentName;
-  nameSpan.replaceWith(input);
-  input.focus();
-  input.select();
-  
-  const finishEdit = () => {
+  input.type = 'text'; input.className = 'input-edit-causa'; input.value = currentName;
+  nameSpan.replaceWith(input); input.focus(); input.select();
+  const finish = () => {
     const newName = input.value.trim();
-    if (newName && newName !== currentName) {
-      defs[idx].t = newName;
-      toast(`Causa renombrada a "${newName}"`);
-    }
-    const hostId = prefix === 'par' ? 'mat_par' : 'mat_cor';
-    buildMatrix(hostId, defs, prefix);
-    // Restaurar valores después de reconstruir
-    setTimeout(() => {
-      const data = readMatrix(prefix, defs);
-      setMatrix(prefix, defs, data);
-    }, 10);
+    if (newName && newName !== currentName) defs[idx].t = newName;
+    reconstruirMatriz(prefix);
+    if (newName && newName !== currentName) toast(`Causa renombrada a "${newName}"`);
   };
-  
-  input.addEventListener('blur', finishEdit);
-  input.addEventListener('keydown', (e) => {
+  input.addEventListener('blur', finish);
+  input.addEventListener('keydown', e => {
     if (e.key === 'Enter') input.blur();
-    if (e.key === 'Escape') {
-      input.value = currentName;
-      input.blur();
-    }
+    if (e.key === 'Escape'){ input.value = currentName; input.blur(); }
   });
 }
 
@@ -1196,9 +1142,57 @@ function eliminarCausa(prefix, idx){
   const nombre = defs[idx].t;
   if (!confirm(`¿Eliminar la causa "${nombre}"?`)) return;
   defs.splice(idx, 1);
-  const hostId = prefix === 'par' ? 'mat_par' : 'mat_cor';
-  buildMatrix(hostId, defs, prefix);
+  reconstruirMatriz(prefix);
   toast(`Causa "${nombre}" eliminada`, true);
+}
+
+/* =========================================================================
+   4.2. ALERTA DE BALANCE (sin tabla, solo mensaje)
+   ========================================================================= */
+function sumarColumnaMatriz(prefix, m){
+  const defs = prefix === 'par' ? PARADOS_ROWS : CORREGIDOS_ROWS;
+  let s = 0;
+  defs.forEach(d => {
+    const el = $(`${prefix}_${d.k}_${m}`);
+    if (el && el.value !== '') s += Number(el.value) || 0;
+  });
+  return s;
+}
+function leerInactivo(m){
+  const el = $('inact_' + m);
+  return el && el.value !== '' ? Number(el.value) || 0 : 0;
+}
+function calcularCongruencia(){
+  const rows = MAQUINAS.map(m => {
+    const inact = leerInactivo(m);
+    const par   = sumarColumnaMatriz('par', m);
+    const cor   = sumarColumnaMatriz('cor', m);
+    const suma  = par + cor;
+    return { inact, par, cor, suma, dif: inact - suma };
+  });
+
+  const tot = rows.reduce((a,r)=>({
+    inact: a.inact+r.inact, par: a.par+r.par, cor: a.cor+r.cor, suma: a.suma+r.suma
+  }), { inact:0, par:0, cor:0, suma:0 });
+  
+  const difTot = tot.inact - tot.suma;
+
+  const resumen = $('balance-resumen');
+  if (resumen){
+    let msg, cls;
+    if (difTot === 0){
+      msg = `✅ Balance perfecto: Los ${tot.inact} puestos inactivos coinciden exactamente con la suma de Parados (${tot.par}) + Corregidos (${tot.cor}).`;
+      cls = 'calc ok';
+    } else if (difTot > 0){
+      msg = `⚠️ Faltan ${difTot} puestos por clasificar. Tienes ${tot.inact} inactivos, pero solo sumas ${tot.suma} entre parados y corregidos.`;
+      cls = 'calc err';
+    } else {
+      msg = `⚠️ Sobran ${Math.abs(difTot)} puestos en el desglose. La suma de parados y corregidos (${tot.suma}) supera a los inactivos reportados (${tot.inact}).`;
+      cls = 'calc warn';
+    }
+    resumen.innerHTML = msg;
+    resumen.className = cls;
+  }
 }
 
 /* =========================================================================
@@ -1219,96 +1213,40 @@ function recalcInactivos(){
    ========================================================================= */
 function collect(){
   return {
-    id: uid(),
-    fecha: val('fecha'),
-    responsable: val('responsable'),
-    creado: new Date().toISOString(),
+    id: uid(), fecha: val('fecha'), responsable: val('responsable'), creado: new Date().toISOString(),
     hilanderia: {
-      kgsOE: num('h_kgs_oe'),
-      kgsCarda: num('h_kgs_carda'),
-      titulos: readTable('titulos'),
+      kgsOE: num('h_kgs_oe'), kgsCarda: num('h_kgs_carda'), titulos: readTable('titulos'),
       inactivos: { m: MAQUINAS.map(m => num('inact_' + m)), causa: val('inact_causa') },
-      parados: readMatrix('par', PARADOS_ROWS),
-      corregidos: readMatrix('cor', CORREGIDOS_ROWS),
-      paradosDefs: JSON.parse(JSON.stringify(PARADOS_ROWS)),
-      corregidosDefs: JSON.parse(JSON.stringify(CORREGIDOS_ROWS))
+      parados: readMatrix('par', PARADOS_ROWS), corregidos: readMatrix('cor', CORREGIDOS_ROWS),
+      paradosDefs: JSON.parse(JSON.stringify(PARADOS_ROWS)), corregidosDefs: JSON.parse(JSON.stringify(CORREGIDOS_ROWS))
     },
     novedadesPlanta: lines('novedades_planta'),
     humedos: {
-      unipacks: readTable('unipacks'),
-      urdido: readTable('urdido'),
-      tenido: readTable('tenido'),
-      reurdido: readTable('reurdido'),
-      engomado: {
-        metros: num('eng_metros'),
-        dias: readTable('eng_dias'),
-        rows: readTable('engomado'),
-        porEngomar: readTable('porengomar')
-      },
+      unipacks: readTable('unipacks'), urdido: readTable('urdido'), tenido: readTable('tenido'), reurdido: readTable('reurdido'),
+      engomado: { metros: num('eng_metros'), dias: readTable('eng_dias'), rows: readTable('engomado'), porEngomar: readTable('porengomar') },
       novedades: lines('novedades_engomado')
     },
     tejeduria: {
-      metros: num('t_metros'),
-      rot: num('t_rot'),
-      cargados: num('t_cargados'),
-      operativos: num('t_operativos'),
-      parados: num('t_parados'),
-      cadenas: num('t_cadenas'),
-      causas: {
-        mecanica: num('c_mecanica'),
-        electronica: num('c_electronica'),
-        electrica: num('c_electrica'),
-        montaje: num('c_montaje'),
-        repuesto: num('c_repuesto'),
-        repuestoTelares: val('c_repuesto_telares')
-      },
-      otros: {
-        presion: num('o_presion'),
-        orden: num('o_orden'),
-        urdimbre: num('o_urdimbre'),
-        urdimbreDet: val('o_urdimbre_det'),
-        calidad: num('o_calidad'),
-        ecu: num('o_ecu'),
-        trama: num('o_trama'),
-        otros: num('o_otros'),
-        otrosDet: val('o_otros_det')
-      }
+      metros: num('t_metros'), rot: num('t_rot'), cargados: num('t_cargados'), operativos: num('t_operativos'), parados: num('t_parados'), cadenas: num('t_cadenas'),
+      causas: { mecanica: num('c_mecanica'), electronica: num('c_electronica'), electrica: num('c_electrica'), montaje: num('c_montaje'), repuesto: num('c_repuesto'), repuestoTelares: val('c_repuesto_telares') },
+      otros: { presion: num('o_presion'), orden: num('o_orden'), urdimbre: num('o_urdimbre'), urdimbreDet: val('o_urdimbre_det'), calidad: num('o_calidad'), ecu: num('o_ecu'), trama: num('o_trama'), otros: num('o_otros'), otrosDet: val('o_otros_det') }
     },
-    acabado: {
-      sanforizado: num('a_sanforizado'),
-      revision: num('a_revision'),
-      corte: num('a_corte'),
-      calidad: num('a_calidad'),
-      inventario: num('a_inventario'),
-      novedades: lines('novedades_acabado')
-    }
+    acabado: { sanforizado: num('a_sanforizado'), revision: num('a_revision'), corte: num('a_corte'), calidad: num('a_calidad'), inventario: num('a_inventario'), novedades: lines('novedades_acabado') }
   };
 }
 
 function fillForm(r){
   if (!r) return;
-  $('fecha').value = r.fecha || '';
-  $('responsable').value = r.responsable || '';
-  const h  = r.hilanderia || {};
-  const hu = r.humedos    || {};
-  const t  = r.tejeduria  || {};
-  const a  = r.acabado    || {};
-  $('h_kgs_oe').value    = nz(h.kgsOE);
-  $('h_kgs_carda').value = nz(h.kgsCarda);
+  $('fecha').value = r.fecha || ''; $('responsable').value = r.responsable || '';
+  const h  = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
+  $('h_kgs_oe').value = nz(h.kgsOE); $('h_kgs_carda').value = nz(h.kgsCarda);
   setTable('titulos', h.titulos || []);
-  MAQUINAS.forEach((m, i) => {
-    $('inact_' + m).value = nz((h.inactivos?.m || [])[i]);
-  });
+  MAQUINAS.forEach((m, i) => { $('inact_' + m).value = nz((h.inactivos?.m || [])[i]); });
   $('inact_causa').value = h.inactivos?.causa || '';
   recalcInactivos();
   
-  // Restaurar definiciones de causas si existen
-  if (h.paradosDefs && h.paradosDefs.length) {
-    PARADOS_ROWS = JSON.parse(JSON.stringify(h.paradosDefs));
-  }
-  if (h.corregidosDefs && h.corregidosDefs.length) {
-    CORREGIDOS_ROWS = JSON.parse(JSON.stringify(h.corregidosDefs));
-  }
+  if (h.paradosDefs && h.paradosDefs.length) PARADOS_ROWS = JSON.parse(JSON.stringify(h.paradosDefs));
+  if (h.corregidosDefs && h.corregidosDefs.length) CORREGIDOS_ROWS = JSON.parse(JSON.stringify(h.corregidosDefs));
   
   buildMatrix('mat_par', PARADOS_ROWS, 'par');
   buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
@@ -1316,54 +1254,37 @@ function fillForm(r){
   setMatrix('cor', CORREGIDOS_ROWS, h.corregidos || {});
   
   $('novedades_planta').value = (r.novedadesPlanta || []).join('\n');
-  setTable('unipacks',   hu.unipacks || []);
-  setTable('urdido',     hu.urdido   || []);
-  setTable('tenido',     hu.tenido   || []);
-  setTable('reurdido',   hu.reurdido || []);
+  setTable('unipacks', hu.unipacks || []); setTable('urdido', hu.urdido || []);
+  setTable('tenido', hu.tenido || []); setTable('reurdido', hu.reurdido || []);
   $('eng_metros').value = nz(hu.engomado?.metros);
-  setTable('eng_dias',   hu.engomado?.dias || []);
-  setTable('engomado',   hu.engomado?.rows || []);
+  setTable('eng_dias', hu.engomado?.dias || []); setTable('engomado', hu.engomado?.rows || []);
   setTable('porengomar', hu.engomado?.porEngomar || []);
   recalcEngDiasTotal();
   $('novedades_engomado').value = (hu.novedades || []).join('\n');
-  $('t_metros').value     = nz(t.metros);
-  $('t_rot').value        = nz(t.rot);
-  $('t_cargados').value   = nz(t.cargados);
-  $('t_operativos').value = nz(t.operativos);
-  $('t_parados').value    = nz(t.parados);
-  $('t_cadenas').value    = nz(t.cadenas);
-  $('c_mecanica').value    = nz(t.causas?.mecanica);
-  $('c_electronica').value = nz(t.causas?.electronica);
-  $('c_electrica').value   = nz(t.causas?.electrica);
-  $('c_montaje').value     = nz(t.causas?.montaje);
-  $('c_repuesto').value    = nz(t.causas?.repuesto);
-  $('c_repuesto_telares').value = t.causas?.repuestoTelares || '';
-  $('o_presion').value  = nz(t.otros?.presion);
-  $('o_orden').value    = nz(t.otros?.orden);
-  $('o_urdimbre').value = nz(t.otros?.urdimbre);
-  $('o_urdimbre_det').value = t.otros?.urdimbreDet || '';
-  $('o_calidad').value  = nz(t.otros?.calidad);
-  $('o_ecu').value      = nz(t.otros?.ecu);
-  $('o_trama').value    = nz(t.otros?.trama);
-  $('o_otros').value    = nz(t.otros?.otros);
+  $('t_metros').value = nz(t.metros); $('t_rot').value = nz(t.rot);
+  $('t_cargados').value = nz(t.cargados); $('t_operativos').value = nz(t.operativos);
+  $('t_parados').value = nz(t.parados); $('t_cadenas').value = nz(t.cadenas);
+  $('c_mecanica').value = nz(t.causas?.mecanica); $('c_electronica').value = nz(t.causas?.electronica);
+  $('c_electrica').value = nz(t.causas?.electrica); $('c_montaje').value = nz(t.causas?.montaje);
+  $('c_repuesto').value = nz(t.causas?.repuesto); $('c_repuesto_telares').value = t.causas?.repuestoTelares || '';
+  $('o_presion').value = nz(t.otros?.presion); $('o_orden').value = nz(t.otros?.orden);
+  $('o_urdimbre').value = nz(t.otros?.urdimbre); $('o_urdimbre_det').value = t.otros?.urdimbreDet || '';
+  $('o_calidad').value = nz(t.otros?.calidad); $('o_ecu').value = nz(t.otros?.ecu);
+  $('o_trama').value = nz(t.otros?.trama); $('o_otros').value = nz(t.otros?.otros);
   $('o_otros_det').value = t.otros?.otrosDet || '';
-  $('a_sanforizado').value = nz(a.sanforizado);
-  $('a_revision').value    = nz(a.revision);
-  $('a_corte').value       = nz(a.corte);
-  $('a_calidad').value     = nz(a.calidad);
-  $('a_inventario').value  = nz(a.inventario);
+  $('a_sanforizado').value = nz(a.sanforizado); $('a_revision').value = nz(a.revision);
+  $('a_corte').value = nz(a.corte); $('a_calidad').value = nz(a.calidad);
+  $('a_inventario').value = nz(a.inventario);
   $('novedades_acabado').value = (a.novedades || []).join('\n');
   refreshHighlights();
+  calcularCongruencia();
 }
 
 /* =========================================================================
    7. ALMACENAMIENTO
    ========================================================================= */
 const STORE_KEY = 'reportes_planta_diario_v1';
-function loadAll(){
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
-  catch(e){ return []; }
-}
+function loadAll(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
 function saveAll(arr){ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
 function sortByFechaDesc(arr){ return arr.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); }
 
@@ -1376,12 +1297,10 @@ function matrixHTML(defs, data, firstHeader){
   h += '<th style="text-align:center">Total</th></tr></thead><tbody>';
   const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
   defs.forEach(d => {
-    const row = (data && data[d.k]) || {};
-    let rowTot = 0;
+    const row = (data && data[d.k]) || {}; let rowTot = 0;
     h += `<tr><td class="lh">${d.t}</td>`;
     MAQUINAS.forEach(m => {
-      const v = row[m];
-      const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
+      const v = row[m]; const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
       rowTot += n; colTot[m] += n;
       h += `<td class="num">${(v === '' || v === undefined || v === null) ? '—' : n}</td>`;
     });
@@ -1396,9 +1315,7 @@ function matrixHTML(defs, data, firstHeader){
 function simpleTable(cols, rows, mapper){
   if (!rows || !rows.length) return '<p class="empty" style="padding:14px">Sin registros</p>';
   let h = '<div class="rep-table-wrap"><table class="rep"><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
-  rows.forEach(r => {
-    h += '<tr>' + mapper(r).map(c => `<td>${esc(c ?? '')}</td>`).join('') + '</tr>';
-  });
+  rows.forEach(r => { h += '<tr>' + mapper(r).map(c => `<td>${esc(c ?? '')}</td>`).join('') + '</tr>'; });
   return h + '</tbody></table></div>';
 }
 function novedadesHTML(list){
@@ -1406,38 +1323,19 @@ function novedadesHTML(list){
   return '<ol class="novedades">' + list.map(n => `<li>${esc(n)}</li>`).join('') + '</ol>';
 }
 function renderPanel(r, host){
-  if (!r){
-    host.innerHTML = '<div class="report"><p class="empty">No hay informes guardados todavía.<br>Captura uno en la pestaña <b>Formulario</b>.</p></div>';
-    return;
-  }
-  const h  = r.hilanderia || {};
-  const hu = r.humedos    || {};
-  const t  = r.tejeduria  || {};
-  const a  = r.acabado    || {};
+  if (!r){ host.innerHTML = '<div class="report"><p class="empty">No hay informes guardados todavía.<br>Captura uno en la pestaña <b>Formulario</b>.</p></div>'; return; }
+  const h  = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
   const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
   const inactPct   = ((inactTotal / 1440) * 100).toFixed(1);
   let html = '<div class="report">';
-  html += `<div class="rep-head">
-      <div>
-        <div class="rep-kicker">INFORME PLANTA</div>
-        <h2>Reporte Diario de Operación</h2>
-      </div>
-      <div class="rep-date">${fmtDate(r.fecha)}</div>
-    </div>`;
+  html += `<div class="rep-head"><div><div class="rep-kicker">INFORME PLANTA</div><h2>Reporte Diario de Operación</h2></div><div class="rep-date">${fmtDate(r.fecha)}</div></div>`;
   html += '<section class="rep-sec"><h3>Hilandería</h3>';
-  html += `<div class="kpis">
-      <div class="kpi"><span>Kgs Open-End</span><b>${fmtNum(h.kgsOE)}</b></div>
-      <div class="kpi"><span>Kgs Carda</span><b>${fmtNum(h.kgsCarda)}</b></div>
-      <div class="kpi"><span>Puestos inactivos</span><b>${inactTotal}</b></div>
-      <div class="kpi"><span>% de 1440 puestos</span><b>${inactPct}%</b></div>
-    </div>`;
+  html += `<div class="kpis"><div class="kpi"><span>Kgs Open-End</span><b>${fmtNum(h.kgsOE)}</b></div><div class="kpi"><span>Kgs Carda</span><b>${fmtNum(h.kgsCarda)}</b></div><div class="kpi"><span>Puestos inactivos</span><b>${inactTotal}</b></div><div class="kpi"><span>% de 1440 puestos</span><b>${inactPct}%</b></div></div>`;
   html += '<h4>Títulos Open-End</h4>';
   html += simpleTable(['Open-End','Título','Kilos','Uso'], h.titulos, x => [x.maquina, x.titulo, x.kilos, x.uso]);
   html += '<h4>Puestos inactivos de la Open-End</h4>';
   html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Open-End</th><th style="text-align:center">Puestos</th></tr></thead><tbody>';
-  MAQUINAS.forEach((m, i) => {
-    html += `<tr><td class="lh">Open-End ${m}</td><td class="num">${fmtNum((h.inactivos?.m || [])[i])}</td></tr>`;
-  });
+  MAQUINAS.forEach((m, i) => { html += `<tr><td class="lh">Open-End ${m}</td><td class="num">${fmtNum((h.inactivos?.m || [])[i])}</td></tr>`; });
   html += `<tr class="totrow"><td>Total</td><td class="num">${inactTotal} de 1440 = ${inactPct}%</td></tr></tbody></table></div>`;
   if (h.inactivos?.causa) html += `<p style="margin:6px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Causa:</b> ${esc(h.inactivos.causa)}</p>`;
   html += '<h4>Puestos parados por causa</h4>';
@@ -1448,50 +1346,32 @@ function renderPanel(r, host){
   html += matrixHTML(corregidosDefs, h.corregidos, 'Causa');
   html += '</section>';
   html += '<section class="rep-sec"><h3>Novedades de planta</h3>';
-  html += novedadesHTML(r.novedadesPlanta);
-  html += '</section>';
+  html += novedadesHTML(r.novedadesPlanta); html += '</section>';
   html += '<section class="rep-sec"><h3>Procesos húmedos</h3>';
   html += '<h4>Inventario de Unipacks en Urdido</h4>';
   html += simpleTable(['Título','Unipacks','Open-End'], hu.unipacks, x => [x.titulo, x.unipacks, x.openend]);
   html += '<h4>Urdido</h4>';
-  html += simpleTable(['Urdidora','Estilo','Lote','(Mh-Mph)'], hu.urdido,
-    x => [x.urdidora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += simpleTable(['Urdidora','Estilo','Lote','(Mh-Mph)'], hu.urdido, x => [x.urdidora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
   html += '<h4>Teñido</h4>';
-  html += simpleTable(['Tren','Estilo','Lote','(Mh-Mph)','Observación'], hu.tenido,
-    x => [x.tren, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
+  html += simpleTable(['Tren','Estilo','Lote','(Mh-Mph)','Observación'], hu.tenido, x => [x.tren, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
   html += '<h4>Reurdido</h4>';
-  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.reurdido,
-    x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.reurdido, x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
   html += '<h4>Engomado</h4>';
   html += `<div class="kpis"><div class="kpi"><span>Metros engomados (día anterior)</span><b>${fmtNum(hu.engomado?.metros)}</b></div></div>`;
   html += '<h4>Registro diario de metros engomados</h4>';
-  html += simpleTable(['Fecha','Día','Metros Engomados'], hu.engomado?.dias,
-    x => [fmtDate(x.fecha), x.dia, x.metros]);
+  html += simpleTable(['Fecha','Día','Metros Engomados'], hu.engomado?.dias, x => [fmtDate(x.fecha), x.dia, x.metros]);
   const totalDias = (hu.engomado?.dias || []).reduce((s, x) => s + (Number(x.metros) || 0), 0);
-  if (totalDias > 0){
-    html += `<p style="margin:4px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Total registrado:</b> ${fmtNum(totalDias)} m</p>`;
-  }
+  if (totalDias > 0) html += `<p style="margin:4px 0 0;color:#d6e0eb;font-size:13px"><b style="color:#a3b4c6">Total registrado:</b> ${fmtNum(totalDias)} m</p>`;
   html += '<h4>Detalle de engomadoras</h4>';
-  html += simpleTable(['Engomadora','Estilo','Lote','(Mh-Mph)','Observación'], hu.engomado?.rows,
-    x => [x.engomadora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
+  html += simpleTable(['Engomadora','Estilo','Lote','(Mh-Mph)','Observación'], hu.engomado?.rows, x => [x.engomadora, x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '', x.obs]);
   html += '<h4>Pendientes por engomar</h4>';
-  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.engomado?.porEngomar,
-    x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
+  html += simpleTable(['Estilo','Lote','(Mh-Mph)'], hu.engomado?.porEngomar, x => [x.estilo, x.lote, (x.mh || x.mph) ? `(${x.mh || '—'}-${x.mph || '—'})` : '']);
   html += '<h4>Novedades de engomado</h4>';
-  html += novedadesHTML(hu.novedades);
-  html += '</section>';
+  html += novedadesHTML(hu.novedades); html += '</section>';
   html += '<section class="rep-sec"><h3>Tejeduría</h3>';
-  html += `<div class="kpis">
-      <div class="kpi"><span>Metros tejidos</span><b>${fmtNum(t.metros)}</b></div>
-      <div class="kpi"><span>Rot / hora</span><b>${fmtNum(t.rot)}</b></div>
-      <div class="kpi"><span>Telares cargados</span><b>${fmtNum(t.cargados)}</b></div>
-      <div class="kpi"><span>Telares operativos</span><b>${fmtNum(t.operativos)}</b></div>
-      <div class="kpi"><span>Telares parados</span><b>${fmtNum(t.parados)}</b></div>
-      <div class="kpi"><span>Cadenas en inventario</span><b>${fmtNum(t.cadenas)}</b></div>
-    </div>`;
+  html += `<div class="kpis"><div class="kpi"><span>Metros tejidos</span><b>${fmtNum(t.metros)}</b></div><div class="kpi"><span>Rot / hora</span><b>${fmtNum(t.rot)}</b></div><div class="kpi"><span>Telares cargados</span><b>${fmtNum(t.cargados)}</b></div><div class="kpi"><span>Telares operativos</span><b>${fmtNum(t.operativos)}</b></div><div class="kpi"><span>Telares parados</span><b>${fmtNum(t.parados)}</b></div><div class="kpi"><span>Cadenas en inventario</span><b>${fmtNum(t.cadenas)}</b></div></div>`;
   const causas = t.causas || {};
-  const totalCausas = ['mecanica','electronica','electrica','montaje','repuesto']
-    .reduce((s, k) => s + (Number(causas[k]) || 0), 0);
+  const totalCausas = ['mecanica','electronica','electrica','montaje','repuesto'].reduce((s, k) => s + (Number(causas[k]) || 0), 0);
   html += '<h4>Causas de telares parados</h4>';
   html += '<div class="rep-table-wrap"><table class="rep"><thead><tr><th>Causa</th><th style="text-align:center">Cantidad</th><th>Detalle</th></tr></thead><tbody>';
   html += `<tr><td class="lh">Mecánica</td><td class="num">${fmtNum(causas.mecanica)}</td><td></td></tr>`;
@@ -1510,207 +1390,105 @@ function renderPanel(r, host){
   html += `<tr><td class="lh">E.C.U.</td><td class="num">${fmtNum(otros.ecu)}</td><td></td></tr>`;
   html += `<tr><td class="lh">Falta de trama</td><td class="num">${fmtNum(otros.trama)}</td><td></td></tr>`;
   html += `<tr><td class="lh">Otros</td><td class="num">${fmtNum(otros.otros)}</td><td>${esc(otros.otrosDet || '')}</td></tr>`;
-  html += '</tbody></table></div>';
-  html += '</section>';
+  html += '</tbody></table></div>'; html += '</section>';
   html += '<section class="rep-sec"><h3>Planta de Acabado</h3>';
-  html += `<div class="kpis">
-      <div class="kpi"><span>Sanforizado</span><b>${fmtNum(a.sanforizado)}</b></div>
-      <div class="kpi"><span>Revisión</span><b>${fmtNum(a.revision)}</b></div>
-      <div class="kpi"><span>Corte</span><b>${fmtNum(a.corte)}</b></div>
-      <div class="kpi"><span>1ª calidad</span><b>${fmtNum(a.calidad)}%</b></div>
-      <div class="kpi"><span>Inventario tela cruda</span><b>${fmtNum(a.inventario)}</b></div>
-    </div>`;
+  html += `<div class="kpis"><div class="kpi"><span>Sanforizado</span><b>${fmtNum(a.sanforizado)}</b></div><div class="kpi"><span>Revisión</span><b>${fmtNum(a.revision)}</b></div><div class="kpi"><span>Corte</span><b>${fmtNum(a.corte)}</b></div><div class="kpi"><span>1ª calidad</span><b>${fmtNum(a.calidad)}%</b></div><div class="kpi"><span>Inventario tela cruda</span><b>${fmtNum(a.inventario)}</b></div></div>`;
   html += '<h4>Novedades de acabado</h4>';
-  html += novedadesHTML(a.novedades);
-  html += '</section></div>';
+  html += novedadesHTML(a.novedades); html += '</section></div>';
   host.innerHTML = html;
 }
 
 /* =========================================================================
    9. EXPORTACIÓN CSV
    ========================================================================= */
-function csvEscape(v){
-  const s = String(v ?? '');
-  return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
+function csvEscape(v){ const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function toCSV(rows){ return rows.map(r => r.map(csvEscape).join(',')).join('\r\n'); }
 function downloadCSV(filename, content){
   const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
+  const a = document.createElement('a'); a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 function detailedCSV(r){
-  const L = [];
-  const P = (...c) => L.push(c);
-  const h  = r.hilanderia || {};
-  const hu = r.humedos    || {};
-  const t  = r.tejeduria  || {};
-  const a  = r.acabado    || {};
-  P('Tipo', 'Informe Planta - Reporte Diario');
-  P('Fecha del informe', r.fecha || '');
-  P('Responsable', r.responsable || '');
-  P('Creado', r.creado || '');
-  P('Exportado', new Date().toISOString());
-  P('Archivo', fileBaseName(r) + '.csv');
-  P();
-  P('== HILANDERIA ==');
-  P('Concepto', 'Valor');
-  P('Kgs producidos en Open-End', nz(h.kgsOE));
-  P('Kgs producidos en Carda', nz(h.kgsCarda));
-  P();
-  P('Titulos Open-End');
-  P('Open-End', 'Titulo', 'Kilos', 'Uso');
-  (h.titulos || []).forEach(x => P(x.maquina, x.titulo, x.kilos, x.uso));
-  P();
-  P('Puestos Inactivos Open-End');
-  P('Open-End', 'Puestos');
+  const L = []; const P = (...c) => L.push(c);
+  const h  = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
+  P('Tipo', 'Informe Planta - Reporte Diario'); P('Fecha del informe', r.fecha || ''); P('Responsable', r.responsable || '');
+  P('Creado', r.creado || ''); P('Exportado', new Date().toISOString()); P('Archivo', fileBaseName(r) + '.csv'); P();
+  P('== HILANDERIA =='); P('Concepto', 'Valor');
+  P('Kgs producidos en Open-End', nz(h.kgsOE)); P('Kgs producidos en Carda', nz(h.kgsCarda)); P();
+  P('Titulos Open-End'); P('Open-End', 'Titulo', 'Kilos', 'Uso');
+  (h.titulos || []).forEach(x => P(x.maquina, x.titulo, x.kilos, x.uso)); P();
+  P('Puestos Inactivos Open-End'); P('Open-End', 'Puestos');
   const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
   MAQUINAS.forEach((m, i) => P(m, nz((h.inactivos?.m || [])[i])));
-  P('Total', inactTotal);
-  P('Porcentaje de 1440', ((inactTotal / 1440) * 100).toFixed(1) + '%');
-  P('Causa', h.inactivos?.causa || '');
-  P();
+  P('Total', inactTotal); P('Porcentaje de 1440', ((inactTotal / 1440) * 100).toFixed(1) + '%');
+  P('Causa', h.inactivos?.causa || ''); P();
   const pushMatrix = (titulo, defs, data) => {
-    P(titulo);
-    P('Causa', ...MAQUINAS, 'Total');
+    P(titulo); P('Causa', ...MAQUINAS, 'Total');
     const colTot = {}; MAQUINAS.forEach(m => colTot[m] = 0);
     defs.forEach(d => {
-      const row = (data && data[d.k]) || {};
-      let rt = 0;
+      const row = (data && data[d.k]) || {}; let rt = 0;
       const cells = MAQUINAS.map(m => {
-        const v = row[m];
-        const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
-        rt += n; colTot[m] += n;
-        return (v === '' || v === undefined || v === null) ? '' : n;
+        const v = row[m]; const n = (v === '' || v === undefined || v === null) ? 0 : Number(v) || 0;
+        rt += n; colTot[m] += n; return (v === '' || v === undefined || v === null) ? '' : n;
       });
       P(d.t, ...cells, rt);
     });
-    P('Total', ...MAQUINAS.map(m => colTot[m]),
-      MAQUINAS.reduce((s, m) => s + colTot[m], 0));
-    P();
+    P('Total', ...MAQUINAS.map(m => colTot[m]), MAQUINAS.reduce((s, m) => s + colTot[m], 0)); P();
   };
   const paradosDefs = h.paradosDefs || PARADOS_ROWS;
   const corregidosDefs = h.corregidosDefs || CORREGIDOS_ROWS;
   pushMatrix('Puestos Parados por Causa', paradosDefs, h.parados);
   pushMatrix('Puestos Corregidos por Causa', corregidosDefs, h.corregidos);
-  P('== NOVEDADES DE PLANTA ==');
-  P('N', 'Detalle');
-  (r.novedadesPlanta || []).forEach((n, i) => P(i + 1, n));
-  P();
-  P('== PROCESOS HUMEDOS ==');
-  P('Inventario de Unipacks en Urdido');
-  P('Titulo', 'Unipacks', 'Open-End');
-  (hu.unipacks || []).forEach(x => P(x.titulo, x.unipacks, x.openend));
-  P();
-  P('Urdido');
-  P('Urdidora', 'Estilo', 'Lote', 'Mh', 'Mph');
-  (hu.urdido || []).forEach(x => P(x.urdidora, x.estilo, x.lote, x.mh, x.mph));
-  P();
-  P('Tenido');
-  P('Tren', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
-  (hu.tenido || []).forEach(x => P(x.tren, x.estilo, x.lote, x.mh, x.mph, x.obs));
-  P();
-  P('Reurdido');
-  P('Estilo', 'Lote', 'Mh', 'Mph');
-  (hu.reurdido || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph));
-  P();
-  P('Engomado');
-  P('Metros engomados del dia anterior', nz(hu.engomado?.metros));
-  P('Registro diario de metros engomados');
-  P('Fecha', 'Dia', 'Metros Engomados');
-  (hu.engomado?.dias || []).forEach(x => P(x.fecha, x.dia, x.metros));
-  P();
-  P('Detalle de engomadoras');
-  P('Engomadora', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
-  (hu.engomado?.rows || []).forEach(x => P(x.engomadora, x.estilo, x.lote, x.mh, x.mph, x.obs));
-  P();
-  P('Pendientes por Engomar');
-  P('Estilo', 'Lote', 'Mh', 'Mph');
-  (hu.engomado?.porEngomar || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph));
-  P();
-  P('Novedades de Engomado');
-  (hu.novedades || []).forEach((n, i) => P(i + 1, n));
-  P();
-  P('== TEJEDURIA ==');
-  P('Concepto', 'Valor');
-  P('Metros tejidos del dia anterior', nz(t.metros));
-  P('Promedio Rot/hora', nz(t.rot));
-  P('Telares cargados', nz(t.cargados));
-  P('Telares operativos', nz(t.operativos));
-  P('Telares parados', nz(t.parados));
-  P('Cadenas inventario', nz(t.cadenas));
-  P();
-  P('Causas de telares parados');
-  P('Causa', 'Cantidad', 'Detalle');
-  P('Mecanica', nz(t.causas?.mecanica), '');
-  P('Electronica', nz(t.causas?.electronica), '');
-  P('Electrica', nz(t.causas?.electrica), '');
-  P('Montaje', nz(t.causas?.montaje), '');
-  P('Repuesto', nz(t.causas?.repuesto), t.causas?.repuestoTelares || '');
-  P();
-  P('Otros paros');
-  P('Causa', 'Cantidad', 'Detalle');
-  P('Presion de aire', nz(t.otros?.presion), '');
-  P('Orden superior', nz(t.otros?.orden), '');
+  P('== NOVEDADES DE PLANTA =='); P('N', 'Detalle');
+  (r.novedadesPlanta || []).forEach((n, i) => P(i + 1, n)); P();
+  P('== PROCESOS HUMEDOS =='); P('Inventario de Unipacks en Urdido'); P('Titulo', 'Unipacks', 'Open-End');
+  (hu.unipacks || []).forEach(x => P(x.titulo, x.unipacks, x.openend)); P();
+  P('Urdido'); P('Urdidora', 'Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.urdido || []).forEach(x => P(x.urdidora, x.estilo, x.lote, x.mh, x.mph)); P();
+  P('Tenido'); P('Tren', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
+  (hu.tenido || []).forEach(x => P(x.tren, x.estilo, x.lote, x.mh, x.mph, x.obs)); P();
+  P('Reurdido'); P('Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.reurdido || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph)); P();
+  P('Engomado'); P('Metros engomados del dia anterior', nz(hu.engomado?.metros));
+  P('Registro diario de metros engomados'); P('Fecha', 'Dia', 'Metros Engomados');
+  (hu.engomado?.dias || []).forEach(x => P(x.fecha, x.dia, x.metros)); P();
+  P('Detalle de engomadoras'); P('Engomadora', 'Estilo', 'Lote', 'Mh', 'Mph', 'Observacion');
+  (hu.engomado?.rows || []).forEach(x => P(x.engomadora, x.estilo, x.lote, x.mh, x.mph, x.obs)); P();
+  P('Pendientes por Engomar'); P('Estilo', 'Lote', 'Mh', 'Mph');
+  (hu.engomado?.porEngomar || []).forEach(x => P(x.estilo, x.lote, x.mh, x.mph)); P();
+  P('Novedades de Engomado'); (hu.novedades || []).forEach((n, i) => P(i + 1, n)); P();
+  P('== TEJEDURIA =='); P('Concepto', 'Valor');
+  P('Metros tejidos del dia anterior', nz(t.metros)); P('Promedio Rot/hora', nz(t.rot));
+  P('Telares cargados', nz(t.cargados)); P('Telares operativos', nz(t.operativos));
+  P('Telares parados', nz(t.parados)); P('Cadenas inventario', nz(t.cadenas)); P();
+  P('Causas de telares parados'); P('Causa', 'Cantidad', 'Detalle');
+  P('Mecanica', nz(t.causas?.mecanica), ''); P('Electronica', nz(t.causas?.electronica), '');
+  P('Electrica', nz(t.causas?.electrica), ''); P('Montaje', nz(t.causas?.montaje), '');
+  P('Repuesto', nz(t.causas?.repuesto), t.causas?.repuestoTelares || ''); P();
+  P('Otros paros'); P('Causa', 'Cantidad', 'Detalle');
+  P('Presion de aire', nz(t.otros?.presion), ''); P('Orden superior', nz(t.otros?.orden), '');
   P('Falta de urdimbre', nz(t.otros?.urdimbre), t.otros?.urdimbreDet || '');
-  P('Calidad', nz(t.otros?.calidad), '');
-  P('E.C.U.', nz(t.otros?.ecu), '');
-  P('Falta de trama', nz(t.otros?.trama), '');
-  P('Otros', nz(t.otros?.otros), t.otros?.otrosDet || '');
-  P();
-  P('== PLANTA ACABADO ==');
-  P('Seccion', 'Metros');
-  P('Sanforizado', nz(a.sanforizado));
-  P('Revision', nz(a.revision));
-  P('Corte', nz(a.corte));
-  P('General valor primera calidad (%)', nz(a.calidad));
-  P('Inventario Tela Cruda (Noria)', nz(a.inventario));
-  P();
-  P('Novedades de Acabado');
-  (a.novedades || []).forEach((n, i) => P(i + 1, n));
+  P('Calidad', nz(t.otros?.calidad), ''); P('E.C.U.', nz(t.otros?.ecu), '');
+  P('Falta de trama', nz(t.otros?.trama), ''); P('Otros', nz(t.otros?.otros), t.otros?.otrosDet || ''); P();
+  P('== PLANTA ACABADO =='); P('Seccion', 'Metros');
+  P('Sanforizado', nz(a.sanforizado)); P('Revision', nz(a.revision));
+  P('Corte', nz(a.corte)); P('General valor primera calidad (%)', nz(a.calidad));
+  P('Inventario Tela Cruda (Noria)', nz(a.inventario)); P();
+  P('Novedades de Acabado'); (a.novedades || []).forEach((n, i) => P(i + 1, n));
   return toCSV(L);
 }
 function summaryCSV(list){
   const exportado = new Date().toISOString();
-  const headers = [
-    'Fecha','Responsable','Creado','Exportado',
-    'Kgs Open-End','Kgs Carda',
-    'Puestos Inactivos','% Inactivos','Puestos Parados','Puestos Corregidos',
-    'Urdidoras','Registros Teñido','Metros Engomados',
-    'Metros Tejidos','Rot/hora','Telares Cargados','Telares Operativos','Telares Parados',
-    'Cadenas Inventario','Sanforizado','Revision','Corte','Primera Calidad %',
-    'Inventario Tela Cruda','Novedades Planta','Novedades Engomado','Novedades Acabado'
-  ];
+  const headers = ['Fecha','Responsable','Creado','Exportado','Kgs Open-End','Kgs Carda','Puestos Inactivos','% Inactivos','Puestos Parados','Puestos Corregidos','Urdidoras','Registros Teñido','Metros Engomados','Metros Tejidos','Rot/hora','Telares Cargados','Telares Operativos','Telares Parados','Cadenas Inventario','Sanforizado','Revision','Corte','Primera Calidad %','Inventario Tela Cruda','Novedades Planta','Novedades Engomado','Novedades Acabado'];
   const rows = [headers];
   list.forEach(r => {
-    const h  = r.hilanderia || {};
-    const hu = r.humedos    || {};
-    const t  = r.tejeduria  || {};
-    const a  = r.acabado    || {};
+    const h  = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
     const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
-    const paradosDefs = h.paradosDefs || PARADOS_ROWS;
-    const corregidosDefs = h.corregidosDefs || CORREGIDOS_ROWS;
-    const parTot = Object.values(h.parados || {}).reduce(
-      (s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
-    const corTot = Object.values(h.corregidos || {}).reduce(
-      (s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
-    rows.push([
-      r.fecha, r.responsable || '', r.creado || '', exportado,
-      nz(h.kgsOE), nz(h.kgsCarda),
-      inactTotal, ((inactTotal / 1440) * 100).toFixed(1) + '%',
-      parTot, corTot,
-      (hu.urdido || []).length, (hu.tenido || []).length,
-      nz(hu.engomado?.metros),
-      nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados),
-      nz(t.cadenas),
-      nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario),
-      (r.novedadesPlanta || []).join(' | '),
-      (hu.novedades || []).join(' | '),
-      (a.novedades || []).join(' | ')
-    ]);
+    const parTot = Object.values(h.parados || {}).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
+    const corTot = Object.values(h.corregidos || {}).reduce((s, row) => s + MAQUINAS.reduce((x, m) => x + (Number(row[m]) || 0), 0), 0);
+    rows.push([r.fecha, r.responsable || '', r.creado || '', exportado, nz(h.kgsOE), nz(h.kgsCarda), inactTotal, ((inactTotal / 1440) * 100).toFixed(1) + '%', parTot, corTot, (hu.urdido || []).length, (hu.tenido || []).length, nz(hu.engomado?.metros), nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados), nz(t.cadenas), nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario), (r.novedadesPlanta || []).join(' | '), (hu.novedades || []).join(' | '), (a.novedades || []).join(' | ')]);
   });
   return toCSV(rows);
 }
@@ -1722,28 +1500,10 @@ function renderHistory(){
   const list = sortByFechaDesc(loadAll());
   const tb = document.querySelector('#hist-table tbody');
   $('hist-count').textContent = list.length;
-  if (!list.length){
-    tb.innerHTML = '<tr><td colspan="6" class="empty">No hay informes guardados.</td></tr>';
-    return;
-  }
+  if (!list.length){ tb.innerHTML = '<tr><td colspan="6" class="empty">No hay informes guardados.</td></tr>'; return; }
   tb.innerHTML = list.map(r => {
-    const t = r.tejeduria || {};
-    const a = r.acabado || {};
-    const h = r.hilanderia || {};
-    return `<tr>
-      <td><span class="tag">${fmtDate(r.fecha)}</span></td>
-      <td>${fmtNum(h.kgsOE)}</td>
-      <td>${fmtNum(t.metros)}</td>
-      <td>${a.calidad !== '' && a.calidad !== undefined ? fmtNum(a.calidad) + '%' : '—'}</td>
-      <td>${fmtNum(t.parados)}</td>
-      <td class="acts">
-        <button class="btn soft mini" data-act="ver"  data-id="${r.id}">Ver</button>
-        <button class="btn soft mini" data-act="cargar" data-id="${r.id}">Cargar</button>
-        <button class="btn soft mini" data-act="csv"  data-id="${r.id}">CSV</button>
-        <button class="btn soft mini" data-act="pdf"  data-id="${r.id}">PDF</button>
-        <button class="btn danger mini" data-act="del" data-id="${r.id}">Eliminar</button>
-      </td>
-    </tr>`;
+    const t = r.tejeduria || {}; const a = r.acabado || {}; const h = r.hilanderia || {};
+    return `<tr><td><span class="tag">${fmtDate(r.fecha)}</span></td><td>${fmtNum(h.kgsOE)}</td><td>${fmtNum(t.metros)}</td><td>${a.calidad !== '' && a.calidad !== undefined ? fmtNum(a.calidad) + '%' : '—'}</td><td>${fmtNum(t.parados)}</td><td class="acts"><button class="btn soft mini" data-act="ver" data-id="${r.id}">Ver</button><button class="btn soft mini" data-act="cargar" data-id="${r.id}">Cargar</button><button class="btn soft mini" data-act="csv" data-id="${r.id}">CSV</button><button class="btn soft mini" data-act="pdf" data-id="${r.id}">PDF</button><button class="btn danger mini" data-act="del" data-id="${r.id}">Eliminar</button></td></tr>`;
   }).join('');
 }
 
@@ -1752,122 +1512,70 @@ function renderHistory(){
    ========================================================================= */
 function refreshPanelSelect(){
   const list = sortByFechaDesc(loadAll());
-  const sel = $('panel-select');
-  const prev = sel.value;
-  if (!list.length){
-    sel.innerHTML = '<option value="">— sin informes —</option>';
-    renderPanel(null, $('panel-body'));
-    updateFilenameHint();
-    return;
-  }
-  sel.innerHTML = list.map(r =>
-    `<option value="${r.id}">${fmtDate(r.fecha)} — ${r.responsable ? esc(r.responsable) : 'Sin responsable'}</option>`
-  ).join('');
+  const sel = $('panel-select'); const prev = sel.value;
+  if (!list.length){ sel.innerHTML = '<option value="">— sin informes —</option>'; renderPanel(null, $('panel-body')); updateFilenameHint(); return; }
+  sel.innerHTML = list.map(r => `<option value="${r.id}">${fmtDate(r.fecha)} — ${r.responsable ? esc(r.responsable) : 'Sin responsable'}</option>`).join('');
   if (list.some(r => r.id === prev)) sel.value = prev;
-  renderPanel(getById(sel.value), $('panel-body'));
-  updateFilenameHint();
+  renderPanel(getById(sel.value), $('panel-body')); updateFilenameHint();
 }
 function getById(id){ return loadAll().find(r => r.id === id) || null; }
 
 /* =========================================================================
    12. SINCRONIZACIÓN DESDE GITHUB
    ========================================================================= */
-const GITHUB_OWNER  = 'fherross3-ops';
-const GITHUB_REPO   = 'JTX-Reporte';
-const GITHUB_BRANCH = 'main';
-const SYNC_CACHE_KEY = 'reportes_sync_ts';
-const SYNC_INTERVAL_MS = 5 * 60 * 1000;
-
+const GITHUB_OWNER  = 'fherross3-ops'; const GITHUB_REPO = 'JTX-Reporte'; const GITHUB_BRANCH = 'main';
+const SYNC_CACHE_KEY = 'reportes_sync_ts'; const SYNC_INTERVAL_MS = 5 * 60 * 1000;
 async function syncFromGitHub(silencioso, force) {
   try {
     if (!force) {
       const lastSync = Number(sessionStorage.getItem(SYNC_CACHE_KEY) || '0');
-      if (Date.now() - lastSync < SYNC_INTERVAL_MS) {
-        if (!silencioso) toast('Ya sincronizado hace poco');
-        return;
-      }
+      if (Date.now() - lastSync < SYNC_INTERVAL_MS) { if (!silencioso) toast('Ya sincronizado hace poco'); return; }
     }
     if (!silencioso) toast('Sincronizando con GitHub…');
-
     const listUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/reportes/json?ref=${GITHUB_BRANCH}`;
     const res = await fetch(listUrl, { headers: { Accept: 'application/vnd.github+json' } });
     if (res.status === 404) { sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now())); return; }
     if (!res.ok) throw new Error(`GitHub list → ${res.status}`);
     const files = await res.json();
     if (!Array.isArray(files) || !files.length) { sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now())); return; }
-
     const descargados = [];
     for (const file of files) {
       if (!file.name.endsWith('.json')) continue;
       const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/reportes/json/${file.name}`;
       const rres = await fetch(rawUrl + '?t=' + Date.now());
       if (!rres.ok) continue;
-      let report;
-      try { report = await rres.json(); } catch(e) { continue; }
-      if (!report || !report.fecha) continue;
-      descargados.push(report);
+      let report; try { report = await rres.json(); } catch(e) { continue; }
+      if (!report || !report.fecha) continue; descargados.push(report);
     }
-
     const pesoReporte = (r) => {
-      let n = 0;
-      const h = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
-      if (h.kgsOE) n += 10;
-      if (h.kgsCarda) n += 5;
-      if ((h.titulos||[]).length) n += 5;
-      if ((hu.urdido||[]).length) n += 5;
-      if ((hu.tenido||[]).length) n += 5;
-      if ((hu.reurdido||[]).length) n += 5;
-      if ((hu.engomado?.rows||[]).length) n += 5;
-      if (t.cargados) n += 5; if (t.parados) n += 5;
-      if (a.calidad) n += 5; if (a.inventario) n += 3;
-      if ((r.novedadesPlanta||[]).length) n += 3;
-      if ((a.novedades||[]).length) n += 3;
+      let n = 0; const h = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
+      if (h.kgsOE) n += 10; if (h.kgsCarda) n += 5; if ((h.titulos||[]).length) n += 5;
+      if ((hu.urdido||[]).length) n += 5; if ((hu.tenido||[]).length) n += 5; if ((hu.reurdido||[]).length) n += 5;
+      if ((hu.engomado?.rows||[]).length) n += 5; if (t.cargados) n += 5; if (t.parados) n += 5;
+      if (a.calidad) n += 5; if (a.inventario) n += 3; if ((r.novedadesPlanta||[]).length) n += 3; if ((a.novedades||[]).length) n += 3;
       return n;
     };
-
     const porFecha = new Map();
     for (const rep of descargados) {
       const actual = porFecha.get(rep.fecha);
-      if (!actual || pesoReporte(rep) > pesoReporte(actual)) {
-        porFecha.set(rep.fecha, rep);
-      }
+      if (!actual || pesoReporte(rep) > pesoReporte(actual)) porFecha.set(rep.fecha, rep);
     }
-
-    const local = loadAll();
-    let nuevos = 0, actualizados = 0;
+    const local = loadAll(); let nuevos = 0, actualizados = 0;
     for (const [fecha, remote] of porFecha) {
       const idx = local.findIndex(r => r.fecha === fecha);
       if (idx >= 0) {
         if (pesoReporte(remote) >= pesoReporte(local[idx])) {
-          if (JSON.stringify(local[idx]) !== JSON.stringify(remote)) {
-            remote.id = local[idx].id;
-            local[idx] = remote;
-            actualizados++;
-          }
+          if (JSON.stringify(local[idx]) !== JSON.stringify(remote)) { remote.id = local[idx].id; local[idx] = remote; actualizados++; }
         }
-      } else {
-        if (!remote.id) remote.id = uid();
-        local.push(remote);
-        nuevos++;
-      }
+      } else { if (!remote.id) remote.id = uid(); local.push(remote); nuevos++; }
     }
-
     sessionStorage.setItem(SYNC_CACHE_KEY, String(Date.now()));
     if (nuevos > 0 || actualizados > 0) {
-      saveAll(local);
-      renderHistory();
-      refreshPanelSelect();
-      const partes = [];
-      if (nuevos > 0) partes.push(`${nuevos} nuevo(s)`);
-      if (actualizados > 0) partes.push(`${actualizados} actualizado(s)`);
+      saveAll(local); renderHistory(); refreshPanelSelect();
+      const partes = []; if (nuevos > 0) partes.push(`${nuevos} nuevo(s)`); if (actualizados > 0) partes.push(`${actualizados} actualizado(s)`);
       toast(`Sincronizado: ${partes.join(', ')}`);
-    } else {
-      if (!silencioso) toast('Todo sincronizado');
-    }
-  } catch (error) {
-    console.error('Sync error:', error);
-    if (!silencioso) toast('Error al sincronizar: ' + error.message, true);
-  }
+    } else { if (!silencioso) toast('Todo sincronizado'); }
+  } catch (error) { console.error('Sync error:', error); if (!silencioso) toast('Error al sincronizar: ' + error.message, true); }
 }
 
 /* =========================================================================
@@ -1879,17 +1587,13 @@ function init(){
   buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
   ['novedades_planta','novedades_engomado','novedades_acabado'].forEach(setupHighlight);
   setupEngDiasListeners();
-  MAQUINAS.forEach(m => $('inact_' + m).addEventListener('input', recalcInactivos));
+  MAQUINAS.forEach(m => $('inact_' + m).addEventListener('input', () => { recalcInactivos(); calcularCongruencia(); }));
   const hoy = new Date();
   const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
   $('fecha').value = iso;
-  if (!loadAll().length){
-    const semilla = Object.assign({}, EJEMPLO, { id: uid() });
-    saveAll([semilla]);
-  }
-  renderHistory();
-  refreshPanelSelect();
-  syncFromGitHub(true);
+  if (!loadAll().length){ const semilla = Object.assign({}, EJEMPLO, { id: uid() }); saveAll([semilla]); }
+  renderHistory(); refreshPanelSelect(); syncFromGitHub(true);
+  calcularCongruencia();
 }
 
 /* =========================================================================
@@ -1899,75 +1603,38 @@ document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    tab.classList.add('active');
-    $('view-' + tab.dataset.view).classList.add('active');
+    tab.classList.add('active'); $('view-' + tab.dataset.view).classList.add('active');
     if (tab.dataset.view === 'panel') refreshPanelSelect();
     if (tab.dataset.view === 'hist')  renderHistory();
   });
 });
 
 function buildSummaryRow(r) {
-  const h  = r.hilanderia || {};
-  const hu = r.humedos    || {};
-  const t  = r.tejeduria  || {};
-  const a  = r.acabado    || {};
+  const h  = r.hilanderia || {}; const hu = r.humedos || {}; const t = r.tejeduria || {}; const a = r.acabado || {};
   const inactTotal = (h.inactivos?.m || []).reduce((s, v) => s + (Number(v) || 0), 0);
   const pctInact   = ((inactTotal / 1440) * 100).toFixed(1);
-  return [
-    r.fecha || '', r.responsable || '',
-    nz(h.kgsOE), nz(h.kgsCarda), inactTotal, pctInact,
-    nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados),
-    nz(t.cadenas), nz(hu.engomado?.metros),
-    nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario),
-    (r.novedadesPlanta || []).join(' | ')
-  ];
+  return [r.fecha || '', r.responsable || '', nz(h.kgsOE), nz(h.kgsCarda), inactTotal, pctInact, nz(t.metros), nz(t.rot), nz(t.cargados), nz(t.operativos), nz(t.parados), nz(t.cadenas), nz(hu.engomado?.metros), nz(a.sanforizado), nz(a.revision), nz(a.corte), nz(a.calidad), nz(a.inventario), (r.novedadesPlanta || []).join(' | ')];
 }
 
 async function guardar() {
   const r = collect();
   if (!r.fecha) { toast('Debes indicar la fecha del informe', true); return; }
-
-  const all = loadAll();
-  const existente = all.find(x => x.fecha === r.fecha);
+  const all = loadAll(); const existente = all.find(x => x.fecha === r.fecha);
   if (existente) {
     if (!confirm(`Ya existe un informe con fecha ${fmtDate(r.fecha)}.\n¿Deseas reemplazarlo?`)) return;
-    r.id = existente.id;
-    const idx = all.findIndex(x => x.id === existente.id);
-    all[idx] = r;
-  } else {
-    all.push(r);
-  }
-  saveAll(all);
-  renderHistory();
-  refreshPanelSelect();
-
-  const filename = fileBaseName(r) + '.csv';
-  const csvContent = detailedCSV(r);
-  const summaryRow = buildSummaryRow(r);
-
+    r.id = existente.id; const idx = all.findIndex(x => x.id === existente.id); all[idx] = r;
+  } else { all.push(r); }
+  saveAll(all); renderHistory(); refreshPanelSelect();
+  const filename = fileBaseName(r) + '.csv'; const csvContent = detailedCSV(r); const summaryRow = buildSummaryRow(r);
   try {
-    const response = await fetch('/.netlify/functions/guardar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename, csvContent, summaryRow, reportJSON: r }),
-    });
-    if (!response.ok) {
-      const err = await response.json();
-      throw new Error(err.error || 'Error al guardar en GitHub');
-    }
-    const result = await response.json();
-    const accion = result.replaced ? 'actualizado' : 'añadido';
-    toast(`Guardado OK: CSV + JSON + ${accion} en consolidado`);
-    sessionStorage.removeItem(SYNC_CACHE_KEY);
-  } catch (error) {
-    toast('Guardado local OK, pero falló la subida a GitHub: ' + error.message, true);
-  }
-
+    const response = await fetch('/.netlify/functions/guardar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename, csvContent, summaryRow, reportJSON: r }) });
+    if (!response.ok) { const err = await response.json(); throw new Error(err.error || 'Error al guardar en GitHub'); }
+    const result = await response.json(); const accion = result.replaced ? 'actualizado' : 'añadido';
+    toast(`Guardado OK: CSV + JSON + ${accion} en consolidado`); sessionStorage.removeItem(SYNC_CACHE_KEY);
+  } catch (error) { toast('Guardado local OK, pero falló la subida a GitHub: ' + error.message, true); }
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelector('.tab[data-view="panel"]').classList.add('active');
-  $('view-panel').classList.add('active');
-
+  document.querySelector('.tab[data-view="panel"]').classList.add('active'); $('view-panel').classList.add('active');
   abrirModalCompartir(r);
 }
 $('btn-guardar').addEventListener('click', guardar);
@@ -1977,51 +1644,19 @@ $('btn-guardar-2').addEventListener('click', guardar);
    15. GENERACIÓN Y DESCARGA DE PDF
    ========================================================================= */
 let _pendingRegistro = null;
-
 async function generarPDFBlob(registro) {
   const overlay = document.createElement('div');
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 999999;
-    background: rgba(15,20,26,0.92); color: #e8eef4;
-    display: flex; flex-direction: column; gap: 14px;
-    align-items: center; justify-content: center;
-    font-family: "Segoe UI",Roboto,system-ui,sans-serif;
-    font-size: 16px; font-weight: 600; text-align: center; padding: 20px;
-  `;
-  overlay.innerHTML = `
-    <div style="font-size:36px">⏳</div>
-    <div>Generando PDF…</div>
-    <div style="font-size:12px;opacity:.7;font-weight:400;max-width:280px">
-      Espera unos segundos mientras se prepara el documento.
-    </div>
-  `;
+  overlay.style.cssText = `position: fixed; inset: 0; z-index: 999999; background: rgba(15,20,26,0.92); color: #e8eef4; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; font-family: "Segoe UI",Roboto,system-ui,sans-serif; font-size: 16px; font-weight: 600; text-align: center; padding: 20px;`;
+  overlay.innerHTML = `<div style="font-size:36px">⏳</div><div>Generando PDF…</div><div style="font-size:12px;opacity:.7;font-weight:400;max-width:280px">Espera unos segundos mientras se prepara el documento.</div>`;
   document.body.appendChild(overlay);
-
   const temp = document.createElement('div');
-  temp.style.cssText = `
-    position: absolute;
-    top: 0; left: 0;
-    width: 190mm;
-    background: #ffffff;
-    color: #111111;
-    font-family: "Segoe UI",Roboto,system-ui,sans-serif;
-    z-index: 1;
-  `;
+  temp.style.cssText = `position: absolute; top: 0; left: 0; width: 190mm; background: #ffffff; color: #111111; font-family: "Segoe UI",Roboto,system-ui,sans-serif; z-index: 1;`;
   document.body.appendChild(temp);
-  const prevOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-
+  const prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
   try {
-    const inner = document.createElement('div');
-    renderPanel(registro, inner);
-    temp.appendChild(inner);
-
-    const forceStyle = (sel, styles) => {
-      temp.querySelectorAll(sel).forEach(el => Object.assign(el.style, styles));
-    };
-    forceStyle('.report, .rep-sec, .subcard, .kpis, .rep-table-wrap', {
-      background: '#ffffff', border: 'none', boxShadow: 'none'
-    });
+    const inner = document.createElement('div'); renderPanel(registro, inner); temp.appendChild(inner);
+    const forceStyle = (sel, styles) => { temp.querySelectorAll(sel).forEach(el => Object.assign(el.style, styles)); };
+    forceStyle('.report, .rep-sec, .subcard, .kpis, .rep-table-wrap', { background: '#ffffff', border: 'none', boxShadow: 'none' });
     forceStyle('.rep-sec h3', { color: '#0b4a63', borderBottom: '2px solid #cfe6f1' });
     forceStyle('.rep-sec h4', { color: '#334455' });
     forceStyle('table.rep th', { background: '#eef4f8', color: '#333333' });
@@ -2029,268 +1664,108 @@ async function generarPDFBlob(registro) {
     forceStyle('table.rep td.tot', { background: '#e8f1f6', color: '#0b4a63' });
     forceStyle('table.rep tr.totrow td', { background: '#dbe9f2', color: '#0b4a63' });
     forceStyle('.kpi', { background: '#f5f8fb', border: '1px solid #cccccc' });
-    forceStyle('.kpi span', { color: '#555566' });
-    forceStyle('.kpi b', { color: '#0b4a63' });
+    forceStyle('.kpi span', { color: '#555566' }); forceStyle('.kpi b', { color: '#0b4a63' });
     forceStyle('.rep-head', { background: '#0b4a63', color: '#ffffff', padding: '10px 14px' });
     forceStyle('.rep-head h2, .rep-head .rep-kicker', { color: '#ffffff' });
     forceStyle('.rep-date', { background: '#c9ecf8', color: '#0b4a63', border: '1px solid #5bc8e8' });
-    forceStyle('.novedades li, .rep-sec *', { color: '#111111' });
-    forceStyle('.empty', { color: '#666666' });
-
-    resaltarPalabraEnContenedor(temp, 'operativ');
-    blindarVerde(temp);
-
+    forceStyle('.novedades li, .rep-sec *', { color: '#111111' }); forceStyle('.empty', { color: '#666666' });
+    resaltarPalabraEnContenedor(temp, 'operativ'); blindarVerde(temp);
     await new Promise(resolve => setTimeout(resolve, 800));
-
-    const opt = {
-      margin: [10, 10, 10, 10],
-      filename: fileBaseName(registro) + '.pdf',
-      image: { type: 'jpeg', quality: 0.95 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-        logging: false,
-        scrollX: 0,
-        scrollY: 0,
-        windowWidth: temp.scrollWidth,
-        windowHeight: temp.scrollHeight
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'avoid-all'] }
-    };
-
+    const opt = { margin: [10, 10, 10, 10], filename: fileBaseName(registro) + '.pdf', image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false, scrollX: 0, scrollY: 0, windowWidth: temp.scrollWidth, windowHeight: temp.scrollHeight }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'avoid-all'] } };
     const blob = await html2pdf().set(opt).from(temp).outputPdf('blob');
-
-    if (!blob || blob.size < 5000) {
-      throw new Error('PDF vacío o demasiado pequeño (canvas excedido)');
-    }
-
-    document.body.removeChild(temp);
-    document.body.removeChild(overlay);
-    document.body.style.overflow = prevOverflow;
+    if (!blob || blob.size < 5000) throw new Error('PDF vacío o demasiado pequeño (canvas excedido)');
+    document.body.removeChild(temp); document.body.removeChild(overlay); document.body.style.overflow = prevOverflow;
     return { blob, filename: opt.filename };
   } catch (error) {
     if (temp.parentNode) document.body.removeChild(temp);
     if (overlay.parentNode) document.body.removeChild(overlay);
-    document.body.style.overflow = prevOverflow;
-    throw error;
+    document.body.style.overflow = prevOverflow; throw error;
   }
 }
-
 async function descargarPDF(registro) {
   try {
-    toast('Generando PDF…');
-    const { blob, filename } = await generarPDFBlob(registro);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast('PDF descargado: ' + filename);
-  } catch (error) {
-    console.warn('html2pdf falló, usando impresión:', error);
-    toast('PDF grande detectado, usando "Guardar como PDF"…', true);
-    await imprimirPDF(registro);
-  }
+    toast('Generando PDF…'); const { blob, filename } = await generarPDFBlob(registro);
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500); toast('PDF descargado: ' + filename);
+  } catch (error) { console.warn('html2pdf falló, usando impresión:', error); toast('PDF grande detectado, usando "Guardar como PDF"…', true); await imprimirPDF(registro); }
 }
-
 async function imprimirPDF(registro) {
-  $('panel-select').value = registro.id || '';
-  renderPanel(registro, $('panel-body'));
-
-  resaltarPalabraEnContenedor($('panel-body'), 'operativ');
-  blindarVerde($('panel-body'));
-
+  $('panel-select').value = registro.id || ''; renderPanel(registro, $('panel-body'));
+  resaltarPalabraEnContenedor($('panel-body'), 'operativ'); blindarVerde($('panel-body'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelector('.tab[data-view="panel"]').classList.add('active');
-  $('view-panel').classList.add('active');
-  updateFilenameHint();
-
-  await new Promise(r => setTimeout(r, 300));
-
-  const baseName = fileBaseName(registro);
-  const originalTitle = document.title;
-  document.title = baseName;
-
-  const restoreTitle = () => {
-    document.title = originalTitle;
-    window.removeEventListener('afterprint', restoreTitle);
-  };
+  document.querySelector('.tab[data-view="panel"]').classList.add('active'); $('view-panel').classList.add('active');
+  updateFilenameHint(); await new Promise(r => setTimeout(r, 300));
+  const baseName = fileBaseName(registro); const originalTitle = document.title; document.title = baseName;
+  const restoreTitle = () => { document.title = originalTitle; window.removeEventListener('afterprint', restoreTitle); };
   window.addEventListener('afterprint', restoreTitle);
-
   toast('En el diálogo, elige "Guardar como PDF"');
-  setTimeout(() => {
-    window.print();
-    setTimeout(restoreTitle, 3000);
-  }, 200);
+  setTimeout(() => { window.print(); setTimeout(restoreTitle, 3000); }, 200);
 }
-
-function abrirModalCompartir(registro) {
-  _pendingRegistro = registro;
-  $('modal-share').classList.add('show');
-}
-function cerrarModalCompartir() {
-  $('modal-share').classList.remove('show');
-  _pendingRegistro = null;
-}
-$('modal-btn-pdf').addEventListener('click', async () => {
-  const r = _pendingRegistro;
-  cerrarModalCompartir();
-  if (r) await descargarPDF(r);
-});
-$('modal-btn-print').addEventListener('click', async () => {
-  const r = _pendingRegistro;
-  cerrarModalCompartir();
-  if (r) await imprimirPDF(r);
-});
+function abrirModalCompartir(registro) { _pendingRegistro = registro; $('modal-share').classList.add('show'); }
+function cerrarModalCompartir() { $('modal-share').classList.remove('show'); _pendingRegistro = null; }
+$('modal-btn-pdf').addEventListener('click', async () => { const r = _pendingRegistro; cerrarModalCompartir(); if (r) await descargarPDF(r); });
+$('modal-btn-print').addEventListener('click', async () => { const r = _pendingRegistro; cerrarModalCompartir(); if (r) await imprimirPDF(r); });
 $('modal-btn-cerrar').addEventListener('click', cerrarModalCompartir);
-$('modal-share').addEventListener('click', (e) => {
-  if (e.target.id === 'modal-share') cerrarModalCompartir();
-});
+$('modal-share').addEventListener('click', (e) => { if (e.target.id === 'modal-share') cerrarModalCompartir(); });
 
 function limpiar(){
   if (!confirm('¿Vaciar todos los campos del formulario?')) return;
   $('report-form').reset();
-  const hoy = new Date();
-  $('fecha').value = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+  const hoy = new Date(); $('fecha').value = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
   Object.keys(TABLES).forEach(k => setTable(k, [{}]));
-  // Restaurar causas por defecto
-  PARADOS_ROWS = [
-    { k:'inactivos', t:'Inactivos' },
-    { k:'ajustes',   t:'Ajustes'   },
-    { k:'fa',        t:'F.A.'      }
-  ];
-  CORREGIDOS_ROWS = [
-    { k:'ajustefuga', t:'Ajuste-Fuga'  },
-    { k:'fuentes',    t:'Fuentes'      },
-    { k:'fugas',      t:'Fugas'        },
-    { k:'amortig',    t:'Amortig/Fuga' }
-  ];
-  buildMatrix('mat_par', PARADOS_ROWS, 'par');
-  buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
-  recalcInactivos();
-  recalcEngDiasTotal();
-  refreshHighlights();
+  PARADOS_ROWS = [{ k:'inactivos', t:'Inactivos' }, { k:'ajustes', t:'Ajustes' }, { k:'fa', t:'F.A.' }];
+  CORREGIDOS_ROWS = [{ k:'ajustefuga', t:'Ajuste-Fuga' }, { k:'fuentes', t:'Fuentes' }, { k:'fugas', t:'Fugas' }, { k:'amortig', t:'Amortig/Fuga' }];
+  buildMatrix('mat_par', PARADOS_ROWS, 'par'); buildMatrix('mat_cor', CORREGIDOS_ROWS, 'cor');
+  recalcInactivos(); recalcEngDiasTotal(); refreshHighlights();
+  calcularCongruencia();
   toast('Formulario limpio');
 }
-$('btn-limpiar').addEventListener('click', limpiar);
-$('btn-limpiar-2').addEventListener('click', limpiar);
+$('btn-limpiar').addEventListener('click', limpiar); $('btn-limpiar-2').addEventListener('click', limpiar);
 
 $('btn-ejemplo').addEventListener('click', () => {
   if (!confirm('Se cargarán en el formulario los datos del informe adjunto (04/09/2026).\n¿Continuar?')) return;
-  fillForm(EJEMPLO);
-  toast('Informe adjunto cargado en el formulario');
+  fillForm(EJEMPLO); toast('Informe adjunto cargado en el formulario');
 });
-
-$('panel-select').addEventListener('change', e => {
-  renderPanel(getById(e.target.value), $('panel-body'));
-  updateFilenameHint();
-});
-
+$('panel-select').addEventListener('change', e => { renderPanel(getById(e.target.value), $('panel-body')); updateFilenameHint(); });
 $('btn-panel-cargar').addEventListener('click', () => {
-  const r = getById($('panel-select').value);
-  if (!r){ toast('No hay informe seleccionado', true); return; }
+  const r = getById($('panel-select').value); if (!r){ toast('No hay informe seleccionado', true); return; }
   fillForm(r);
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelector('.tab[data-view="form"]').classList.add('active');
-  $('view-form').classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  toast('Informe cargado en el formulario');
+  document.querySelector('.tab[data-view="form"]').classList.add('active'); $('view-form').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Informe cargado en el formulario');
 });
-
 $('btn-panel-csv').addEventListener('click', () => {
-  const r = getById($('panel-select').value);
-  if (!r){ toast('No hay informe seleccionado', true); return; }
-  const nombre = fileBaseName(r) + '.csv';
-  downloadCSV(nombre, detailedCSV(r));
-  toast('CSV exportado: ' + nombre);
+  const r = getById($('panel-select').value); if (!r){ toast('No hay informe seleccionado', true); return; }
+  const nombre = fileBaseName(r) + '.csv'; downloadCSV(nombre, detailedCSV(r)); toast('CSV exportado: ' + nombre);
 });
-
-$('btn-panel-pdf').addEventListener('click', async () => {
-  const r = getById($('panel-select').value);
-  if (!r){ toast('No hay informe seleccionado', true); return; }
-  await descargarPDF(r);
-});
-
-$('btn-panel-print').addEventListener('click', async () => {
-  const r = getById($('panel-select').value);
-  if (!r){ toast('No hay informe seleccionado', true); return; }
-  await imprimirPDF(r);
-});
-
+$('btn-panel-pdf').addEventListener('click', async () => { const r = getById($('panel-select').value); if (!r){ toast('No hay informe seleccionado', true); return; } await descargarPDF(r); });
+$('btn-panel-print').addEventListener('click', async () => { const r = getById($('panel-select').value); if (!r){ toast('No hay informe seleccionado', true); return; } await imprimirPDF(r); });
 $('btn-panel-borrar').addEventListener('click', () => {
-  const id = $('panel-select').value;
-  const r = getById(id);
-  if (!r){ toast('No hay informe seleccionado', true); return; }
+  const id = $('panel-select').value; const r = getById(id); if (!r){ toast('No hay informe seleccionado', true); return; }
   if (!confirm(`¿Eliminar el informe del ${fmtDate(r.fecha)}?`)) return;
-  saveAll(loadAll().filter(x => x.id !== id));
-  renderHistory();
-  refreshPanelSelect();
-  toast('Informe eliminado');
+  saveAll(loadAll().filter(x => x.id !== id)); renderHistory(); refreshPanelSelect(); toast('Informe eliminado');
 });
-
 document.querySelector('#hist-table tbody').addEventListener('click', async e => {
-  const btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  const id = btn.dataset.id;
-  const act = btn.dataset.act;
-  const r = getById(id);
-  if (!r) return;
-
-  if (act === 'ver'){
-    $('panel-select').value = id;
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.querySelector('.tab[data-view="panel"]').classList.add('active');
-    $('view-panel').classList.add('active');
-    renderPanel(r, $('panel-body'));
-    updateFilenameHint();
-  } else if (act === 'cargar'){
-    fillForm(r);
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.querySelector('.tab[data-view="form"]').classList.add('active');
-    $('view-form').classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    toast('Informe cargado en el formulario');
-  } else if (act === 'csv'){
-    const nombre = fileBaseName(r) + '.csv';
-    downloadCSV(nombre, detailedCSV(r));
-    toast('CSV exportado: ' + nombre);
-  } else if (act === 'pdf'){
-    await descargarPDF(r);
-  } else if (act === 'del'){
-    if (!confirm(`¿Eliminar el informe del ${fmtDate(r.fecha)}?`)) return;
-    saveAll(loadAll().filter(x => x.id !== id));
-    renderHistory();
-    refreshPanelSelect();
-    toast('Informe eliminado');
-  }
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const id = btn.dataset.id; const act = btn.dataset.act; const r = getById(id); if (!r) return;
+  if (act === 'ver'){ $('panel-select').value = id; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.querySelector('.tab[data-view="panel"]').classList.add('active'); $('view-panel').classList.add('active'); renderPanel(r, $('panel-body')); updateFilenameHint(); }
+  else if (act === 'cargar'){ fillForm(r); document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.querySelector('.tab[data-view="form"]').classList.add('active'); $('view-form').classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Informe cargado en el formulario'); }
+  else if (act === 'csv'){ const nombre = fileBaseName(r) + '.csv'; downloadCSV(nombre, detailedCSV(r)); toast('CSV exportado: ' + nombre); }
+  else if (act === 'pdf'){ await descargarPDF(r); }
+  else if (act === 'del'){ if (!confirm(`¿Eliminar el informe del ${fmtDate(r.fecha)}?`)) return; saveAll(loadAll().filter(x => x.id !== id)); renderHistory(); refreshPanelSelect(); toast('Informe eliminado'); }
 });
-
 $('btn-hist-sync').addEventListener('click', () => syncFromGitHub(false, true));
-
 $('btn-hist-resumen').addEventListener('click', () => {
-  const list = sortByFechaDesc(loadAll());
-  if (!list.length){ toast('No hay informes para exportar', true); return; }
-  const nombre = aggregateBaseName('resumen', list) + '.csv';
-  downloadCSV(nombre, summaryCSV(list));
-  toast(`Resumen exportado: ${nombre} (${list.length} informes)`);
+  const list = sortByFechaDesc(loadAll()); if (!list.length){ toast('No hay informes para exportar', true); return; }
+  const nombre = aggregateBaseName('resumen', list) + '.csv'; downloadCSV(nombre, summaryCSV(list)); toast(`Resumen exportado: ${nombre} (${list.length} informes)`);
 });
-
 $('btn-hist-todo').addEventListener('click', () => {
-  const list = sortByFechaDesc(loadAll());
-  if (!list.length){ toast('No hay informes para exportar', true); return; }
-  const partes = list.map(r => {
-    const head = [`INFORME DEL ${fmtDate(r.fecha)}`, ''];
-    return toCSV([head]) + '\r\n' + detailedCSV(r);
-  });
-  const nombre = aggregateBaseName('detallado', list) + '.csv';
-  downloadCSV(nombre, partes.join('\r\n\r\n'));
-  toast(`Detallado exportado: ${nombre} (${list.length} informes)`);
+  const list = sortByFechaDesc(loadAll()); if (!list.length){ toast('No hay informes para exportar', true); return; }
+  const partes = list.map(r => { const head = [`INFORME DEL ${fmtDate(r.fecha)}`, '']; return toCSV([head]) + '\r\n' + detailedCSV(r); });
+  const nombre = aggregateBaseName('detallado', list) + '.csv'; downloadCSV(nombre, partes.join('\r\n\r\n')); toast(`Detallado exportado: ${nombre} (${list.length} informes)`);
 });
 
 /* =========================================================================
@@ -2300,96 +1775,36 @@ const EJEMPLO = {
   fecha: '2026-09-04', responsable: '',
   hilanderia: {
     kgsOE: '', kgsCarda: '',
-    titulos: [
-      { maquina:'01', titulo:'Ne 10',  kilos:'1200', uso:'Urdido' },
-      { maquina:'02', titulo:'Ne 20',  kilos:'850',  uso:'Ventas' },
-      { maquina:'02', titulo:'Ne 5.6', kilos:'640',  uso:'Trama'  },
-      { maquina:'02', titulo:'Ne 8',   kilos:'980',  uso:'Trama'  },
-      { maquina:'03', titulo:'Ne 8',   kilos:'1100', uso:'Urdido' },
-      { maquina:'04', titulo:'Ne 10',  kilos:'720',  uso:'Urdido' },
-      { maquina:'05', titulo:'Ne 16',  kilos:'540',  uso:'Ventas' }
-    ],
+    titulos: [{ maquina:'01', titulo:'Ne 10', kilos:'1200', uso:'Urdido' },{ maquina:'02', titulo:'Ne 20', kilos:'850', uso:'Ventas' },{ maquina:'02', titulo:'Ne 5.6', kilos:'640', uso:'Trama' },{ maquina:'02', titulo:'Ne 8', kilos:'980', uso:'Trama' },{ maquina:'03', titulo:'Ne 8', kilos:'1100', uso:'Urdido' },{ maquina:'04', titulo:'Ne 10', kilos:'720', uso:'Urdido' },{ maquina:'05', titulo:'Ne 16', kilos:'540', uso:'Ventas' }],
     inactivos: { m: [0, 64, 79, 52, 0], causa: 'Fuentes de poder — 195 puestos' },
-    parados: {
-      inactivos: { '01':11, '02':11, '03':11, '04':11, '05':6 },
-      ajustes:   { '01':8,  '02':8,  '03':5,  '04':21, '05':3 },
-      fa:        { '01':0,  '02':64, '03':79, '04':52, '05':0 }
-    },
-    corregidos: {
-      ajustefuga: { '02':7 }, fuentes: { '02':9 },
-      fugas: { '04':30 }, amortig: { '01':8 }
-    }
+    parados: { inactivos: { '01':11, '02':11, '03':11, '04':11, '05':6 }, ajustes: { '01':8, '02':8, '03':5, '04':21, '05':3 }, fa: { '01':0, '02':64, '03':79, '04':52, '05':0 } },
+    corregidos: { ajustefuga: { '02':7 }, fuentes: { '02':9 }, fugas: { '04':30 }, amortig: { '01':8 } }
   },
-  novedadesPlanta: [
-    'Parada la Recuperadora de Cinta (Abridora BO-R) y regletas de púas. Sigue la novedad.',
-    'CL-R de sala de recuperación (máquina trabajando) en espera de repuestos.',
-    'Se para Carda Nr.3; se presume que la guarnición del tambor principal se despega, provocando daños graves en la estructura de la carda.',
-    'Se para motor de prefiltro de 75 HP y se va a montar uno de 100 HP para poder arrancar el área de cardado. Se paró todo el 3er turno, línea 2.'
-  ],
+  novedadesPlanta: ['Parada la Recuperadora de Cinta (Abridora BO-R) y regletas de púas. Sigue la novedad.', 'CL-R de sala de recuperación (máquina trabajando) en espera de repuestos.', 'Se para Carda Nr.3; se presume que la guarnición del tambor principal se despega, provocando daños graves en la estructura de la carda.', 'Se para motor de prefiltro de 75 HP y se va a montar uno de 100 HP para poder arrancar el área de cardado. Se paró todo el 3er turno, línea 2.'],
   humedos: {
-    unipacks: [
-      { titulo:'Ne 10', unipacks:'14', openend:'01' },
-      { titulo:'Ne 10', unipacks:'06', openend:'04' },
-      { titulo:'Ne 8',  unipacks:'13', openend:'05' },
-      { titulo:'Ne 8',  unipacks:'02', openend:'03' },
-      { titulo:'Ne 10 slub', unipacks:'2.5', openend:'???' }
-    ],
-    urdido: [
-      { urdidora:'01', estilo:'Victoria 250.', lote:'1054', mh:'12', mph:'16' },
-      { urdidora:'02', estilo:'Arandano Dark', lote:'2079', mh:'11', mph:'14' },
-      { urdidora:'03', estilo:'Arandano Negro', lote:'3058', mh:'01', mph:'14' },
-      { urdidora:'04', estilo:'Indigo Soft', lote:'4070', mh:'01', mph:'12' }
-    ],
-    tenido: [
-      { tren:'Belloit 1', estilo:'Arandano Negro', lote:'301189', mh:'14', mph:'14', obs:'Arrancó a las 6:40 AM' },
-      { tren:'Belloit 2', estilo:'Victoria 250.', lote:'1054', mh:'11', mph:'16', obs:'' },
-      { tren:'Belloit 2', estilo:'Arandano Dark', lote:'2079', mh:'10', mph:'16', obs:'En el Creel' }
-    ],
-    reurdido: [
-      { estilo:'Fashion', lote:'102187', mh:'10', mph:'14' },
-      { estilo:'Cepe Dark', lote:'202188', mh:'12', mph:'12' }
-    ],
+    unipacks: [{ titulo:'Ne 10', unipacks:'14', openend:'01' },{ titulo:'Ne 10', unipacks:'06', openend:'04' },{ titulo:'Ne 8', unipacks:'13', openend:'05' },{ titulo:'Ne 8', unipacks:'02', openend:'03' },{ titulo:'Ne 10 slub', unipacks:'2.5', openend:'???' }],
+    urdido: [{ urdidora:'01', estilo:'Victoria 250.', lote:'1054', mh:'12', mph:'16' },{ urdidora:'02', estilo:'Arandano Dark', lote:'2079', mh:'11', mph:'14' },{ urdidora:'03', estilo:'Arandano Negro', lote:'3058', mh:'01', mph:'14' },{ urdidora:'04', estilo:'Indigo Soft', lote:'4070', mh:'01', mph:'12' }],
+    tenido: [{ tren:'Belloit 1', estilo:'Arandano Negro', lote:'301189', mh:'14', mph:'14', obs:'Arrancó a las 6:40 AM' },{ tren:'Belloit 2', estilo:'Victoria 250.', lote:'1054', mh:'11', mph:'16', obs:'' },{ tren:'Belloit 2', estilo:'Arandano Dark', lote:'2079', mh:'10', mph:'16', obs:'En el Creel' }],
+    reurdido: [{ estilo:'Fashion', lote:'102187', mh:'10', mph:'14' },{ estilo:'Cepe Dark', lote:'202188', mh:'12', mph:'12' }],
     engomado: {
       metros: 29016,
-      dias: [
-        { fecha:'2026-08-29', dia:'Sábado',    metros:'28500' },
-        { fecha:'2026-08-30', dia:'Domingo',   metros:'0'     },
-        { fecha:'2026-08-31', dia:'Lunes',     metros:'30120' },
-        { fecha:'2026-09-01', dia:'Martes',    metros:'29840' },
-        { fecha:'2026-09-02', dia:'Miércoles', metros:'31050' },
-        { fecha:'2026-09-03', dia:'Jueves',    metros:'29600' },
-        { fecha:'2026-09-04', dia:'Viernes',   metros:'29016' }
-      ],
-      rows: [
-        { engomadora:'01', estilo:'', lote:'', mh:'', mph:'', obs:'Sin material' },
-        { engomadora:'02', estilo:'Mulberry', lote:'301184', mh:'14', mph:'14', obs:'En proceso cadena Nro. 3' },
-        { engomadora:'02', estilo:'Fashion', lote:'412186', mh:'', mph:'', obs:'En el Creel cargado — Stand By' }
-      ],
-      porEngomar: [
-        { estilo:'Amazonas XIII', lote:'1039', mh:'18', mph:'18' },
-        { estilo:'Fashion Oscuro', lote:'4022186', mh:'12', mph:'12' }
-      ]
+      dias: [{ fecha:'2026-08-29', dia:'Sábado', metros:'28500' },{ fecha:'2026-08-30', dia:'Domingo', metros:'0' },{ fecha:'2026-08-31', dia:'Lunes', metros:'30120' },{ fecha:'2026-09-01', dia:'Martes', metros:'29840' },{ fecha:'2026-09-02', dia:'Miércoles', metros:'31050' },{ fecha:'2026-09-03', dia:'Jueves', metros:'29600' },{ fecha:'2026-09-04', dia:'Viernes', metros:'29016' }],
+      rows: [{ engomadora:'01', estilo:'', lote:'', mh:'', mph:'', obs:'Sin material' },{ engomadora:'02', estilo:'Mulberry', lote:'301184', mh:'14', mph:'14', obs:'En proceso cadena Nro. 3' },{ engomadora:'02', estilo:'Fashion', lote:'412186', mh:'', mph:'', obs:'En el Creel cargado — Stand By' }],
+      porEngomar: [{ estilo:'Amazonas XIII', lote:'1039', mh:'18', mph:'18' },{ estilo:'Fashion Oscuro', lote:'4022186', mh:'12', mph:'12' }]
     },
     novedades: ['No hay existencia de PVA en planta. Sigue la novedad.']
   },
   tejeduria: {
     metros: 20208, rot: 1.09, cargados: 91, operativos: 66, parados: 46, cadenas: 56,
-    causas: { mecanica: 8, electronica: 4, electrica: 0, montaje: 1, repuesto: 6,
-      repuestoTelares: '5, 47, 73, 33, 108, 43' },
-    otros: { presion: 0, orden: 15, urdimbre: 5,
-      urdimbreDet: 'Amazonas (4), Indigo Oscuro (1)',
-      calidad: 0, ecu: 2, trama: 0,
-      otros: 3, otrosDet: 'Ausentismo: 3 telares' }
+    causas: { mecanica: 8, electronica: 4, electrica: 0, montaje: 1, repuesto: 6, repuestoTelares: '5, 47, 73, 33, 108, 43' },
+    otros: { presion: 0, orden: 15, urdimbre: 5, urdimbreDet: 'Amazonas (4), Indigo Oscuro (1)', calidad: 0, ecu: 2, trama: 0, otros: 3, otrosDet: 'Ausentismo: 3 telares' }
   },
-  acabado: {
-    sanforizado: 29768, revision: 20824, corte: 19501,
-    calidad: 71.23, inventario: 55858,
-    novedades: [
-      'Cibitex: 1 hora de paro por cambio de título / cambio de estilo / ensarte.',
-      'Corte: 7 horas de paro por falta de tela revisada.'
-    ]
-  }
+  acabado: { sanforizado: 29768, revision: 20824, corte: 19501, calidad: 71.23, inventario: 55858, novedades: ['Cibitex: 1 hora de paro por cambio de título / cambio de estilo / ensarte.', 'Corte: 7 horas de paro por falta de tela revisada.'] }
 };
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.closest && e.target.closest('#view-form')) calcularCongruencia();
+});
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
