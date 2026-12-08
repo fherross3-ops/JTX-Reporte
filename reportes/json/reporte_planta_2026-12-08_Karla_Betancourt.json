@@ -2,7 +2,7 @@
   "id": "mxeneetz9x9mh",
   "fecha": "2026-12-08",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-08T13:17:14.355Z",
+  "creado": "2026-12-08T13:40:16.042Z",
   "hilanderia": {
     "kgsOE": 3430.7,
     "kgsCarda": 5413,
@@ -208,19 +208,9 @@
   "humedos": {
     "unipacks": [
       {
-        "titulo": "6,55",
-        "unipacks": "2",
-        "openend": "2"
-      },
-      {
-        "titulo": "6,55",
-        "unipacks": "1",
-        "openend": "1"
-      },
-      {
-        "titulo": "10",
-        "unipacks": "4",
-        "openend": "4"
+        "titulo": "Sin material",
+        "unipacks": "0",
+        "openend": "0"
       }
     ],
     "urdido": [
@@ -264,17 +254,17 @@
       },
       {
         "tren": "Belloit 2",
-        "estilo": "Fashion oscuro",
-        "lote": "3005",
-        "mh": "08",
+        "estilo": "Soft",
+        "lote": "4008",
+        "mh": "01",
         "mph": "12",
-        "obs": "Terminar lote"
+        "obs": ""
       },
       {
         "tren": "En crell",
-        "estilo": "Indigo oscuro",
-        "lote": "4008",
-        "mh": "6",
+        "estilo": "Fashion oscuro",
+        "lote": "3005",
+        "mh": "01",
         "mph": "12",
         "obs": ""
       }
@@ -331,7 +321,7 @@
     "metros": 8367,
     "rot": "",
     "cargados": 81,
-    "operativos": 36,
+    "operativos": 40,
     "parados": 76,
     "cadenas": 27,
     "causas": {
@@ -344,7 +334,7 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 52,
+      "orden": 48,
       "urdimbre": 8,
       "urdimbreDet": "03- Oxigeno 02- Amazonas XIII 03- Aurora",
       "calidad": "",
