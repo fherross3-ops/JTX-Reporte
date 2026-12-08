@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-08
 Responsable,Karla Betancourt
-Creado,2026-12-08T13:17:14.355Z
-Exportado,2026-12-08T13:17:15.137Z
+Creado,2026-12-08T13:40:03.770Z
+Exportado,2026-12-08T13:40:04.662Z
 Archivo,reporte_planta_2026-12-08_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -64,9 +64,7 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Titulo,Unipacks,Open-End
-"6,55",2,2
-"6,55",1,1
-10,4,4
+Sin material,0,0
 
 Urdido
 Urdidora,Estilo,Lote,Mh,Mph
@@ -78,8 +76,8 @@ Urdidora,Estilo,Lote,Mh,Mph
 Tenido
 Tren,Estilo,Lote,Mh,Mph,Observacion
 Beloit 02,Sin material,,,,
-Belloit 2,Fashion oscuro,3005,08,12,Terminar lote
-En crell,Indigo oscuro,4008,6,12,
+Belloit 2,Soft,4008,01,12,
+En crell,Fashion oscuro,3005,01,12,
 
 Reurdido
 Estilo,Lote,Mh,Mph
@@ -110,7 +108,7 @@ Concepto,Valor
 Metros tejidos del dia anterior,8367
 Promedio Rot/hora,
 Telares cargados,81
-Telares operativos,36
+Telares operativos,40
 Telares parados,76
 Cadenas inventario,27
 
@@ -125,7 +123,7 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,52,
+Orden superior,48,
 Falta de urdimbre,8,03- Oxigeno 02- Amazonas XIII 03- Aurora
 Calidad,,
 E.C.U.,4,
