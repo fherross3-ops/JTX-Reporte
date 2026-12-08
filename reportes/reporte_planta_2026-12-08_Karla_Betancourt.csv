@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-08
 Responsable,Karla Betancourt
-Creado,2026-12-08T12:49:39.665Z
-Exportado,2026-12-08T12:49:40.600Z
+Creado,2026-12-08T12:55:58.774Z
+Exportado,2026-12-08T12:55:59.798Z
 Archivo,reporte_planta_2026-12-08_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -40,10 +40,15 @@ Total,55,34,92,25,26,232
 Puestos Corregidos por Causa
 Causa,01,02,03,04,05,Total
 Caja de mando,4,11,3,0,0,18
-Fugas,,,,,,0
-Amortig/Fuga,,,,,,0
-Motorrotor,,,,,,0
-Total,4,11,3,0,0,18
+Motor de arrastre,5,6,9,1,3,24
+Motorrotor,35,16,11,7,11,80
+Amortiguador,10,2,10,4,9,35
+Motor de compensacion,0,4,0,0,0,4
+Ramal,5,3,5,0,1,14
+Corolab,4,3,1,0,0,8
+Electrovalvula,1,1,2,0,0,4
+Tarjeta CAM -BUS,0,1,0,0,0,1
+Total,64,47,41,12,24,188
 
 == NOVEDADES DE PLANTA ==
 N,Detalle
@@ -53,7 +58,7 @@ N,Detalle
 4,- open end 03 parada por motor de aspiracion (cambio de rodamiento )su salida fue ejecutada el dia de ayer 07/12/2026 Sigue novedad
 5,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
 6,- Open end 01 se reemplaza   24 puestos por cambio de manguera. 6 ml
-7,-En la open end 02 Se recuperan  10 puestos por fuga de aire (deforme de queso)
+7,-En la open end 02 Se recuperan  10 puestos por fuga de aire (deforme de queso) Sigue la novedad
 8,- En la open end 05 se recuperan 03 puestos.
 
 == PROCESOS HUMEDOS ==
