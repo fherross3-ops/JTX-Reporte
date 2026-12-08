@@ -2,7 +2,7 @@
   "id": "mxeneetz9x9mh",
   "fecha": "2026-12-08",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-08T12:55:58.774Z",
+  "creado": "2026-12-08T13:13:12.834Z",
   "hilanderia": {
     "kgsOE": 3430.7,
     "kgsCarda": 5413,
@@ -228,7 +228,7 @@
         "urdidora": "01",
         "estilo": "Farina",
         "lote": "1005",
-        "mh": "04",
+        "mh": "07",
         "mph": "14"
       },
       {
@@ -240,16 +240,16 @@
       },
       {
         "urdidora": "03",
-        "estilo": "Fashion oscuro",
-        "lote": "3005",
-        "mh": "9",
+        "estilo": "Indigo oscuro",
+        "lote": "3006",
+        "mh": "1",
         "mph": "12"
       },
       {
         "urdidora": "04",
-        "estilo": "Indigo oscuro",
-        "lote": "4008",
-        "mh": "07",
+        "estilo": "Fashion oscuro",
+        "lote": "4009",
+        "mh": "02",
         "mph": "12"
       }
     ],
@@ -283,13 +283,13 @@
       {
         "estilo": "Indigo oscuro",
         "lote": "302016",
-        "mh": "6",
+        "mh": "10",
         "mph": "12"
       },
       {
         "estilo": "Fashion oscuro",
         "lote": "402017",
-        "mh": "12",
+        "mh": "01",
         "mph": "12"
       }
     ],
@@ -307,9 +307,9 @@
           "engomadora": "Engomadora 01",
           "estilo": "Indigo oacuro dark blue",
           "lote": "402015",
-          "mh": "4",
-          "mph": "12",
-          "obs": "En procesos cadena #4"
+          "mh": "9",
+          "mph": "9",
+          "obs": "En procesos cadena #9"
         }
       ],
       "porEngomar": [
