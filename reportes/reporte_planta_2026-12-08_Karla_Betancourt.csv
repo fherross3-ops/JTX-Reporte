@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-08
 Responsable,Karla Betancourt
-Creado,2026-12-08T12:44:31.519Z
-Exportado,2026-12-08T12:44:32.328Z
+Creado,2026-12-08T12:49:39.665Z
+Exportado,2026-12-08T12:49:40.600Z
 Archivo,reporte_planta_2026-12-08_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -39,11 +39,11 @@ Total,55,34,92,25,26,232
 
 Puestos Corregidos por Causa
 Causa,01,02,03,04,05,Total
-Ajuste-Fuga,,,,,,0
-Fuentes,,,,,,0
+Caja de mando,4,11,3,0,0,18
 Fugas,,,,,,0
 Amortig/Fuga,,,,,,0
-Total,0,0,0,0,0,0
+Motorrotor,,,,,,0
+Total,4,11,3,0,0,18
 
 == NOVEDADES DE PLANTA ==
 N,Detalle
