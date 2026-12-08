@@ -1,0 +1,318 @@
+{
+  "id": "mxeneetz9x9mh",
+  "fecha": "2026-12-08",
+  "responsable": "Karla Betancourt",
+  "creado": "2026-12-08T12:00:57.241Z",
+  "hilanderia": {
+    "kgsOE": 3430.7,
+    "kgsCarda": 5413,
+    "titulos": [
+      {
+        "maquina": "01",
+        "titulo": "6,55 mezcla 03",
+        "kilos": "1279.2",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "02",
+        "titulo": "6,55 mezcla 03",
+        "kilos": "622.7",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "03",
+        "titulo": "Parada por rodamiento",
+        "kilos": "0",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "04",
+        "titulo": "Ne 10 mezcla 03",
+        "kilos": "963.9",
+        "uso": "Urdido"
+      },
+      {
+        "maquina": "05",
+        "titulo": "16 escurriendo mezcla 02",
+        "kilos": "76.5",
+        "uso": "Ventas"
+      },
+      {
+        "maquina": "02",
+        "titulo": "5,6",
+        "kilos": "488.4",
+        "uso": "Trama"
+      }
+    ],
+    "inactivos": {
+      "m": [
+        38,
+        17,
+        17,
+        2,
+        12
+      ],
+      "causa": ""
+    },
+    "parados": {
+      "inactivos": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "ajustes": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "fa": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      }
+    },
+    "corregidos": {
+      "ajustefuga": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "fuentes": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "fugas": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      },
+      "amortig": {
+        "01": "",
+        "02": "",
+        "03": "",
+        "04": "",
+        "05": ""
+      }
+    },
+    "paradosDefs": [
+      {
+        "k": "inactivos",
+        "t": "Inactivos"
+      },
+      {
+        "k": "ajustes",
+        "t": "Ajustes"
+      },
+      {
+        "k": "fa",
+        "t": "F.A."
+      }
+    ],
+    "corregidosDefs": [
+      {
+        "k": "ajustefuga",
+        "t": "Ajuste-Fuga"
+      },
+      {
+        "k": "fuentes",
+        "t": "Fuentes"
+      },
+      {
+        "k": "fugas",
+        "t": "Fugas"
+      },
+      {
+        "k": "amortig",
+        "t": "Amortig/Fuga"
+      }
+    ]
+  },
+  "novedadesPlanta": [
+    "-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
+    "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
+    "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
+    "- open end 03 parada por motor de aspiracion (cambio de rodamiento )se programa la salida. Sigue novedad",
+    "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa",
+    "- Open end 01 se recuperan  18 puestos por cambio de manguera.",
+    "-En la open end 02 Se recuperan  15 puestos por fuga de aire (deforme de queso)",
+    "- En la open end 05 se recuperan 14 puesto por AJUSTES."
+  ],
+  "humedos": {
+    "unipacks": [
+      {
+        "titulo": "6,55",
+        "unipacks": "2",
+        "openend": "2"
+      },
+      {
+        "titulo": "6,55",
+        "unipacks": "1",
+        "openend": "1"
+      },
+      {
+        "titulo": "10",
+        "unipacks": "4",
+        "openend": "4"
+      }
+    ],
+    "urdido": [
+      {
+        "urdidora": "01",
+        "estilo": "Farina",
+        "lote": "1005",
+        "mh": "04",
+        "mph": "14"
+      },
+      {
+        "urdidora": "02",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
+      },
+      {
+        "urdidora": "03",
+        "estilo": "Fashion oscuro",
+        "lote": "3005",
+        "mh": "9",
+        "mph": "12"
+      },
+      {
+        "urdidora": "04",
+        "estilo": "Indigo oscuro",
+        "lote": "4008",
+        "mh": "07",
+        "mph": "12"
+      }
+    ],
+    "tenido": [
+      {
+        "tren": "Beloit 02",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": "",
+        "obs": ""
+      },
+      {
+        "tren": "Belloit 2",
+        "estilo": "Fashion oscuro",
+        "lote": "3005",
+        "mh": "08",
+        "mph": "12",
+        "obs": "Terminar lote"
+      },
+      {
+        "tren": "En crell",
+        "estilo": "Indigo oscuro",
+        "lote": "4008",
+        "mh": "6",
+        "mph": "12",
+        "obs": ""
+      }
+    ],
+    "reurdido": [
+      {
+        "estilo": "Indigo oscuro",
+        "lote": "302016",
+        "mh": "6",
+        "mph": "12"
+      },
+      {
+        "estilo": "Fashion oscuro",
+        "lote": "402017",
+        "mh": "12",
+        "mph": "12"
+      }
+    ],
+    "engomado": {
+      "metros": 11980,
+      "dias": [
+        {
+          "fecha": "2026-12-04",
+          "dia": "Viernes",
+          "metros": "11980"
+        }
+      ],
+      "rows": [
+        {
+          "engomadora": "Engomadora 01",
+          "estilo": "Indigo oacuro dark blue",
+          "lote": "402015",
+          "mh": "4",
+          "mph": "12",
+          "obs": "En procesos cadena #4"
+        }
+      ],
+      "porEngomar": [
+        {
+          "estilo": "Sin material",
+          "lote": "",
+          "mh": "",
+          "mph": ""
+        }
+      ]
+    },
+    "novedades": [
+      "No hay existencia de PVA en planta.",
+      "En la Engomadora 02 está en mantenimiento fin de año",
+      "Urdidora 03 parada por mecanica ( sistema de tension) operativa"
+    ]
+  },
+  "tejeduria": {
+    "metros": 8367,
+    "rot": "",
+    "cargados": 81,
+    "operativos": 36,
+    "parados": 76,
+    "cadenas": 27,
+    "causas": {
+      "mecanica": "",
+      "electronica": 4,
+      "electrica": 0,
+      "montaje": 1,
+      "repuesto": 7,
+      "repuestoTelares": "5,40,47,73,96,100,108"
+    },
+    "otros": {
+      "presion": 0,
+      "orden": 52,
+      "urdimbre": 8,
+      "urdimbreDet": "03- Oxigeno 02- Amazonas XIII 03- Aurora",
+      "calidad": "",
+      "ecu": 4,
+      "trama": "",
+      "otros": "",
+      "otrosDet": ""
+    }
+  },
+  "acabado": {
+    "sanforizado": 0,
+    "revision": 1,
+    "corte": 4030,
+    "calidad": 61.86,
+    "inventario": 40983,
+    "novedades": [
+      "Cibitex:",
+      "08 horas de paro por falta de tela cruda.",
+      "Revision:",
+      "8 horas de paro por falta de tela sanforizada.",
+      "Corte :",
+      "03horas de paro por Falla de sistema",
+      "03 horas de paro por Falta de tela revisada"
+    ]
+  }
+}
