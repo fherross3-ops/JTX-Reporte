@@ -2,7 +2,7 @@
   "id": "mxeneetz9x9mh",
   "fecha": "2026-12-08",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-08T12:00:59.624Z",
+  "creado": "2026-12-08T12:44:31.519Z",
   "hilanderia": {
     "kgsOE": 3430.7,
     "kgsCarda": 5413,
@@ -56,25 +56,25 @@
     },
     "parados": {
       "inactivos": {
-        "01": "",
-        "02": "",
-        "03": "",
-        "04": "",
-        "05": ""
+        "01": 38,
+        "02": 17,
+        "03": 17,
+        "04": 2,
+        "05": 12
       },
       "ajustes": {
-        "01": "",
-        "02": "",
-        "03": "",
-        "04": "",
-        "05": ""
+        "01": 17,
+        "02": 17,
+        "03": 63,
+        "04": 23,
+        "05": 14
       },
       "fa": {
-        "01": "",
-        "02": "",
-        "03": "",
-        "04": "",
-        "05": ""
+        "01": 0,
+        "02": 0,
+        "03": 12,
+        "04": 0,
+        "05": 0
       }
     },
     "corregidos": {
@@ -144,11 +144,11 @@
     "-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
     "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
     "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
-    "- open end 03 parada por motor de aspiracion (cambio de rodamiento )se programa la salida. Sigue novedad",
+    "- open end 03 parada por motor de aspiracion (cambio de rodamiento )su salida fue ejecutada el dia de ayer 07/12/2026 Sigue novedad",
     "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa",
-    "- Open end 01 se recuperan  18 puestos por cambio de manguera.",
-    "-En la open end 02 Se recuperan  15 puestos por fuga de aire (deforme de queso)",
-    "- En la open end 05 se recuperan 14 puesto por AJUSTES."
+    "- Open end 01 se reemplaza   24 puestos por cambio de manguera. 6 ml",
+    "-En la open end 02 Se recuperan  10 puestos por fuga de aire (deforme de queso)",
+    "- En la open end 05 se recuperan 03 puestos."
   ],
   "humedos": {
     "unipacks": [
