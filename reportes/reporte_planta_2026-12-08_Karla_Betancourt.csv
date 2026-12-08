@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-08
 Responsable,Karla Betancourt
-Creado,2026-12-08T12:55:58.774Z
-Exportado,2026-12-08T12:55:59.798Z
+Creado,2026-12-08T13:13:12.834Z
+Exportado,2026-12-08T13:13:13.801Z
 Archivo,reporte_planta_2026-12-08_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -70,10 +70,10 @@ Titulo,Unipacks,Open-End
 
 Urdido
 Urdidora,Estilo,Lote,Mh,Mph
-01,Farina,1005,04,14
+01,Farina,1005,07,14
 02,Sin material,,,
-03,Fashion oscuro,3005,9,12
-04,Indigo oscuro,4008,07,12
+03,Indigo oscuro,3006,1,12
+04,Fashion oscuro,4009,02,12
 
 Tenido
 Tren,Estilo,Lote,Mh,Mph,Observacion
@@ -83,8 +83,8 @@ En crell,Indigo oscuro,4008,6,12,
 
 Reurdido
 Estilo,Lote,Mh,Mph
-Indigo oscuro,302016,6,12
-Fashion oscuro,402017,12,12
+Indigo oscuro,302016,10,12
+Fashion oscuro,402017,01,12
 
 Engomado
 Metros engomados del dia anterior,11980
@@ -94,7 +94,7 @@ Fecha,Dia,Metros Engomados
 
 Detalle de engomadoras
 Engomadora,Estilo,Lote,Mh,Mph,Observacion
-Engomadora 01,Indigo oacuro dark blue,402015,4,12,En procesos cadena #4
+Engomadora 01,Indigo oacuro dark blue,402015,9,9,En procesos cadena #9
 
 Pendientes por Engomar
 Estilo,Lote,Mh,Mph
