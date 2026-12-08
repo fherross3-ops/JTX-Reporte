@@ -1,0 +1,145 @@
+Tipo,Informe Planta - Reporte Diario
+Fecha del informe,2026-12-08
+Responsable,Karla Betancourt
+Creado,2026-12-08T12:00:57.241Z
+Exportado,2026-12-08T12:00:57.271Z
+Archivo,reporte_planta_2026-12-08_Karla_Betancourt.csv
+
+== HILANDERIA ==
+Concepto,Valor
+Kgs producidos en Open-End,3430.7
+Kgs producidos en Carda,5413
+
+Titulos Open-End
+Open-End,Titulo,Kilos,Uso
+01,"6,55 mezcla 03",1279.2,Urdido
+02,"6,55 mezcla 03",622.7,Urdido
+03,Parada por rodamiento,0,Urdido
+04,Ne 10 mezcla 03,963.9,Urdido
+05,16 escurriendo mezcla 02,76.5,Ventas
+02,"5,6",488.4,Trama
+
+Puestos Inactivos Open-End
+Open-End,Puestos
+01,38
+02,17
+03,17
+04,2
+05,12
+Total,86
+Porcentaje de 1440,6.0%
+Causa,
+
+Puestos Parados por Causa
+Causa,01,02,03,04,05,Total
+Inactivos,,,,,,0
+Ajustes,,,,,,0
+F.A.,,,,,,0
+Total,0,0,0,0,0,0
+
+Puestos Corregidos por Causa
+Causa,01,02,03,04,05,Total
+Ajuste-Fuga,,,,,,0
+Fuentes,,,,,,0
+Fugas,,,,,,0
+Amortig/Fuga,,,,,,0
+Total,0,0,0,0,0,0
+
+== NOVEDADES DE PLANTA ==
+N,Detalle
+1,-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
+2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
+3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
+4,- open end 03 parada por motor de aspiracion (cambio de rodamiento )se programa la salida. Sigue novedad
+5,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
+6,- Open end 01 se recuperan  18 puestos por cambio de manguera.
+7,-En la open end 02 Se recuperan  15 puestos por fuga de aire (deforme de queso)
+8,- En la open end 05 se recuperan 14 puesto por AJUSTES.
+
+== PROCESOS HUMEDOS ==
+Inventario de Unipacks en Urdido
+Titulo,Unipacks,Open-End
+"6,55",2,2
+"6,55",1,1
+10,4,4
+
+Urdido
+Urdidora,Estilo,Lote,Mh,Mph
+01,Farina,1005,04,14
+02,Sin material,,,
+03,Fashion oscuro,3005,9,12
+04,Indigo oscuro,4008,07,12
+
+Tenido
+Tren,Estilo,Lote,Mh,Mph,Observacion
+Beloit 02,Sin material,,,,
+Belloit 2,Fashion oscuro,3005,08,12,Terminar lote
+En crell,Indigo oscuro,4008,6,12,
+
+Reurdido
+Estilo,Lote,Mh,Mph
+Indigo oscuro,302016,6,12
+Fashion oscuro,402017,12,12
+
+Engomado
+Metros engomados del dia anterior,11980
+Registro diario de metros engomados
+Fecha,Dia,Metros Engomados
+2026-12-04,Viernes,11980
+
+Detalle de engomadoras
+Engomadora,Estilo,Lote,Mh,Mph,Observacion
+Engomadora 01,Indigo oacuro dark blue,402015,4,12,En procesos cadena #4
+
+Pendientes por Engomar
+Estilo,Lote,Mh,Mph
+Sin material,,,
+
+Novedades de Engomado
+1,No hay existencia de PVA en planta.
+2,En la Engomadora 02 está en mantenimiento fin de año
+3,Urdidora 03 parada por mecanica ( sistema de tension) operativa
+
+== TEJEDURIA ==
+Concepto,Valor
+Metros tejidos del dia anterior,8367
+Promedio Rot/hora,
+Telares cargados,81
+Telares operativos,36
+Telares parados,76
+Cadenas inventario,27
+
+Causas de telares parados
+Causa,Cantidad,Detalle
+Mecanica,,
+Electronica,4,
+Electrica,0,
+Montaje,1,
+Repuesto,7,"5,40,47,73,96,100,108"
+
+Otros paros
+Causa,Cantidad,Detalle
+Presion de aire,0,
+Orden superior,52,
+Falta de urdimbre,8,03- Oxigeno 02- Amazonas XIII 03- Aurora
+Calidad,,
+E.C.U.,4,
+Falta de trama,,
+Otros,,
+
+== PLANTA ACABADO ==
+Seccion,Metros
+Sanforizado,0
+Revision,1
+Corte,4030
+General valor primera calidad (%),61.86
+Inventario Tela Cruda (Noria),40983
+
+Novedades de Acabado
+1,Cibitex:
+2,08 horas de paro por falta de tela cruda.
+3,Revision:
+4,8 horas de paro por falta de tela sanforizada.
+5,Corte :
+6,03horas de paro por Falla de sistema
+7,03 horas de paro por Falta de tela revisada
