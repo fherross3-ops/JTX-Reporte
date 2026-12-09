@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-09
 Responsable,Karla Betancourt
-Creado,2026-12-09T12:41:32.551Z
-Exportado,2026-12-09T12:41:33.331Z
+Creado,2026-12-09T12:46:29.329Z
+Exportado,2026-12-09T12:46:30.187Z
 Archivo,reporte_planta_2026-12-09_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -60,8 +60,8 @@ N,Detalle
 6,- Open end 01 se reemplaza   47 puestos por cambio de manguera. 6 ml
 7,-En la open end 02 Se recuperan  26 puestos por fuga de aire (deforme de queso) Sigue la novedad
 8,En la open end 02 se recuperan 7 por ajustes
-9,- En la open end 05 se repara catcher de baquelita de cambiador
-10,- En la open end 02 se rompe y se reemplaza
+9,- En la open end 05 se repara catcher de baquelita de cambiador lado izquierdo
+10,- En la open end 02 se rompe y se reemplaza banda evacuadora de suciedad lado derecho.
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
