@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-09
 Responsable,Karla Betancourt
-Creado,2026-12-09T12:51:31.045Z
-Exportado,2026-12-09T12:51:31.851Z
+Creado,2026-12-09T13:05:17.099Z
+Exportado,2026-12-09T13:05:17.870Z
 Archivo,reporte_planta_2026-12-09_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -66,35 +66,35 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Titulo,Unipacks,Open-End
-Sin material,0,0
+10,2,4
+"6,55",4,1
 
 Urdido
 Urdidora,Estilo,Lote,Mh,Mph
-01,Farina,1005,07,14
+01,Farina,1005,13,14
 02,Sin material,,,
-03,Indigo oscuro,3006,1,12
+03,Indigo oscuro,3006,4,12
 04,Fashion oscuro,4009,02,12
 
 Tenido
 Tren,Estilo,Lote,Mh,Mph,Observacion
 Beloit 02,Sin material,,,,
-Belloit 2,Soft,4008,01,12,
-En crell,Fashion oscuro,3005,01,12,
+Belloit 2,Farina,102019,12,14,
+En crell,Fashion oscuro,302019,12,12,Hora de arranque 10:40pm
 
 Reurdido
 Estilo,Lote,Mh,Mph
-Indigo oscuro,302016,10,12
-Fashion oscuro,402017,01,12
+Indigo oscuro,402018,08,12
 
 Engomado
 Metros engomados del dia anterior,11980
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-04,Viernes,11980
+2026-12-08,Martes,11980
 
 Detalle de engomadoras
 Engomadora,Estilo,Lote,Mh,Mph,Observacion
-Engomadora 01,Indigo oacuro dark blue,402015,9,9,En procesos cadena #9
+Engomadora 01,Indigo oscuro dark blue,402017,3,14,En proceso cadena N#3
 
 Pendientes por Engomar
 Estilo,Lote,Mh,Mph
