@@ -2,7 +2,7 @@
   "id": "mxhhdg0yr71ir",
   "fecha": "2026-12-10",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-10T12:44:47.278Z",
+  "creado": "2026-12-10T13:15:29.534Z",
   "hilanderia": {
     "kgsOE": 11226.3,
     "kgsCarda": 10137,
@@ -209,22 +209,27 @@
     "unipacks": [
       {
         "titulo": "10",
-        "unipacks": "2",
+        "unipacks": "5",
         "openend": "4"
       },
       {
         "titulo": "6,55",
-        "unipacks": "4",
+        "unipacks": "3",
         "openend": "1"
+      },
+      {
+        "titulo": "6,55",
+        "unipacks": "10",
+        "openend": "2"
       }
     ],
     "urdido": [
       {
         "urdidora": "01",
-        "estilo": "Farina",
-        "lote": "1005",
-        "mh": "13",
-        "mph": "14"
+        "estilo": "Victoria 250",
+        "lote": "1006",
+        "mh": "01",
+        "mph": "16"
       },
       {
         "urdidora": "02",
@@ -235,9 +240,9 @@
       },
       {
         "urdidora": "03",
-        "estilo": "Indigo oscuro",
+        "estilo": "Indigo oscuro dark blue",
         "lote": "3006",
-        "mh": "4",
+        "mh": "11",
         "mph": "12"
       },
       {
@@ -259,46 +264,44 @@
       },
       {
         "tren": "Belloit 2",
-        "estilo": "Farina",
-        "lote": "102019",
-        "mh": "12",
-        "mph": "14",
-        "obs": ""
-      },
-      {
-        "tren": "En crell",
-        "estilo": "Fashion oscuro",
-        "lote": "302019",
-        "mh": "12",
+        "estilo": "Indigo oscuro",
+        "lote": "3006",
+        "mh": "10",
         "mph": "12",
-        "obs": "Hora de arranque 10:40pm"
+        "obs": ""
       }
     ],
     "reurdido": [
       {
-        "estilo": "Indigo oscuro",
-        "lote": "402018",
-        "mh": "08",
+        "estilo": "Fashion oscuro",
+        "lote": "302019",
+        "mh": "07",
         "mph": "12"
+      },
+      {
+        "estilo": "Farina",
+        "lote": "102020",
+        "mh": "14",
+        "mph": "14"
       }
     ],
     "engomado": {
-      "metros": 14710,
+      "metros": 21160,
       "dias": [
         {
           "fecha": "2026-12-09",
           "dia": "Miércoles",
-          "metros": "14710"
+          "metros": "21160"
         }
       ],
       "rows": [
         {
           "engomadora": "Engomadora 01",
-          "estilo": "Indigo oscuro dark blue",
-          "lote": "402017",
-          "mh": "3",
-          "mph": "14",
-          "obs": "En proceso cadena N#3"
+          "estilo": "Fashion oscuro",
+          "lote": "402018",
+          "mh": "5",
+          "mph": "12",
+          "obs": "En proceso cadena N.5"
         }
       ],
       "porEngomar": [
