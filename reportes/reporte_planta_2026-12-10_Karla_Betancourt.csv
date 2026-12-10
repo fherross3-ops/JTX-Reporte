@@ -1,23 +1,23 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-10
 Responsable,Karla Betancourt
-Creado,2026-12-10T11:49:27.286Z
-Exportado,2026-12-10T11:49:29.001Z
+Creado,2026-12-10T12:44:47.278Z
+Exportado,2026-12-10T12:44:48.310Z
 Archivo,reporte_planta_2026-12-10_Karla_Betancourt.csv
 
 == HILANDERIA ==
 Concepto,Valor
-Kgs producidos en Open-End,10465.4
-Kgs producidos en Carda,8463
+Kgs producidos en Open-End,11226.3
+Kgs producidos en Carda,10137
 
 Titulos Open-End
 Open-End,Titulo,Kilos,Uso
-01,"6,55 mezcla 03",3424.1,Urdido
-02,"6,55 mezcla 03",2017,Urdido
+01,"6,55 mezcla 03",3337.8,Urdido
+02,"6,55 mezcla 03",3612,Urdido
 03,Parada por rodamiento,0,Urdido
-04,Ne 10 mezcla 03,2779.3,Urdido
-05,16 escurriendo mezcla 02,673.7,Ventas
-02,"5,6",1571.3,Trama
+04,Ne 10 mezcla 03,2955.2,Urdido
+05,16 escurriendo mezcla 02,898.3,Ventas
+02,"5,6",423,Trama
 
 Puestos Inactivos Open-End
 Open-End,Puestos
@@ -57,11 +57,9 @@ N,Detalle
 3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
 4,- open end 03 parada por motor de aspiracion (cambio de rodamiento )su salida fue ejecutada el dia de ayer 07/12/2026 Sigue novedad
 5,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
-6,- Open end 01 se reemplaza   47 puestos por cambio de manguera. 6 ml
-7,-En la open end 02 Se recuperan  26 puestos por fuga de aire (deforme de queso) Sigue la novedad
-8,En la open end 02 se recuperan 7 por ajustes
-9,- En la open end 05 se repara catcher de baquelita de cambiador lado izquierdo
-10,- En la open end 02 se rompe y se reemplaza banda evacuadora de suciedad lado derecho.
+6,- Open end 01 se reemplaza  45 puestos por cambio de manguera. 6 ml
+7,-En la open end 02 Se recuperan  30 puestos por fuga de aire (deforme de queso) Sigue la novedad
+8,En la open end 02 se recuperan 05  por ajustes
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
@@ -87,10 +85,10 @@ Estilo,Lote,Mh,Mph
 Indigo oscuro,402018,08,12
 
 Engomado
-Metros engomados del dia anterior,21570
+Metros engomados del dia anterior,14710
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-08,Martes,21570
+2026-12-09,Miércoles,14710
 
 Detalle de engomadoras
 Engomadora,Estilo,Lote,Mh,Mph,Observacion
@@ -134,18 +132,17 @@ Otros,,
 
 == PLANTA ACABADO ==
 Seccion,Metros
-Sanforizado,28320
-Revision,15302
-Corte,9514
-General valor primera calidad (%),86.51
-Inventario Tela Cruda (Noria),31209
+Sanforizado,32395
+Revision,32824
+Corte,22922
+General valor primera calidad (%),86.82
+Inventario Tela Cruda (Noria),6577
 
 Novedades de Acabado
 1,Cibitex:
-2,02 horas de paro por arranque de maquina.
+2,01 horas de paro por cambio de titulo - cambio estilo - Ensarte.
 3,01 Falla de instrumentacion.
 4,Revision:
-5,14 horas de paro por falta de tela sanforizada.
-6,01 hora por Falla electrica.
-7,Corte:
-8,16 horas de paro por Falta de tela revisada
+5,Sin novedad.
+6,Corte:
+7,06 horas de paro por Falla por instrumentacion.
