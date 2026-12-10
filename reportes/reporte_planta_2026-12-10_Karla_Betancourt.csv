@@ -1,0 +1,151 @@
+Tipo,Informe Planta - Reporte Diario
+Fecha del informe,2026-12-10
+Responsable,Karla Betancourt
+Creado,2026-12-10T11:35:32.962Z
+Exportado,2026-12-10T11:35:32.978Z
+Archivo,reporte_planta_2026-12-10_Karla_Betancourt.csv
+
+== HILANDERIA ==
+Concepto,Valor
+Kgs producidos en Open-End,10465.4
+Kgs producidos en Carda,8463
+
+Titulos Open-End
+Open-End,Titulo,Kilos,Uso
+01,"6,55 mezcla 03",3424.1,Urdido
+02,"6,55 mezcla 03",2017,Urdido
+03,Parada por rodamiento,0,Urdido
+04,Ne 10 mezcla 03,2779.3,Urdido
+05,16 escurriendo mezcla 02,673.7,Ventas
+02,"5,6",1571.3,Trama
+
+Puestos Inactivos Open-End
+Open-End,Puestos
+01,38
+02,17
+03,17
+04,2
+05,12
+Total,86
+Porcentaje de 1440,6.0%
+Causa,
+
+Puestos Parados por Causa
+Causa,01,02,03,04,05,Total
+Inactivos,38,17,17,2,12,86
+Ajustes,17,17,63,23,14,134
+F.A.,0,0,12,0,0,12
+Total,55,34,92,25,26,232
+
+Puestos Corregidos por Causa
+Causa,01,02,03,04,05,Total
+Caja de mando,4,11,3,0,0,18
+Motor de arrastre,5,6,9,1,3,24
+Motorrotor,35,16,11,7,11,80
+Amortiguador,10,2,10,4,9,35
+Motor de compensacion,0,4,0,0,0,4
+Ramal,5,3,5,0,1,14
+Corolab,4,3,1,0,0,8
+Electrovalvula,1,1,2,0,0,4
+Tarjeta CAM -BUS,0,1,0,0,0,1
+Total,64,47,41,12,24,188
+
+== NOVEDADES DE PLANTA ==
+N,Detalle
+1,-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
+2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
+3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
+4,- open end 03 parada por motor de aspiracion (cambio de rodamiento )su salida fue ejecutada el dia de ayer 07/12/2026 Sigue novedad
+5,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
+6,- Open end 01 se reemplaza   47 puestos por cambio de manguera. 6 ml
+7,-En la open end 02 Se recuperan  26 puestos por fuga de aire (deforme de queso) Sigue la novedad
+8,En la open end 02 se recuperan 7 por ajustes
+9,- En la open end 05 se repara catcher de baquelita de cambiador lado izquierdo
+10,- En la open end 02 se rompe y se reemplaza banda evacuadora de suciedad lado derecho.
+
+== PROCESOS HUMEDOS ==
+Inventario de Unipacks en Urdido
+Titulo,Unipacks,Open-End
+10,2,4
+"6,55",4,1
+
+Urdido
+Urdidora,Estilo,Lote,Mh,Mph
+01,Farina,1005,13,14
+02,Sin material,,,
+03,Indigo oscuro,3006,4,12
+04,Fashion oscuro,4009,02,12
+
+Tenido
+Tren,Estilo,Lote,Mh,Mph,Observacion
+Beloit 02,Sin material,,,,
+Belloit 2,Farina,102019,12,14,
+En crell,Fashion oscuro,302019,12,12,Hora de arranque 10:40pm
+
+Reurdido
+Estilo,Lote,Mh,Mph
+Indigo oscuro,402018,08,12
+
+Engomado
+Metros engomados del dia anterior,21570
+Registro diario de metros engomados
+Fecha,Dia,Metros Engomados
+2026-12-08,Martes,21570
+
+Detalle de engomadoras
+Engomadora,Estilo,Lote,Mh,Mph,Observacion
+Engomadora 01,Indigo oscuro dark blue,402017,3,14,En proceso cadena N#3
+
+Pendientes por Engomar
+Estilo,Lote,Mh,Mph
+Sin material,,,
+
+Novedades de Engomado
+1,No hay existencia de PVA en planta.
+2,En la Engomadora 02 está en mantenimiento fin de año
+3,Urdidora 03 parada por mecanica ( sistema de tension) operativa
+
+== TEJEDURIA ==
+Concepto,Valor
+Metros tejidos del dia anterior,11300
+Promedio Rot/hora,1.14
+Telares cargados,79
+Telares operativos,37
+Telares parados,75
+Cadenas inventario,27
+
+Causas de telares parados
+Causa,Cantidad,Detalle
+Mecanica,2,
+Electronica,0,
+Electrica,1,
+Montaje,1,
+Repuesto,7,"5,40,47,73,96,100,108"
+
+Otros paros
+Causa,Cantidad,Detalle
+Presion de aire,0,
+Orden superior,46,
+Falta de urdimbre,12,03- Oxigeno 02- Amazonas XIII 04- Aurora -02 - Bulldenim 01 - Farina
+Calidad,,
+E.C.U.,6,
+Falta de trama,,
+Otros,,
+
+== PLANTA ACABADO ==
+Seccion,Metros
+Sanforizado,28320
+Revision,15302
+Corte,9514
+General valor primera calidad (%),86.51
+Inventario Tela Cruda (Noria),31209
+
+Novedades de Acabado
+1,Cibitex:
+2,02 horas de paro por arranque de maquina.
+3,01 Falla de instrumentacion.
+4,Revision:
+5,14 horas de paro por falta de tela sanforizada.
+6,01 hora por Falla electrica.
+7,Corte:
+8,16 horas de paro por Falta de tela revisada
