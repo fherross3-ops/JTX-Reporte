@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-11
 Responsable,Karla Betancourt
-Creado,2026-12-11T13:08:09.970Z
-Exportado,2026-12-11T13:08:11.002Z
+Creado,2026-12-11T13:21:26.157Z
+Exportado,2026-12-11T13:21:26.931Z
 Archivo,reporte_planta_2026-12-11_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -89,10 +89,10 @@ Fecha,Estilo,Lote,Mh,Mph
 2026-12-11,Indigo oscuro,302021,12,12
 
 Engomado
-Metros engomados del dia anterior,
+Metros engomados del dia anterior,26890
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-10,Jueves,21570
+2026-12-10,Jueves,26890
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
