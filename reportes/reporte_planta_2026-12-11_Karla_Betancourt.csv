@@ -1,22 +1,24 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-11
 Responsable,Karla Betancourt
-Creado,2026-12-11T11:52:51.772Z
-Exportado,2026-12-11T11:52:51.785Z
+Creado,2026-12-11T11:58:54.513Z
+Exportado,2026-12-11T11:58:55.480Z
 Archivo,reporte_planta_2026-12-11_Karla_Betancourt.csv
 
 == HILANDERIA ==
 Produccion Hilanderia
 Fecha,Kgs Open-End,Kgs Carda
+2026-12-10,5358.9,0
 
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
-,01,"6,55 mezcla 03",3424.1,Urdido
-,02,"6,55 mezcla 03",2017,Urdido
-,03,Parada por rodamiento,0,Urdido
-,04,Ne 10 mezcla 03,2779.3,Urdido
-,05,16 escurriendo mezcla 02,673.7,Ventas
-,02,"5,6",1571.3,Trama
+2026-12-11,01,"6,55 mezcla 03",3030.1,Urdido
+2026-12-11,02,"6,55 mezcla 03",80.6,Urdido
+2026-12-11,03,Parada por rodamiento,0,Urdido
+2026-12-11,04,Ne 10 mezcla 03,913,Urdido
+2026-12-11,05,20,677.1,Ventas
+2026-12-11,02,"5,6",474.2,Trama
+2026-12-11,04,6.55,183.9,Urdido
 
 Puestos Inactivos Open-End
 Open-End,Puestos
@@ -65,39 +67,39 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Fecha,Titulo,Unipacks,Open-End
-,10,2,4
-,"6,55",4,1
+2026-12-11,10,2,4
+2026-12-11,"6,55",4,1
 
 Urdido
 Fecha,Urdidora,Estilo,Lote,Mh,Mph
-,01,Farina,1005,13,14
-,02,Sin material,,,
-,03,Indigo oscuro,3006,4,12
-,04,Fashion oscuro,4009,02,12
+2026-12-11,01,Farina,1005,13,14
+2026-12-11,02,Sin material,,,
+2026-12-11,03,Indigo oscuro,3006,4,12
+2026-12-11,04,Fashion oscuro,4009,02,12
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
-,Beloit 02,Sin material,,,,
-,Belloit 2,Farina,102019,12,14,
-,En crell,Fashion oscuro,302019,12,12,Hora de arranque 10:40pm
+2026-12-11,Beloit 02,Sin material,,,,
+2026-12-11,Belloit 2,Farina,102019,12,14,
+2026-12-11,En crell,Fashion oscuro,302019,12,12,Hora de arranque 10:40pm
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-,Indigo oscuro,402018,08,12
+2026-12-11,Indigo oscuro,402018,08,12
 
 Engomado
-Metros engomados del dia anterior,21570
+Metros engomados del dia anterior,
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-08,Martes,21570
+2026-12-10,Jueves,21570
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
-,Engomadora 01,Indigo oscuro dark blue,402017,3,14,En proceso cadena N#3
+2026-12-11,Engomadora 01,Indigo oscuro dark blue,402017,3,14,En proceso cadena N#3
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
-,Sin material,,,
+2026-12-11,Sin material,,,
 
 Novedades de Engomado
 1,No hay existencia de PVA en planta.
@@ -130,13 +132,13 @@ Otros,9,cambio de estilo
 == PLANTA ACABADO ==
 Produccion Acabado
 Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
+2026-12-10,4370,13701,21659,84.33,7279
 
 Novedades de Acabado
 1,Cibitex:
-2,02 horas de paro por arranque de maquina.
-3,01 Falla de instrumentacion.
-4,Revision:
-5,14 horas de paro por falta de tela sanforizada.
-6,01 hora por Falla electrica.
-7,Corte:
-8,16 horas de paro por Falta de tela revisada
+2,18 horas de paro por falta de tela cruda.
+3,Revision:
+4,18 horas de paro por falta de tela sanforizada.
+5,Corte:
+6,04 horas de paro por Falla por instrumentacion.
+7,02 horas de paro por Falla del sistema.
