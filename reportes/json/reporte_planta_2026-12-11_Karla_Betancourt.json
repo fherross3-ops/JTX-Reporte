@@ -2,7 +2,7 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-11T13:08:09.970Z",
+  "creado": "2026-12-11T13:21:26.157Z",
   "hilanderia": {
     "prod": [
       {
@@ -325,12 +325,12 @@
       }
     ],
     "engomado": {
-      "metros": "",
+      "metros": 26890,
       "dias": [
         {
           "fecha": "2026-12-10",
           "dia": "Jueves",
-          "metros": "21570"
+          "metros": "26890"
         }
       ],
       "rows": [
