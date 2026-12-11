@@ -2,7 +2,7 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-11T12:40:41.163Z",
+  "creado": "2026-12-11T13:08:09.970Z",
   "hilanderia": {
     "prod": [
       {
@@ -228,14 +228,20 @@
     "unipacks": [
       {
         "fecha": "2026-12-11",
-        "titulo": "10",
-        "unipacks": "2",
+        "titulo": "6,55",
+        "unipacks": "4",
         "openend": "4"
       },
       {
         "fecha": "2026-12-11",
         "titulo": "6,55",
-        "unipacks": "4",
+        "unipacks": "9",
+        "openend": "2"
+      },
+      {
+        "fecha": "2026-12-11",
+        "titulo": "6,55",
+        "unipacks": "8",
         "openend": "1"
       }
     ],
@@ -243,10 +249,10 @@
       {
         "fecha": "2026-12-11",
         "urdidora": "01",
-        "estilo": "Farina",
-        "lote": "1005",
-        "mh": "13",
-        "mph": "14"
+        "estilo": "Victoria 250",
+        "lote": "1006",
+        "mh": "11",
+        "mph": "16"
       },
       {
         "fecha": "2026-12-11",
@@ -260,8 +266,8 @@
         "fecha": "2026-12-11",
         "urdidora": "03",
         "estilo": "Indigo oscuro",
-        "lote": "3006",
-        "mh": "4",
+        "lote": "3007",
+        "mh": "1",
         "mph": "12"
       },
       {
@@ -269,7 +275,7 @@
         "urdidora": "04",
         "estilo": "Fashion oscuro",
         "lote": "4009",
-        "mh": "02",
+        "mh": "05",
         "mph": "12"
       }
     ],
@@ -286,28 +292,35 @@
       {
         "fecha": "2026-12-11",
         "tren": "Belloit 2",
-        "estilo": "Farina",
-        "lote": "102019",
-        "mh": "12",
-        "mph": "14",
+        "estilo": "Victoria 250",
+        "lote": "1006",
+        "mh": "10",
+        "mph": "16",
         "obs": ""
       },
       {
         "fecha": "2026-12-11",
         "tren": "En crell",
-        "estilo": "Fashion oscuro",
-        "lote": "302019",
-        "mh": "12",
+        "estilo": "Fachion oscuro",
+        "lote": "4009",
+        "mh": "10",
         "mph": "12",
-        "obs": "Hora de arranque 10:40pm"
+        "obs": ""
       }
     ],
     "reurdido": [
       {
         "fecha": "2026-12-11",
+        "estilo": "Farina",
+        "lote": "102020",
+        "mh": "03",
+        "mph": "14"
+      },
+      {
+        "fecha": "2026-12-11",
         "estilo": "Indigo oscuro",
-        "lote": "402018",
-        "mh": "08",
+        "lote": "302021",
+        "mh": "12",
         "mph": "12"
       }
     ],
@@ -324,11 +337,11 @@
         {
           "fecha": "2026-12-11",
           "engomadora": "Engomadora 01",
-          "estilo": "Indigo oscuro dark blue",
-          "lote": "402017",
-          "mh": "3",
+          "estilo": "Farina",
+          "lote": "102020",
+          "mh": "8",
           "mph": "14",
-          "obs": "En proceso cadena N#3"
+          "obs": "en espera de reurdido"
         }
       ],
       "porEngomar": [
