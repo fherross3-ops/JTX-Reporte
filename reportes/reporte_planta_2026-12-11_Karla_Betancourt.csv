@@ -1,24 +1,24 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-11
 Responsable,Karla Betancourt
-Creado,2026-12-11T13:21:26.157Z
-Exportado,2026-12-11T13:21:26.931Z
+Creado,2026-12-11T13:26:16.800Z
+Exportado,2026-12-11T13:26:17.579Z
 Archivo,reporte_planta_2026-12-11_Karla_Betancourt.csv
 
 == HILANDERIA ==
 Produccion Hilanderia
 Fecha,Kgs Open-End,Kgs Carda
-2026-12-10,5358.9,0
+2026-12-10,8876.9,0
 
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
-2026-12-11,01,"6,55 mezcla 03",3030.1,Urdido
+2026-12-11,01,"6,55 mezcla 03",4409.5,Urdido
 2026-12-11,02,"6,55 mezcla 03",80.6,Urdido
 2026-12-11,03,Parada por rodamiento,0,Urdido
 2026-12-11,04,Ne 10 mezcla 03,913,Urdido
-2026-12-11,05,20,677.1,Ventas
+2026-12-11,05,20,997.6,Ventas
 2026-12-11,02,"5,6",474.2,Trama
-2026-12-11,04,6.55,183.9,Urdido
+2026-12-11,04,6.55,2002,Urdido
 
 Puestos Inactivos Open-End
 Open-End,Puestos
