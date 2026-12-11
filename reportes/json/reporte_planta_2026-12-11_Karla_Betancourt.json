@@ -2,51 +2,64 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-11T11:52:51.772Z",
+  "creado": "2026-12-11T11:58:54.513Z",
   "hilanderia": {
-    "prod": [],
+    "prod": [
+      {
+        "fecha": "2026-12-10",
+        "kgs_oe": "5358.9",
+        "kgs_carda": "0"
+      }
+    ],
     "titulos": [
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "01",
         "titulo": "6,55 mezcla 03",
-        "kilos": "3424.1",
+        "kilos": "3030.1",
         "uso": "Urdido"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "02",
         "titulo": "6,55 mezcla 03",
-        "kilos": "2017",
+        "kilos": "80.6",
         "uso": "Urdido"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "03",
         "titulo": "Parada por rodamiento",
         "kilos": "0",
         "uso": "Urdido"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "04",
         "titulo": "Ne 10 mezcla 03",
-        "kilos": "2779.3",
+        "kilos": "913",
         "uso": "Urdido"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "05",
-        "titulo": "16 escurriendo mezcla 02",
-        "kilos": "673.7",
+        "titulo": "20",
+        "kilos": "677.1",
         "uso": "Ventas"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "maquina": "02",
         "titulo": "5,6",
-        "kilos": "1571.3",
+        "kilos": "474.2",
         "uso": "Trama"
+      },
+      {
+        "fecha": "2026-12-11",
+        "maquina": "04",
+        "titulo": "6.55",
+        "kilos": "183.9",
+        "uso": "Urdido"
       }
     ],
     "inactivos": {
@@ -215,13 +228,13 @@
   "humedos": {
     "unipacks": [
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "titulo": "10",
         "unipacks": "2",
         "openend": "4"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "titulo": "6,55",
         "unipacks": "4",
         "openend": "1"
@@ -229,7 +242,7 @@
     ],
     "urdido": [
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "urdidora": "01",
         "estilo": "Farina",
         "lote": "1005",
@@ -237,7 +250,7 @@
         "mph": "14"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "urdidora": "02",
         "estilo": "Sin material",
         "lote": "",
@@ -245,7 +258,7 @@
         "mph": ""
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "urdidora": "03",
         "estilo": "Indigo oscuro",
         "lote": "3006",
@@ -253,7 +266,7 @@
         "mph": "12"
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "urdidora": "04",
         "estilo": "Fashion oscuro",
         "lote": "4009",
@@ -263,7 +276,7 @@
     ],
     "tenido": [
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "tren": "Beloit 02",
         "estilo": "Sin material",
         "lote": "",
@@ -272,7 +285,7 @@
         "obs": ""
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "tren": "Belloit 2",
         "estilo": "Farina",
         "lote": "102019",
@@ -281,7 +294,7 @@
         "obs": ""
       },
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "tren": "En crell",
         "estilo": "Fashion oscuro",
         "lote": "302019",
@@ -292,7 +305,7 @@
     ],
     "reurdido": [
       {
-        "fecha": "",
+        "fecha": "2026-12-11",
         "estilo": "Indigo oscuro",
         "lote": "402018",
         "mh": "08",
@@ -300,17 +313,17 @@
       }
     ],
     "engomado": {
-      "metros": 21570,
+      "metros": "",
       "dias": [
         {
-          "fecha": "2026-12-08",
-          "dia": "Martes",
+          "fecha": "2026-12-10",
+          "dia": "Jueves",
           "metros": "21570"
         }
       ],
       "rows": [
         {
-          "fecha": "",
+          "fecha": "2026-12-11",
           "engomadora": "Engomadora 01",
           "estilo": "Indigo oscuro dark blue",
           "lote": "402017",
@@ -321,7 +334,7 @@
       ],
       "porEngomar": [
         {
-          "fecha": "",
+          "fecha": "2026-12-11",
           "estilo": "Sin material",
           "lote": "",
           "mh": "",
@@ -368,16 +381,24 @@
     }
   },
   "acabado": {
-    "prod": [],
+    "prod": [
+      {
+        "fecha": "2026-12-10",
+        "sanforizado": "4370",
+        "revision": "13701",
+        "corte": "21659",
+        "calidad": "84.33",
+        "inventario": "7279"
+      }
+    ],
     "novedades": [
       "Cibitex:",
-      "02 horas de paro por arranque de maquina.",
-      "01 Falla de instrumentacion.",
+      "18 horas de paro por falta de tela cruda.",
       "Revision:",
-      "14 horas de paro por falta de tela sanforizada.",
-      "01 hora por Falla electrica.",
+      "18 horas de paro por falta de tela sanforizada.",
       "Corte:",
-      "16 horas de paro por Falta de tela revisada"
+      "04 horas de paro por Falla por instrumentacion.",
+      "02 horas de paro por Falla del sistema."
     ]
   }
 }
