@@ -2,12 +2,12 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-11T13:21:26.157Z",
+  "creado": "2026-12-11T13:26:16.800Z",
   "hilanderia": {
     "prod": [
       {
         "fecha": "2026-12-10",
-        "kgs_oe": "5358.9",
+        "kgs_oe": "8876.9",
         "kgs_carda": "0"
       }
     ],
@@ -16,7 +16,7 @@
         "fecha": "2026-12-11",
         "maquina": "01",
         "titulo": "6,55 mezcla 03",
-        "kilos": "3030.1",
+        "kilos": "4409.5",
         "uso": "Urdido"
       },
       {
@@ -44,7 +44,7 @@
         "fecha": "2026-12-11",
         "maquina": "05",
         "titulo": "20",
-        "kilos": "677.1",
+        "kilos": "997.6",
         "uso": "Ventas"
       },
       {
@@ -58,7 +58,7 @@
         "fecha": "2026-12-11",
         "maquina": "04",
         "titulo": "6.55",
-        "kilos": "183.9",
+        "kilos": "2002",
         "uso": "Urdido"
       }
     ],
