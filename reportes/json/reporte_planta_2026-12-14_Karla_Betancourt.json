@@ -2,7 +2,7 @@
   "id": "mxnm262xvj5m9",
   "fecha": "2026-12-14",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-14T18:33:23.685Z",
+  "creado": "2026-12-14T18:49:23.561Z",
   "hilanderia": {
     "prod": [
       {
@@ -22,21 +22,14 @@
       {
         "fecha": "2026-12-11",
         "maquina": "02",
-        "titulo": "6,55 mezcla 03",
+        "titulo": "Parada",
         "kilos": "0",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-11",
         "maquina": "03",
-        "titulo": "Parada por rodamiento",
-        "kilos": "0",
-        "uso": "Urdido"
-      },
-      {
-        "fecha": "2026-12-11",
-        "maquina": "04",
-        "titulo": "Ne 10 mezcla 03",
+        "titulo": "Parada por  rodamiento",
         "kilos": "0",
         "uso": "Urdido"
       },
@@ -46,13 +39,6 @@
         "titulo": "20",
         "kilos": "303.3",
         "uso": "Ventas"
-      },
-      {
-        "fecha": "2026-12-11",
-        "maquina": "02",
-        "titulo": "5,6",
-        "kilos": "0",
-        "uso": "Trama"
       },
       {
         "fecha": "2026-12-11",
