@@ -2,13 +2,13 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-14T17:00:48.927Z",
+  "creado": "2026-12-14T18:15:43.786Z",
   "hilanderia": {
     "prod": [
       {
         "fecha": "2026-12-14",
-        "kgs_oe": "8876.9",
-        "kgs_carda": "0"
+        "kgs_oe": "2889.5",
+        "kgs_carda": "2296"
       }
     ],
     "titulos": [
@@ -16,14 +16,14 @@
         "fecha": "2026-12-11",
         "maquina": "01",
         "titulo": "6,55 mezcla 03",
-        "kilos": "4409.5",
+        "kilos": "1213.8",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-11",
         "maquina": "02",
         "titulo": "6,55 mezcla 03",
-        "kilos": "80.6",
+        "kilos": "0",
         "uso": "Urdido"
       },
       {
@@ -37,28 +37,28 @@
         "fecha": "2026-12-11",
         "maquina": "04",
         "titulo": "Ne 10 mezcla 03",
-        "kilos": "913",
+        "kilos": "0",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-11",
         "maquina": "05",
         "titulo": "20",
-        "kilos": "997.6",
+        "kilos": "303.3",
         "uso": "Ventas"
       },
       {
         "fecha": "2026-12-11",
         "maquina": "02",
         "titulo": "5,6",
-        "kilos": "474.2",
+        "kilos": "0",
         "uso": "Trama"
       },
       {
         "fecha": "2026-12-11",
         "maquina": "04",
         "titulo": "6.55",
-        "kilos": "2002",
+        "kilos": "1372.4",
         "uso": "Urdido"
       }
     ],
@@ -325,12 +325,12 @@
       }
     ],
     "engomado": {
-      "metros": 26890,
+      "metros": 0,
       "dias": [
         {
-          "fecha": "2026-12-10",
-          "dia": "Jueves",
-          "metros": "26890"
+          "fecha": "2026-12-11",
+          "dia": "Viernes",
+          "metros": "0"
         }
       ],
       "rows": [
@@ -363,8 +363,8 @@
   "tejeduria": {
     "prod": [
       {
-        "fecha": "2026-12-10",
-        "metros": "9281",
+        "fecha": "2026-12-11",
+        "metros": "7491",
         "rot": "1.08",
         "cargados": "80",
         "operativos": "35",
@@ -395,22 +395,21 @@
   "acabado": {
     "prod": [
       {
-        "fecha": "2026-12-10",
-        "sanforizado": "4370",
-        "revision": "13701",
-        "corte": "21659",
-        "calidad": "84.33",
-        "inventario": "7279"
+        "fecha": "2026-12-11",
+        "sanforizado": "0",
+        "revision": "0",
+        "corte": "4855",
+        "calidad": "81.61",
+        "inventario": "16294"
       }
     ],
     "novedades": [
       "Cibitex:",
-      "18 horas de paro por falta de tela cruda.",
+      "08 horas de paro por falta de tela cruda.",
       "Revision:",
-      "18 horas de paro por falta de tela sanforizada.",
+      "16 horas de paro por falta de tela sanforizada.",
       "Corte:",
-      "04 horas de paro por Falla por instrumentacion.",
-      "02 horas de paro por Falla del sistema."
+      "04 horas de paro por falta de tela revisada."
     ]
   }
 }
