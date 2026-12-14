@@ -1,14 +1,14 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-11
 Responsable,Karla Betancourt
-Creado,2026-12-11T13:26:16.800Z
-Exportado,2026-12-11T13:26:17.579Z
+Creado,2026-12-14T17:00:48.927Z
+Exportado,2026-12-14T17:00:49.860Z
 Archivo,reporte_planta_2026-12-11_Karla_Betancourt.csv
 
 == HILANDERIA ==
 Produccion Hilanderia
 Fecha,Kgs Open-End,Kgs Carda
-2026-12-10,8876.9,0
+2026-12-14,8876.9,0
 
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
@@ -66,13 +66,13 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Fecha,Titulo,Unipacks,Open-End
-2026-12-11,"6,55",4,4
-2026-12-11,"6,55",9,2
-2026-12-11,"6,55",8,1
+2026-12-11,"6,55",7,4
+2026-12-11,"6,55",6,2
+2026-12-11,"6,55",10,1
 
 Urdido
 Fecha,Urdidora,Estilo,Lote,Mh,Mph
-2026-12-11,01,Victoria 250,1006,11,16
+2026-12-11,01,Victoria 250,1006,15,16
 2026-12-11,02,Sin material,,,
 2026-12-11,03,Indigo oscuro,3007,1,12
 2026-12-11,04,Fashion oscuro,4009,05,12
