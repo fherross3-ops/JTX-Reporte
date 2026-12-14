@@ -1,24 +1,24 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-11
 Responsable,Karla Betancourt
-Creado,2026-12-14T17:00:48.927Z
-Exportado,2026-12-14T17:00:49.860Z
+Creado,2026-12-14T18:15:43.786Z
+Exportado,2026-12-14T18:15:44.904Z
 Archivo,reporte_planta_2026-12-11_Karla_Betancourt.csv
 
 == HILANDERIA ==
 Produccion Hilanderia
 Fecha,Kgs Open-End,Kgs Carda
-2026-12-14,8876.9,0
+2026-12-14,2889.5,2296
 
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
-2026-12-11,01,"6,55 mezcla 03",4409.5,Urdido
-2026-12-11,02,"6,55 mezcla 03",80.6,Urdido
+2026-12-11,01,"6,55 mezcla 03",1213.8,Urdido
+2026-12-11,02,"6,55 mezcla 03",0,Urdido
 2026-12-11,03,Parada por rodamiento,0,Urdido
-2026-12-11,04,Ne 10 mezcla 03,913,Urdido
-2026-12-11,05,20,997.6,Ventas
-2026-12-11,02,"5,6",474.2,Trama
-2026-12-11,04,6.55,2002,Urdido
+2026-12-11,04,Ne 10 mezcla 03,0,Urdido
+2026-12-11,05,20,303.3,Ventas
+2026-12-11,02,"5,6",0,Trama
+2026-12-11,04,6.55,1372.4,Urdido
 
 Puestos Inactivos Open-End
 Open-End,Puestos
@@ -89,10 +89,10 @@ Fecha,Estilo,Lote,Mh,Mph
 2026-12-11,Indigo oscuro,302021,12,12
 
 Engomado
-Metros engomados del dia anterior,26890
+Metros engomados del dia anterior,0
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-10,Jueves,26890
+2026-12-11,Viernes,0
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
@@ -110,7 +110,7 @@ Novedades de Engomado
 == TEJEDURIA ==
 Produccion Tejeduria
 Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
-2026-12-10,9281,1.08,80,35,77,45
+2026-12-11,7491,1.08,80,35,77,45
 
 Causas de telares parados
 Causa,Cantidad,Detalle
@@ -133,13 +133,12 @@ Otros,9,cambio de estilo
 == PLANTA ACABADO ==
 Produccion Acabado
 Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
-2026-12-10,4370,13701,21659,84.33,7279
+2026-12-11,0,0,4855,81.61,16294
 
 Novedades de Acabado
 1,Cibitex:
-2,18 horas de paro por falta de tela cruda.
+2,08 horas de paro por falta de tela cruda.
 3,Revision:
-4,18 horas de paro por falta de tela sanforizada.
+4,16 horas de paro por falta de tela sanforizada.
 5,Corte:
-6,04 horas de paro por Falla por instrumentacion.
-7,02 horas de paro por Falla del sistema.
+6,04 horas de paro por falta de tela revisada.
