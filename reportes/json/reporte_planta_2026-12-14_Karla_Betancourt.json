@@ -2,7 +2,7 @@
   "id": "mxnm262xvj5m9",
   "fecha": "2026-12-14",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-14T19:08:05.416Z",
+  "creado": "2026-12-14T19:18:52.290Z",
   "hilanderia": {
     "prod": [
       {
@@ -260,7 +260,7 @@
         "urdidora": "04",
         "estilo": "Fashion oscuro",
         "lote": "4009",
-        "mh": "05",
+        "mh": "06",
         "mph": "12"
       }
     ],
@@ -279,7 +279,7 @@
         "tren": "Belloit 2",
         "estilo": "Victoria 250",
         "lote": "1006",
-        "mh": "10",
+        "mh": "14",
         "mph": "16",
         "obs": ""
       },
@@ -288,7 +288,7 @@
         "tren": "En crell",
         "estilo": "Fachion oscuro",
         "lote": "4009",
-        "mh": "10",
+        "mh": "5",
         "mph": "12",
         "obs": ""
       }
@@ -296,16 +296,9 @@
     "reurdido": [
       {
         "fecha": "2026-12-11",
-        "estilo": "Farina",
-        "lote": "102020",
-        "mh": "03",
-        "mph": "14"
-      },
-      {
-        "fecha": "2026-12-11",
         "estilo": "Indigo oscuro",
         "lote": "302021",
-        "mh": "12",
+        "mh": "11",
         "mph": "12"
       }
     ],
@@ -324,7 +317,7 @@
           "engomadora": "Engomadora 01",
           "estilo": "Farina",
           "lote": "102020",
-          "mh": "8",
+          "mh": "3",
           "mph": "14",
           "obs": "en espera de reurdido"
         }
