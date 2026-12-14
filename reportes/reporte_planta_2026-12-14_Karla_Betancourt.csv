@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-14
 Responsable,Karla Betancourt
-Creado,2026-12-14T19:08:05.416Z
-Exportado,2026-12-14T19:08:07.098Z
+Creado,2026-12-14T19:18:52.290Z
+Exportado,2026-12-14T19:18:53.251Z
 Archivo,reporte_planta_2026-12-14_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -72,18 +72,17 @@ Fecha,Urdidora,Estilo,Lote,Mh,Mph
 2026-12-11,01,Victoria 250,1006,15,16
 2026-12-11,02,Sin material,,,
 2026-12-11,03,Indigo oscuro,3007,1,12
-2026-12-11,04,Fashion oscuro,4009,05,12
+2026-12-11,04,Fashion oscuro,4009,06,12
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
 2026-12-11,Beloit 02,Sin material,,,,
-2026-12-11,Belloit 2,Victoria 250,1006,10,16,
-2026-12-11,En crell,Fachion oscuro,4009,10,12,
+2026-12-11,Belloit 2,Victoria 250,1006,14,16,
+2026-12-11,En crell,Fachion oscuro,4009,5,12,
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-11,Farina,102020,03,14
-2026-12-11,Indigo oscuro,302021,12,12
+2026-12-11,Indigo oscuro,302021,11,12
 
 Engomado
 Metros engomados del dia anterior,0
@@ -93,7 +92,7 @@ Fecha,Dia,Metros Engomados
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
-2026-12-11,Engomadora 01,Farina,102020,8,14,en espera de reurdido
+2026-12-11,Engomadora 01,Farina,102020,3,14,en espera de reurdido
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
