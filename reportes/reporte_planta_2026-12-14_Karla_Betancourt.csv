@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-14
 Responsable,Karla Betancourt
-Creado,2026-12-14T18:33:23.685Z
-Exportado,2026-12-14T18:33:24.548Z
+Creado,2026-12-14T18:49:23.561Z
+Exportado,2026-12-14T18:49:24.416Z
 Archivo,reporte_planta_2026-12-14_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -13,11 +13,9 @@ Fecha,Kgs Open-End,Kgs Carda
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
 2026-12-11,01,"6,55 mezcla 03",1213.8,Urdido
-2026-12-11,02,"6,55 mezcla 03",0,Urdido
-2026-12-11,03,Parada por rodamiento,0,Urdido
-2026-12-11,04,Ne 10 mezcla 03,0,Urdido
+2026-12-11,02,Parada,0,Urdido
+2026-12-11,03,Parada por  rodamiento,0,Urdido
 2026-12-11,05,20,303.3,Ventas
-2026-12-11,02,"5,6",0,Trama
 2026-12-11,04,6.55,1372.4,Urdido
 
 Puestos Inactivos Open-End
