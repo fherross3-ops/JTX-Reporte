@@ -2,11 +2,11 @@
   "id": "mxixfk8s8if7m",
   "fecha": "2026-12-11",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-11T13:26:16.800Z",
+  "creado": "2026-12-14T17:00:48.927Z",
   "hilanderia": {
     "prod": [
       {
-        "fecha": "2026-12-10",
+        "fecha": "2026-12-14",
         "kgs_oe": "8876.9",
         "kgs_carda": "0"
       }
@@ -229,19 +229,19 @@
       {
         "fecha": "2026-12-11",
         "titulo": "6,55",
-        "unipacks": "4",
+        "unipacks": "7",
         "openend": "4"
       },
       {
         "fecha": "2026-12-11",
         "titulo": "6,55",
-        "unipacks": "9",
+        "unipacks": "6",
         "openend": "2"
       },
       {
         "fecha": "2026-12-11",
         "titulo": "6,55",
-        "unipacks": "8",
+        "unipacks": "10",
         "openend": "1"
       }
     ],
@@ -251,7 +251,7 @@
         "urdidora": "01",
         "estilo": "Victoria 250",
         "lote": "1006",
-        "mh": "11",
+        "mh": "15",
         "mph": "16"
       },
       {
