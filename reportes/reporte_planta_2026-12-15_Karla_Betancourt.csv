@@ -1,0 +1,140 @@
+Tipo,Informe Planta - Reporte Diario
+Fecha del informe,2026-12-15
+Responsable,Karla Betancourt
+Creado,2026-12-15T12:08:18.499Z
+Exportado,2026-12-15T12:08:18.514Z
+Archivo,reporte_planta_2026-12-15_Karla_Betancourt.csv
+
+== HILANDERIA ==
+Produccion Hilanderia
+Fecha,Kgs Open-End,Kgs Carda
+2026-12-14,3307.7,0
+
+Titulos Open-End
+Fecha,Open-End,Titulo,Kilos,Uso
+2026-12-11,01,"6,55 mezcla 03",826.1,Urdido
+2026-12-11,02,Parada,0,Urdido
+2026-12-11,03,10,103.5,Urdido
+2026-12-11,05,20,300.4,Ventas
+2026-12-11,04,6.55,2077.7,Urdido
+
+Puestos Inactivos Open-End
+Open-End,Puestos
+01,38
+02,17
+03,17
+04,2
+05,12
+Total,86
+Porcentaje de 1440,6.0%
+Causa,
+
+Puestos Parados por Causa
+Causa,01,02,03,04,05,Total
+Inactivos,38,17,17,2,12,86
+Ajustes,17,17,63,23,14,134
+F.A.,0,0,12,0,0,12
+Total,55,34,92,25,26,232
+
+Puestos Corregidos por Causa
+Causa,01,02,03,04,05,Total
+Caja de mando,4,11,3,0,0,18
+Motor de arrastre,5,6,9,1,3,24
+Motorrotor,35,16,11,7,11,80
+Amortiguador,10,2,10,4,9,35
+Motor de compensacion,0,4,0,0,0,4
+Ramal,5,3,5,0,1,14
+Corolab,4,3,1,0,0,8
+Electrovalvula,1,1,2,0,0,4
+Tarjeta CAM -BUS,0,1,0,0,0,1
+Total,64,47,41,12,24,188
+
+== NOVEDADES DE PLANTA ==
+N,Detalle
+1,-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
+2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
+3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
+4,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
+5,- Open end 01 se reemplaza   12 puestos por cambio de manguera. 6 ml
+6,-En la open end 02 Se recuperan 24  puestos por fuga de aire (deforme de queso) Sigue la novedad.
+7,- se remplaza chapaleta de BR-COI del FD-S.
+8,"- Se cambia rodamiento UC- 208 de cilindro perforado, prensa vertical."
+
+== PROCESOS HUMEDOS ==
+Inventario de Unipacks en Urdido
+Fecha,Titulo,Unipacks,Open-End
+2026-12-11,"6,55",7,4
+2026-12-11,"6,55",6,2
+2026-12-11,"6,55",10,1
+
+Urdido
+Fecha,Urdidora,Estilo,Lote,Mh,Mph
+2026-12-11,01,Victoria 250,1006,15,16
+2026-12-11,02,Sin material,,,
+2026-12-11,03,Indigo oscuro,3007,1,12
+2026-12-11,04,Fashion oscuro,4009,06,12
+
+Tenido
+Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
+2026-12-11,Beloit 02,Sin material,,,,
+2026-12-11,Belloit 2,Victoria 250,1006,14,16,
+2026-12-11,En crell,Fachion oscuro,4009,5,12,
+
+Reurdido
+Fecha,Estilo,Lote,Mh,Mph
+2026-12-11,Indigo oscuro,302021,11,12
+
+Engomado
+Metros engomados del dia anterior,0
+Registro diario de metros engomados
+Fecha,Dia,Metros Engomados
+2026-12-11,Viernes,0
+
+Detalle de engomadoras
+Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
+2026-12-11,Engomadora 01,Farina,102020,3,14,en espera de reurdido
+
+Pendientes por Engomar
+Fecha,Estilo,Lote,Mh,Mph
+2026-12-11,Sin material,,,
+
+Novedades de Engomado
+1,No hay existencia de PVA en planta.
+2,En la Engomadora 02 está en mantenimiento fin de año
+3,Urdidora 03 parada por mecanica ( sistema de tension) operativa
+
+== TEJEDURIA ==
+Produccion Tejeduria
+Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
+2026-12-11,7491,1.54,79,29,83,43
+
+Causas de telares parados
+Causa,Cantidad,Detalle
+Mecanica,2,
+Electronica,1,
+Electrica,0,
+Montaje,0,
+Repuesto,7,"5,40,47,73,96,100,108"
+
+Otros paros
+Causa,Cantidad,Detalle
+Presion de aire,0,
+Orden superior,49,
+Falta de urdimbre,8,03- Oxigeno 02- Amazonas XIII 03- Aurora
+Calidad,,
+E.C.U.,4,
+Falta de trama,,
+Otros,12,cambio de estilo
+
+== PLANTA ACABADO ==
+Produccion Acabado
+Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
+2026-12-11,0,0,4855,81.61,32368
+
+Novedades de Acabado
+1,Cibitex:
+2,08 horas de paro por falta de tela cruda.
+3,Revision:
+4,16 horas de paro por falta de tela sanforizada.
+5,Corte:
+6,04 horas de paro por falta de tela revisada.
