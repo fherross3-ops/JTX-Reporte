@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-15
 Responsable,Karla Betancourt
-Creado,2026-12-15T13:27:54.284Z
-Exportado,2026-12-15T13:27:55.117Z
+Creado,2026-12-15T13:30:16.280Z
+Exportado,2026-12-15T13:30:17.190Z
 Archivo,reporte_planta_2026-12-15_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -72,17 +72,17 @@ Fecha,Urdidora,Estilo,Lote,Mh,Mph
 2026-12-15,01,Escurrida,,,
 2026-12-15,02,Sin material,,,
 2026-12-15,03,Indigo oscuro,3007,4,12
-2026-12-11,04,Fashion oscuro,4009,11,12
+2026-12-15,04,Fashion oscuro,4009,11,12
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
-2026-12-11,Beloit 02,Sin material,,,,
-2026-12-11,Belloit 2,Victoria 250,102022,16,16,Preparación y arranque
-2026-12-11,En crell,Fachion oscuro,402023,10,12,Cierre de año
+2026-12-15,Beloit 02,Sin material,,,,
+2026-12-15,Belloit 2,Victoria 250,102022,16,16,Preparación y arranque
+2026-12-15,En crell,Fachion oscuro,402023,10,12,Cierre de año
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-11,sin material,,,
+2026-12-15,sin material,,,
 
 Engomado
 Metros engomados del dia anterior,0
@@ -97,7 +97,7 @@ Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-11,Sin material,,,
+2026-12-15,Sin material,,,
 
 Novedades de Engomado
 1,No hay existencia de PVA en planta.
@@ -129,7 +129,7 @@ Otros,13,cambio de estilo
 == PLANTA ACABADO ==
 Produccion Acabado
 Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
-2026-12-11,0,0,0,0,32368
+2026-12-14,0,0,0,0,32368
 
 Novedades de Acabado
 1,El día de ayer no trabajo el área ya que ellos están 12x12 a partir del día de hoy.
