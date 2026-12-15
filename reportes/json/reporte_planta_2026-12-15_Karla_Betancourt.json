@@ -2,7 +2,7 @@
   "id": "mxonqtz7b0n69",
   "fecha": "2026-12-15",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-15T13:20:53.182Z",
+  "creado": "2026-12-15T13:27:54.284Z",
   "hilanderia": {
     "prod": [
       {
@@ -349,17 +349,17 @@
   "tejeduria": {
     "prod": [
       {
-        "fecha": "2026-12-11",
-        "metros": "7491",
-        "rot": "1.54",
+        "fecha": "2026-12-14",
+        "metros": "",
+        "rot": "",
         "cargados": "79",
-        "operativos": "29",
-        "parados": "83",
-        "cadenas": "43"
+        "operativos": "20",
+        "parados": "92",
+        "cadenas": "38"
       }
     ],
     "causas": {
-      "mecanica": 2,
+      "mecanica": 3,
       "electronica": 1,
       "electrica": 0,
       "montaje": 0,
@@ -368,13 +368,13 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 49,
+      "orden": 60,
       "urdimbre": 8,
       "urdimbreDet": "03- Oxigeno 02- Amazonas XIII 03- Aurora",
       "calidad": "",
-      "ecu": 4,
+      "ecu": 0,
       "trama": "",
-      "otros": 12,
+      "otros": 13,
       "otrosDet": "cambio de estilo"
     }
   },
@@ -384,18 +384,13 @@
         "fecha": "2026-12-11",
         "sanforizado": "0",
         "revision": "0",
-        "corte": "4855",
-        "calidad": "81.61",
+        "corte": "0",
+        "calidad": "0",
         "inventario": "32368"
       }
     ],
     "novedades": [
-      "Cibitex:",
-      "08 horas de paro por falta de tela cruda.",
-      "Revision:",
-      "16 horas de paro por falta de tela sanforizada.",
-      "Corte:",
-      "04 horas de paro por falta de tela revisada."
+      "El día de ayer no trabajo el área ya que ellos están 12x12 a partir del día de hoy."
     ]
   }
 }
