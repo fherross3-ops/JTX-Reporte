@@ -2,7 +2,7 @@
   "id": "mxonqtz7b0n69",
   "fecha": "2026-12-15",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-15T13:27:54.284Z",
+  "creado": "2026-12-15T13:30:16.280Z",
   "hilanderia": {
     "prod": [
       {
@@ -256,7 +256,7 @@
         "mph": "12"
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "urdidora": "04",
         "estilo": "Fashion oscuro",
         "lote": "4009",
@@ -266,7 +266,7 @@
     ],
     "tenido": [
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "tren": "Beloit 02",
         "estilo": "Sin material",
         "lote": "",
@@ -275,7 +275,7 @@
         "obs": ""
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "tren": "Belloit 2",
         "estilo": "Victoria 250",
         "lote": "102022",
@@ -284,7 +284,7 @@
         "obs": "Preparación y arranque"
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "tren": "En crell",
         "estilo": "Fachion oscuro",
         "lote": "402023",
@@ -295,7 +295,7 @@
     ],
     "reurdido": [
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "estilo": "sin material",
         "lote": "",
         "mh": "",
@@ -333,7 +333,7 @@
       ],
       "porEngomar": [
         {
-          "fecha": "2026-12-11",
+          "fecha": "2026-12-15",
           "estilo": "Sin material",
           "lote": "",
           "mh": "",
@@ -381,7 +381,7 @@
   "acabado": {
     "prod": [
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-14",
         "sanforizado": "0",
         "revision": "0",
         "corte": "0",
