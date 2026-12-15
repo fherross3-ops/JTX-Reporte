@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-15
 Responsable,Karla Betancourt
-Creado,2026-12-15T13:20:53.182Z
-Exportado,2026-12-15T13:20:54.096Z
+Creado,2026-12-15T13:27:54.284Z
+Exportado,2026-12-15T13:27:55.117Z
 Archivo,reporte_planta_2026-12-15_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -106,11 +106,11 @@ Novedades de Engomado
 == TEJEDURIA ==
 Produccion Tejeduria
 Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
-2026-12-11,7491,1.54,79,29,83,43
+2026-12-14,,,79,20,92,38
 
 Causas de telares parados
 Causa,Cantidad,Detalle
-Mecanica,2,
+Mecanica,3,
 Electronica,1,
 Electrica,0,
 Montaje,0,
@@ -119,22 +119,17 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,49,
+Orden superior,60,
 Falta de urdimbre,8,03- Oxigeno 02- Amazonas XIII 03- Aurora
 Calidad,,
-E.C.U.,4,
+E.C.U.,0,
 Falta de trama,,
-Otros,12,cambio de estilo
+Otros,13,cambio de estilo
 
 == PLANTA ACABADO ==
 Produccion Acabado
 Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
-2026-12-11,0,0,4855,81.61,32368
+2026-12-11,0,0,0,0,32368
 
 Novedades de Acabado
-1,Cibitex:
-2,08 horas de paro por falta de tela cruda.
-3,Revision:
-4,16 horas de paro por falta de tela sanforizada.
-5,Corte:
-6,04 horas de paro por falta de tela revisada.
+1,El día de ayer no trabajo el área ya que ellos están 12x12 a partir del día de hoy.
