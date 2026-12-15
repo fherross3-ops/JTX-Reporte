@@ -2,7 +2,7 @@
   "id": "mxonqtz7b0n69",
   "fecha": "2026-12-15",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-15T13:10:28.338Z",
+  "creado": "2026-12-15T13:20:53.182Z",
   "hilanderia": {
     "prod": [
       {
@@ -212,19 +212,19 @@
   "humedos": {
     "unipacks": [
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "titulo": "6,55",
-        "unipacks": "7",
+        "unipacks": "1",
         "openend": "4"
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "titulo": "6,55",
-        "unipacks": "6",
+        "unipacks": "3",
         "openend": "2"
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "titulo": "6,55",
         "unipacks": "10",
         "openend": "1"
@@ -232,15 +232,15 @@
     ],
     "urdido": [
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "urdidora": "01",
-        "estilo": "Victoria 250",
-        "lote": "1006",
-        "mh": "15",
-        "mph": "16"
+        "estilo": "Escurrida",
+        "lote": "",
+        "mh": "",
+        "mph": ""
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "urdidora": "02",
         "estilo": "Sin material",
         "lote": "",
@@ -248,11 +248,11 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-11",
+        "fecha": "2026-12-15",
         "urdidora": "03",
         "estilo": "Indigo oscuro",
         "lote": "3007",
-        "mh": "1",
+        "mh": "4",
         "mph": "12"
       },
       {
@@ -260,7 +260,7 @@
         "urdidora": "04",
         "estilo": "Fashion oscuro",
         "lote": "4009",
-        "mh": "06",
+        "mh": "11",
         "mph": "12"
       }
     ],
@@ -278,48 +278,57 @@
         "fecha": "2026-12-11",
         "tren": "Belloit 2",
         "estilo": "Victoria 250",
-        "lote": "1006",
-        "mh": "14",
+        "lote": "102022",
+        "mh": "16",
         "mph": "16",
-        "obs": ""
+        "obs": "Preparación y arranque"
       },
       {
         "fecha": "2026-12-11",
         "tren": "En crell",
         "estilo": "Fachion oscuro",
-        "lote": "4009",
-        "mh": "5",
+        "lote": "402023",
+        "mh": "10",
         "mph": "12",
-        "obs": ""
+        "obs": "Cierre de año"
       }
     ],
     "reurdido": [
       {
         "fecha": "2026-12-11",
-        "estilo": "Indigo oscuro",
-        "lote": "302021",
-        "mh": "11",
-        "mph": "12"
+        "estilo": "sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
       }
     ],
     "engomado": {
       "metros": 0,
       "dias": [
         {
-          "fecha": "2026-12-11",
-          "dia": "Viernes",
+          "fecha": "2026-12-14",
+          "dia": "Lunes",
           "metros": "0"
         }
       ],
       "rows": [
         {
-          "fecha": "2026-12-11",
+          "fecha": "2026-12-15",
           "engomadora": "Engomadora 01",
           "estilo": "Farina",
           "lote": "102020",
-          "mh": "3",
+          "mh": "14",
           "mph": "14",
-          "obs": "en espera de reurdido"
+          "obs": "Preparación y arranque"
+        },
+        {
+          "fecha": "2026-12-15",
+          "engomadora": "En el creel",
+          "estilo": "Indigo soft",
+          "lote": "302021",
+          "mh": "9",
+          "mph": "12",
+          "obs": ""
         }
       ],
       "porEngomar": [
@@ -334,8 +343,7 @@
     },
     "novedades": [
       "No hay existencia de PVA en planta.",
-      "En la Engomadora 02 está en mantenimiento fin de año",
-      "Urdidora 03 parada por mecanica ( sistema de tension) operativa"
+      "En la Engomadora 02 está en mantenimiento fin de año"
     ]
   },
   "tejeduria": {
