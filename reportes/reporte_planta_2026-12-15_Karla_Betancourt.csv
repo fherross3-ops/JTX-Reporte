@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-15
 Responsable,Karla Betancourt
-Creado,2026-12-15T13:10:28.338Z
-Exportado,2026-12-15T13:10:29.244Z
+Creado,2026-12-15T13:20:53.182Z
+Exportado,2026-12-15T13:20:54.096Z
 Archivo,reporte_planta_2026-12-15_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -63,36 +63,37 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Fecha,Titulo,Unipacks,Open-End
-2026-12-11,"6,55",7,4
-2026-12-11,"6,55",6,2
-2026-12-11,"6,55",10,1
+2026-12-15,"6,55",1,4
+2026-12-15,"6,55",3,2
+2026-12-15,"6,55",10,1
 
 Urdido
 Fecha,Urdidora,Estilo,Lote,Mh,Mph
-2026-12-11,01,Victoria 250,1006,15,16
-2026-12-11,02,Sin material,,,
-2026-12-11,03,Indigo oscuro,3007,1,12
-2026-12-11,04,Fashion oscuro,4009,06,12
+2026-12-15,01,Escurrida,,,
+2026-12-15,02,Sin material,,,
+2026-12-15,03,Indigo oscuro,3007,4,12
+2026-12-11,04,Fashion oscuro,4009,11,12
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
 2026-12-11,Beloit 02,Sin material,,,,
-2026-12-11,Belloit 2,Victoria 250,1006,14,16,
-2026-12-11,En crell,Fachion oscuro,4009,5,12,
+2026-12-11,Belloit 2,Victoria 250,102022,16,16,Preparación y arranque
+2026-12-11,En crell,Fachion oscuro,402023,10,12,Cierre de año
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-11,Indigo oscuro,302021,11,12
+2026-12-11,sin material,,,
 
 Engomado
 Metros engomados del dia anterior,0
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-11,Viernes,0
+2026-12-14,Lunes,0
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
-2026-12-11,Engomadora 01,Farina,102020,3,14,en espera de reurdido
+2026-12-15,Engomadora 01,Farina,102020,14,14,Preparación y arranque
+2026-12-15,En el creel,Indigo soft,302021,9,12,
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
@@ -101,7 +102,6 @@ Fecha,Estilo,Lote,Mh,Mph
 Novedades de Engomado
 1,No hay existencia de PVA en planta.
 2,En la Engomadora 02 está en mantenimiento fin de año
-3,Urdidora 03 parada por mecanica ( sistema de tension) operativa
 
 == TEJEDURIA ==
 Produccion Tejeduria
