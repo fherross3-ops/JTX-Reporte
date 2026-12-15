@@ -2,7 +2,7 @@
   "id": "mxonqtz7b0n69",
   "fecha": "2026-12-15",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-15T13:30:16.280Z",
+  "creado": "2026-12-15T20:21:42.313Z",
   "hilanderia": {
     "prod": [
       {
@@ -350,8 +350,8 @@
     "prod": [
       {
         "fecha": "2026-12-14",
-        "metros": "",
-        "rot": "",
+        "metros": "3619",
+        "rot": "0.68",
         "cargados": "79",
         "operativos": "20",
         "parados": "92",
