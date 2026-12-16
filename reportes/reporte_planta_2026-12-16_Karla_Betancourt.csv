@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-16
 Responsable,Karla Betancourt
-Creado,2026-12-16T13:15:42.068Z
-Exportado,2026-12-16T13:15:43.060Z
+Creado,2026-12-16T13:48:16.740Z
+Exportado,2026-12-16T13:48:17.561Z
 Archivo,reporte_planta_2026-12-16_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -20,13 +20,13 @@ Fecha,Open-End,Titulo,Kilos,Uso
 
 Puestos Inactivos Open-End
 Open-End,Puestos
-01,38
-02,17
-03,17
-04,2
-05,12
-Total,86
-Porcentaje de 1440,6.0%
+01,41
+02,38
+03,98
+04,45
+05,19
+Total,241
+Porcentaje de 1440,16.7%
 Causa,
 
 Puestos Parados por Causa
@@ -67,37 +67,37 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Fecha,Titulo,Unipacks,Open-End
-2026-12-15,"6,55",1,4
-2026-12-15,"6,55",3,2
-2026-12-15,"6,55",10,1
+2026-12-16,"6,55",6,4
+2026-12-16,"6,55",3.5,2
+2026-12-16,"6,55",6,1
 
 Urdido
 Fecha,Urdidora,Estilo,Lote,Mh,Mph
-2026-12-15,01,Escurrida,,,
-2026-12-15,02,Sin material,,,
-2026-12-15,03,Indigo oscuro,3007,4,12
-2026-12-15,04,Fashion oscuro,4009,11,12
+2026-12-16,01,Sin material,,,
+2026-12-16,02,Sin material,,,
+2026-12-16,03,Indigo oscuro,3007,7,12
+2026-12-16,04,Índigo oscuro,4010,5,12
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
-2026-12-15,Beloit 02,Sin material,,,,
-2026-12-15,Belloit 2,Victoria 250,102022,16,16,Preparación y arranque
-2026-12-15,En crell,Fachion oscuro,402023,10,12,Cierre de año
+2026-12-16,Beloit 02,Sin material,,,,
+2026-12-16,Beloit 1,Indigo oscuro,3007,6,12,Preparación y arranque
+2026-12-16,En crell,Índigo oscuro,4010,4,12,
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-15,sin material,,,
+2026-12-16,Victoria 250,102022,12,16
+2026-12-16,Indigo oscuro,402023,12,12
 
 Engomado
-Metros engomados del dia anterior,6540
+Metros engomados del dia anterior,24220
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-15,Martes,6540
+2026-12-15,Martes,24220
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
-2026-12-15,Engomadora 01,Farina,102020,14,14,Preparación y arranque
-2026-12-15,En el creel,Indigo soft,302021,9,12,
+2026-12-16,Engomadora 01,Indigo soft,302021,5,7,En proceso cadena N*5
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
@@ -110,11 +110,11 @@ Novedades de Engomado
 == TEJEDURIA ==
 Produccion Tejeduria
 Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
-2026-12-14,,,79,20,92,38
+2026-12-14,,,85,18,94,38
 
 Causas de telares parados
 Causa,Cantidad,Detalle
-Mecanica,3,
+Mecanica,4,
 Electronica,1,
 Electrica,0,
 Montaje,0,
@@ -123,12 +123,12 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,60,
-Falta de urdimbre,8,03- Oxigeno 02- Amazonas XIII 03- Aurora
+Orden superior,66,
+Falta de urdimbre,5,03- Oxigeno 02- Amazonas XIII
 Calidad,,
-E.C.U.,0,
+E.C.U.,9,
 Falta de trama,,
-Otros,13,cambio de estilo
+Otros,2,cambio de estilo
 
 == PLANTA ACABADO ==
 Produccion Acabado
@@ -137,9 +137,8 @@ Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
 
 Novedades de Acabado
 1,Cibitex:
-2,08 horas de paro por falla eléctrica (
-3,05 horas de paro por falla electrónica (
-4,Revisión:
-5,14 horas de paro por falta de tela sanforizada.
-6,Corte:
-7,08 horas de paro por falta de tela revisada.
+2,08 horas de paro por falla eléctrica (falla de en motor de la jota de entrada)
+3,Revisión:
+4,14 horas de paro por falta de tela sanforizada.
+5,Corte:
+6,08 horas de paro por falta de tela revisada.
