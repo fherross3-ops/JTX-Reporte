@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-16
 Responsable,Karla Betancourt
-Creado,2026-12-16T12:34:29.896Z
-Exportado,2026-12-16T12:34:30.597Z
+Creado,2026-12-16T13:06:59.063Z
+Exportado,2026-12-16T13:07:00.014Z
 Archivo,reporte_planta_2026-12-16_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -55,10 +55,11 @@ N,Detalle
 2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
 3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
 4,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
-5,"- se le realiza mantenimiento a línea 2 donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico."
-6,- carda # 9 y #10 se le realiza mantenimiento de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.
-7,"- en la open end  2 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
-8,- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.
+5,"- ya realizado mantenimiento a línea 1 y 2 de carga donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico."
+6,- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.
+7,"- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
+8,- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)
+9,-
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
