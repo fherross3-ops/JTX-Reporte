@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-16
 Responsable,Karla Betancourt
-Creado,2026-12-16T13:48:16.740Z
-Exportado,2026-12-16T13:48:17.561Z
+Creado,2026-12-16T13:51:29.161Z
+Exportado,2026-12-16T13:51:29.856Z
 Archivo,reporte_planta_2026-12-16_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -110,7 +110,7 @@ Novedades de Engomado
 == TEJEDURIA ==
 Produccion Tejeduria
 Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
-2026-12-14,,,85,18,94,38
+2026-12-14,2895,,85,18,94,38
 
 Causas de telares parados
 Causa,Cantidad,Detalle
