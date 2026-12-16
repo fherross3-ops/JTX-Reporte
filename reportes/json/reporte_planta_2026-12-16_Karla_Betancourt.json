@@ -2,7 +2,7 @@
   "id": "mxq44c66rwv17",
   "fecha": "2026-12-16",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-16T13:06:59.063Z",
+  "creado": "2026-12-16T13:11:55.946Z",
   "hilanderia": {
     "prod": [
       {
@@ -208,6 +208,9 @@
     "- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.",
     "- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
     "- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)",
+    "- Open end 01 se reemplaza  48 puestos por cambio de manguera. 6 ml.",
+    "-en la open end 05 se recuperan 05 puestos por ajuste",
+    "- en la open end 04 se recuperan 10 puestos por ajuste",
     "-"
   ],
   "humedos": {
