@@ -2,7 +2,7 @@
   "id": "mxq44c66rwv17",
   "fecha": "2026-12-16",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-16T12:34:29.896Z",
+  "creado": "2026-12-16T13:06:59.063Z",
   "hilanderia": {
     "prod": [
       {
@@ -204,10 +204,11 @@
     "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
     "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
     "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa",
-    "- se le realiza mantenimiento a línea 2 donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico.",
-    "- carda # 9 y #10 se le realiza mantenimiento de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.",
-    "- en la open end  2 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
-    "- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire."
+    "- ya realizado mantenimiento a línea 1 y 2 de carga donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico.",
+    "- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.",
+    "- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
+    "- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)",
+    "-"
   ],
   "humedos": {
     "unipacks": [
