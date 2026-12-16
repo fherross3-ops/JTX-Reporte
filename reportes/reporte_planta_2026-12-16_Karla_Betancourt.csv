@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-16
 Responsable,Karla Betancourt
-Creado,2026-12-16T13:06:59.063Z
-Exportado,2026-12-16T13:07:00.014Z
+Creado,2026-12-16T13:11:55.946Z
+Exportado,2026-12-16T13:11:56.984Z
 Archivo,reporte_planta_2026-12-16_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -59,7 +59,10 @@ N,Detalle
 6,- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.
 7,"- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
 8,- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)
-9,-
+9,- Open end 01 se reemplaza  48 puestos por cambio de manguera. 6 ml.
+10,-en la open end 05 se recuperan 05 puestos por ajuste
+11,- en la open end 04 se recuperan 10 puestos por ajuste
+12,-
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
