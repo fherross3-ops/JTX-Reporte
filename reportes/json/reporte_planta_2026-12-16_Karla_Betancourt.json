@@ -2,7 +2,7 @@
   "id": "mxq44c66rwv17",
   "fecha": "2026-12-16",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-16T13:15:42.068Z",
+  "creado": "2026-12-16T13:48:16.740Z",
   "hilanderia": {
     "prod": [
       {
@@ -50,11 +50,11 @@
     ],
     "inactivos": {
       "m": [
+        41,
         38,
-        17,
-        17,
-        2,
-        12
+        98,
+        45,
+        19
       ],
       "causa": ""
     },
@@ -216,35 +216,35 @@
   "humedos": {
     "unipacks": [
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "titulo": "6,55",
-        "unipacks": "1",
+        "unipacks": "6",
         "openend": "4"
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "titulo": "6,55",
-        "unipacks": "3",
+        "unipacks": "3.5",
         "openend": "2"
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "titulo": "6,55",
-        "unipacks": "10",
+        "unipacks": "6",
         "openend": "1"
       }
     ],
     "urdido": [
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "urdidora": "01",
-        "estilo": "Escurrida",
+        "estilo": "Sin material",
         "lote": "",
         "mh": "",
         "mph": ""
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "urdidora": "02",
         "estilo": "Sin material",
         "lote": "",
@@ -252,25 +252,25 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "urdidora": "03",
         "estilo": "Indigo oscuro",
         "lote": "3007",
-        "mh": "4",
+        "mh": "7",
         "mph": "12"
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "urdidora": "04",
-        "estilo": "Fashion oscuro",
-        "lote": "4009",
-        "mh": "11",
+        "estilo": "Índigo oscuro",
+        "lote": "4010",
+        "mh": "5",
         "mph": "12"
       }
     ],
     "tenido": [
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "tren": "Beloit 02",
         "estilo": "Sin material",
         "lote": "",
@@ -279,60 +279,58 @@
         "obs": ""
       },
       {
-        "fecha": "2026-12-15",
-        "tren": "Belloit 2",
-        "estilo": "Victoria 250",
-        "lote": "102022",
-        "mh": "16",
-        "mph": "16",
+        "fecha": "2026-12-16",
+        "tren": "Beloit 1",
+        "estilo": "Indigo oscuro",
+        "lote": "3007",
+        "mh": "6",
+        "mph": "12",
         "obs": "Preparación y arranque"
       },
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-16",
         "tren": "En crell",
-        "estilo": "Fachion oscuro",
-        "lote": "402023",
-        "mh": "10",
+        "estilo": "Índigo oscuro",
+        "lote": "4010",
+        "mh": "4",
         "mph": "12",
-        "obs": "Cierre de año"
+        "obs": ""
       }
     ],
     "reurdido": [
       {
-        "fecha": "2026-12-15",
-        "estilo": "sin material",
-        "lote": "",
-        "mh": "",
-        "mph": ""
+        "fecha": "2026-12-16",
+        "estilo": "Victoria 250",
+        "lote": "102022",
+        "mh": "12",
+        "mph": "16"
+      },
+      {
+        "fecha": "2026-12-16",
+        "estilo": "Indigo oscuro",
+        "lote": "402023",
+        "mh": "12",
+        "mph": "12"
       }
     ],
     "engomado": {
-      "metros": 6540,
+      "metros": 24220,
       "dias": [
         {
           "fecha": "2026-12-15",
           "dia": "Martes",
-          "metros": "6540"
+          "metros": "24220"
         }
       ],
       "rows": [
         {
-          "fecha": "2026-12-15",
+          "fecha": "2026-12-16",
           "engomadora": "Engomadora 01",
-          "estilo": "Farina",
-          "lote": "102020",
-          "mh": "14",
-          "mph": "14",
-          "obs": "Preparación y arranque"
-        },
-        {
-          "fecha": "2026-12-15",
-          "engomadora": "En el creel",
           "estilo": "Indigo soft",
           "lote": "302021",
-          "mh": "9",
-          "mph": "12",
-          "obs": ""
+          "mh": "5",
+          "mph": "7",
+          "obs": "En proceso cadena N*5"
         }
       ],
       "porEngomar": [
@@ -356,14 +354,14 @@
         "fecha": "2026-12-14",
         "metros": "",
         "rot": "",
-        "cargados": "79",
-        "operativos": "20",
-        "parados": "92",
+        "cargados": "85",
+        "operativos": "18",
+        "parados": "94",
         "cadenas": "38"
       }
     ],
     "causas": {
-      "mecanica": 3,
+      "mecanica": 4,
       "electronica": 1,
       "electrica": 0,
       "montaje": 0,
@@ -372,13 +370,13 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 60,
-      "urdimbre": 8,
-      "urdimbreDet": "03- Oxigeno 02- Amazonas XIII 03- Aurora",
+      "orden": 66,
+      "urdimbre": 5,
+      "urdimbreDet": "03- Oxigeno 02- Amazonas XIII",
       "calidad": "",
-      "ecu": 0,
+      "ecu": 9,
       "trama": "",
-      "otros": 13,
+      "otros": 2,
       "otrosDet": "cambio de estilo"
     }
   },
@@ -395,8 +393,7 @@
     ],
     "novedades": [
       "Cibitex:",
-      "08 horas de paro por falla eléctrica (",
-      "05 horas de paro por falla electrónica (",
+      "08 horas de paro por falla eléctrica (falla de en motor de la jota de entrada)",
       "Revisión:",
       "14 horas de paro por falta de tela sanforizada.",
       "Corte:",
