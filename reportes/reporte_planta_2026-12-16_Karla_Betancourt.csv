@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-16
 Responsable,Karla Betancourt
-Creado,2026-12-16T13:11:55.946Z
-Exportado,2026-12-16T13:11:56.984Z
+Creado,2026-12-16T13:15:42.068Z
+Exportado,2026-12-16T13:15:43.060Z
 Archivo,reporte_planta_2026-12-16_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -31,10 +31,10 @@ Causa,
 
 Puestos Parados por Causa
 Causa,01,02,03,04,05,Total
-Inactivos,38,17,17,2,12,86
-Ajustes,17,17,63,23,14,134
-F.A.,0,0,12,0,0,12
-Total,55,34,92,25,26,232
+Inactivos,41,18,19,14,10,102
+Ajustes,0,9,40,31,9,89
+F.A.,0,11,39,0,0,50
+Total,41,38,98,45,19,241
 
 Puestos Corregidos por Causa
 Causa,01,02,03,04,05,Total
