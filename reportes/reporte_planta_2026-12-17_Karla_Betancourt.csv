@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-17
 Responsable,Karla Betancourt
-Creado,2026-12-17T14:15:38.241Z
-Exportado,2026-12-17T14:15:39.062Z
+Creado,2026-12-17T14:31:09.717Z
+Exportado,2026-12-17T14:31:10.577Z
 Archivo,reporte_planta_2026-12-17_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -67,37 +67,35 @@ N,Detalle
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
 Fecha,Titulo,Unipacks,Open-End
-2026-12-16,"6,55",6,4
-2026-12-16,"6,55",3.5,2
-2026-12-16,"6,55",6,1
+2026-12-17,Sin material,,
 
 Urdido
 Fecha,Urdidora,Estilo,Lote,Mh,Mph
-2026-12-16,01,Sin material,,,
-2026-12-16,02,Sin material,,,
-2026-12-16,03,Indigo oscuro,3007,7,12
-2026-12-16,04,Índigo oscuro,4010,5,12
+2026-12-17,01,Sin material,,,
+2026-12-17,02,Sin material,,,
+2026-12-17,03,sin material,,,
+2026-12-17,04,Sin material,,,
 
 Tenido
 Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
-2026-12-16,Beloit 02,Sin material,,,,
-2026-12-16,Beloit 1,Indigo oscuro,3007,6,12,Preparación y arranque
-2026-12-16,En crell,Índigo oscuro,4010,4,12,
+2026-12-17,Beloit 02,Sin material,,,,
+2026-12-17,Beloit 1,Indigo oscuro,3007,12,12,Lote para arranque 2027
+2026-12-17,En crell,Índigo oscuro,4010,12,12,Lote para arranque 2027
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-16,Victoria 250,102022,12,16
-2026-12-16,Indigo oscuro,402023,12,12
+2026-12-17,Victoria 250,102022,02,16
+2026-12-17,Indigo oscuro,402023,12,12
 
 Engomado
 Metros engomados del dia anterior,10110
 Registro diario de metros engomados
 Fecha,Dia,Metros Engomados
-2026-12-16,Miércoles,10110
+2026-12-17,Jueves,10110
 
 Detalle de engomadoras
 Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
-2026-12-16,Engomadora 01,Indigo soft,302021,5,7,En proceso cadena N*5
+2026-12-17,Engomadora 01,Victoria 250,102022,10,16,
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
