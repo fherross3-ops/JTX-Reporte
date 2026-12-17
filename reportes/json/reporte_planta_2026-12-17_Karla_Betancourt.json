@@ -2,7 +2,7 @@
   "id": "mxrkbdzctra94",
   "fecha": "2026-12-17",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-17T14:31:09.717Z",
+  "creado": "2026-12-17T14:50:01.608Z",
   "hilanderia": {
     "prod": [
       {
@@ -203,15 +203,11 @@
     "-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
     "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
     "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
-    "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa",
-    "- ya realizado mantenimiento a línea 1 y 2 de carda  donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico.",
-    "- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.",
-    "- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
-    "- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)",
-    "- Open end 01 se reemplaza  48 puestos por cambio de manguera. 6 ml.",
-    "-en la open end 05 se recuperan 05 puestos por ajuste",
-    "- en la open end 04 se recuperan 10 puestos por ajuste",
-    "-"
+    "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)",
+    "- en las open end  3 y 5 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
+    "- en la open end 01  se empieza con el cambio de estopera de cilindro de compensacion y se corriguen Falla de aire por mangueras inrregular",
+    "- El dia de hoy se comienza con el forrado de todas las maquinas, apertura en lineas cardados open end y SSM",
+    "- se empieza y se culminara mantenimiento en open end 4."
   ],
   "humedos": {
     "unipacks": [
