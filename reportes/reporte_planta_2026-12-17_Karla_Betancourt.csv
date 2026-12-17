@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-17
 Responsable,Karla Betancourt
-Creado,2026-12-17T14:31:09.717Z
-Exportado,2026-12-17T14:31:10.577Z
+Creado,2026-12-17T14:50:01.608Z
+Exportado,2026-12-17T14:50:02.503Z
 Archivo,reporte_planta_2026-12-17_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -54,15 +54,11 @@ N,Detalle
 1,-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.
 2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
 3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
-4,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa"
-5,"- ya realizado mantenimiento a línea 1 y 2 de carda  donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico."
-6,- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.
-7,"- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
-8,- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)
-9,- Open end 01 se reemplaza  48 puestos por cambio de manguera. 6 ml.
-10,-en la open end 05 se recuperan 05 puestos por ajuste
-11,- en la open end 04 se recuperan 10 puestos por ajuste
-12,-
+4,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)"
+5,"- en las open end  3 y 5 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
+6,- en la open end 01  se empieza con el cambio de estopera de cilindro de compensacion y se corriguen Falla de aire por mangueras inrregular
+7,"- El dia de hoy se comienza con el forrado de todas las maquinas, apertura en lineas cardados open end y SSM"
+8,- se empieza y se culminara mantenimiento en open end 4.
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
