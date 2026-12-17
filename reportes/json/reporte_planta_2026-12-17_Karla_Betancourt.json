@@ -1,0 +1,403 @@
+{
+  "id": "mxrkbdzctra94",
+  "fecha": "2026-12-17",
+  "responsable": "Karla Betancourt",
+  "creado": "2026-12-17T14:15:38.241Z",
+  "hilanderia": {
+    "prod": [
+      {
+        "fecha": "2026-12-15",
+        "kgs_oe": "0",
+        "kgs_carda": "0"
+      }
+    ],
+    "titulos": [
+      {
+        "fecha": "2026-12-15",
+        "maquina": "01",
+        "titulo": "6,55 mezcla 03",
+        "kilos": "0",
+        "uso": "Urdido"
+      },
+      {
+        "fecha": "2026-12-15",
+        "maquina": "02",
+        "titulo": "Parada",
+        "kilos": "0",
+        "uso": "Urdido"
+      },
+      {
+        "fecha": "2026-12-15",
+        "maquina": "03",
+        "titulo": "10",
+        "kilos": "0",
+        "uso": "Urdido"
+      },
+      {
+        "fecha": "2026-12-15",
+        "maquina": "05",
+        "titulo": "20",
+        "kilos": "0",
+        "uso": "Ventas"
+      },
+      {
+        "fecha": "2026-12-15",
+        "maquina": "04",
+        "titulo": "6.55",
+        "kilos": "0",
+        "uso": "Urdido"
+      }
+    ],
+    "inactivos": {
+      "m": [
+        41,
+        38,
+        98,
+        45,
+        19
+      ],
+      "causa": ""
+    },
+    "parados": {
+      "inactivos": {
+        "01": 41,
+        "02": 18,
+        "03": 19,
+        "04": 14,
+        "05": 10
+      },
+      "ajustes": {
+        "01": 0,
+        "02": 9,
+        "03": 40,
+        "04": 31,
+        "05": 9
+      },
+      "fa": {
+        "01": 0,
+        "02": 11,
+        "03": 39,
+        "04": 0,
+        "05": 0
+      }
+    },
+    "corregidos": {
+      "fuentes": {
+        "01": 4,
+        "02": 11,
+        "03": 3,
+        "04": 0,
+        "05": 0
+      },
+      "fugas": {
+        "01": 5,
+        "02": 6,
+        "03": 9,
+        "04": 1,
+        "05": 3
+      },
+      "amortig": {
+        "01": 35,
+        "02": 16,
+        "03": 11,
+        "04": 7,
+        "05": 11
+      },
+      "causa_1_1796734097884": {
+        "01": 10,
+        "02": 2,
+        "03": 10,
+        "04": 4,
+        "05": 9
+      },
+      "causa_1_1796734274785": {
+        "01": 0,
+        "02": 4,
+        "03": 0,
+        "04": 0,
+        "05": 0
+      },
+      "causa_2_1796734281406": {
+        "01": 5,
+        "02": 3,
+        "03": 5,
+        "04": 0,
+        "05": 1
+      },
+      "causa_3_1796734305026": {
+        "01": 4,
+        "02": 3,
+        "03": 1,
+        "04": 0,
+        "05": 0
+      },
+      "causa_4_1796734332206": {
+        "01": 1,
+        "02": 1,
+        "03": 2,
+        "04": 0,
+        "05": 0
+      },
+      "causa_5_1796734372699": {
+        "01": 0,
+        "02": 1,
+        "03": 0,
+        "04": 0,
+        "05": 0
+      }
+    },
+    "paradosDefs": [
+      {
+        "k": "inactivos",
+        "t": "Inactivos"
+      },
+      {
+        "k": "ajustes",
+        "t": "Ajustes"
+      },
+      {
+        "k": "fa",
+        "t": "F.A."
+      }
+    ],
+    "corregidosDefs": [
+      {
+        "k": "fuentes",
+        "t": "Caja de mando"
+      },
+      {
+        "k": "fugas",
+        "t": "Motor de arrastre"
+      },
+      {
+        "k": "amortig",
+        "t": "Motorrotor"
+      },
+      {
+        "k": "causa_1_1796734097884",
+        "t": "Amortiguador"
+      },
+      {
+        "k": "causa_1_1796734274785",
+        "t": "Motor de compensacion"
+      },
+      {
+        "k": "causa_2_1796734281406",
+        "t": "Ramal"
+      },
+      {
+        "k": "causa_3_1796734305026",
+        "t": "Corolab"
+      },
+      {
+        "k": "causa_4_1796734332206",
+        "t": "Electrovalvula"
+      },
+      {
+        "k": "causa_5_1796734372699",
+        "t": "Tarjeta CAM -BUS"
+      }
+    ]
+  },
+  "novedadesPlanta": [
+    "-CL-R de sala de recuperación ( Máquina  operativa ) en espera de repuestos.",
+    "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
+    "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
+    "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)operativa",
+    "- ya realizado mantenimiento a línea 1 y 2 de carda  donde se realiza, limpieza de todas las ducterias de aspiración, soplado en todas las canaletas del cableado y tablero eléctrico.",
+    "- se le realiza mantenimiento en línea 1 y se termina con línea 2 de pulitura en máquina general y comprobación de tensión de todas las correas tanto en carda como en IDF.",
+    "- en la open end  1 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
+    "- en la open end 01 se realiza un chequeo de presión en cada puesto de hilatura para descartar posible fugas de aire.( sigue en revision)",
+    "- Open end 01 se reemplaza  48 puestos por cambio de manguera. 6 ml.",
+    "-en la open end 05 se recuperan 05 puestos por ajuste",
+    "- en la open end 04 se recuperan 10 puestos por ajuste",
+    "-"
+  ],
+  "humedos": {
+    "unipacks": [
+      {
+        "fecha": "2026-12-16",
+        "titulo": "6,55",
+        "unipacks": "6",
+        "openend": "4"
+      },
+      {
+        "fecha": "2026-12-16",
+        "titulo": "6,55",
+        "unipacks": "3.5",
+        "openend": "2"
+      },
+      {
+        "fecha": "2026-12-16",
+        "titulo": "6,55",
+        "unipacks": "6",
+        "openend": "1"
+      }
+    ],
+    "urdido": [
+      {
+        "fecha": "2026-12-16",
+        "urdidora": "01",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
+      },
+      {
+        "fecha": "2026-12-16",
+        "urdidora": "02",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
+      },
+      {
+        "fecha": "2026-12-16",
+        "urdidora": "03",
+        "estilo": "Indigo oscuro",
+        "lote": "3007",
+        "mh": "7",
+        "mph": "12"
+      },
+      {
+        "fecha": "2026-12-16",
+        "urdidora": "04",
+        "estilo": "Índigo oscuro",
+        "lote": "4010",
+        "mh": "5",
+        "mph": "12"
+      }
+    ],
+    "tenido": [
+      {
+        "fecha": "2026-12-16",
+        "tren": "Beloit 02",
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": "",
+        "obs": ""
+      },
+      {
+        "fecha": "2026-12-16",
+        "tren": "Beloit 1",
+        "estilo": "Indigo oscuro",
+        "lote": "3007",
+        "mh": "6",
+        "mph": "12",
+        "obs": "Preparación y arranque"
+      },
+      {
+        "fecha": "2026-12-16",
+        "tren": "En crell",
+        "estilo": "Índigo oscuro",
+        "lote": "4010",
+        "mh": "4",
+        "mph": "12",
+        "obs": ""
+      }
+    ],
+    "reurdido": [
+      {
+        "fecha": "2026-12-16",
+        "estilo": "Victoria 250",
+        "lote": "102022",
+        "mh": "12",
+        "mph": "16"
+      },
+      {
+        "fecha": "2026-12-16",
+        "estilo": "Indigo oscuro",
+        "lote": "402023",
+        "mh": "12",
+        "mph": "12"
+      }
+    ],
+    "engomado": {
+      "metros": 10110,
+      "dias": [
+        {
+          "fecha": "2026-12-16",
+          "dia": "Miércoles",
+          "metros": "10110"
+        }
+      ],
+      "rows": [
+        {
+          "fecha": "2026-12-16",
+          "engomadora": "Engomadora 01",
+          "estilo": "Indigo soft",
+          "lote": "302021",
+          "mh": "5",
+          "mph": "7",
+          "obs": "En proceso cadena N*5"
+        }
+      ],
+      "porEngomar": [
+        {
+          "fecha": "2026-12-15",
+          "estilo": "Sin material",
+          "lote": "",
+          "mh": "",
+          "mph": ""
+        }
+      ]
+    },
+    "novedades": [
+      "No hay existencia de PVA en planta.",
+      "En la Engomadora 02 está en mantenimiento fin de año"
+    ]
+  },
+  "tejeduria": {
+    "prod": [
+      {
+        "fecha": "2026-12-14",
+        "metros": "",
+        "rot": "",
+        "cargados": "85",
+        "operativos": "18",
+        "parados": "94",
+        "cadenas": "38"
+      }
+    ],
+    "causas": {
+      "mecanica": 4,
+      "electronica": 1,
+      "electrica": 0,
+      "montaje": 0,
+      "repuesto": 7,
+      "repuestoTelares": "5,40,47,73,96,100,108"
+    },
+    "otros": {
+      "presion": 0,
+      "orden": 66,
+      "urdimbre": 5,
+      "urdimbreDet": "03- Oxigeno 02- Amazonas XIII",
+      "calidad": "",
+      "ecu": 9,
+      "trama": "",
+      "otros": 2,
+      "otrosDet": "cambio de estilo"
+    }
+  },
+  "acabado": {
+    "prod": [
+      {
+        "fecha": "2026-12-15",
+        "sanforizado": "20836",
+        "revision": "22106",
+        "corte": "13477",
+        "calidad": "71.23",
+        "inventario": "27142"
+      }
+    ],
+    "novedades": [
+      "Cibitex:",
+      "04 horas de paro por falta de tela cruda.",
+      "04 horas de paro por Falla electrica.",
+      "02 horas de paro por orden superior.",
+      "Revisión:",
+      "05 horas de paro por falta de tela sanforizada."
+    ]
+  }
+}
