@@ -2,7 +2,7 @@
   "id": "mxrkbdzctra94",
   "fecha": "2026-12-17",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-17T14:15:38.241Z",
+  "creado": "2026-12-17T14:31:09.717Z",
   "hilanderia": {
     "prod": [
       {
@@ -216,27 +216,15 @@
   "humedos": {
     "unipacks": [
       {
-        "fecha": "2026-12-16",
-        "titulo": "6,55",
-        "unipacks": "6",
-        "openend": "4"
-      },
-      {
-        "fecha": "2026-12-16",
-        "titulo": "6,55",
-        "unipacks": "3.5",
-        "openend": "2"
-      },
-      {
-        "fecha": "2026-12-16",
-        "titulo": "6,55",
-        "unipacks": "6",
-        "openend": "1"
+        "fecha": "2026-12-17",
+        "titulo": "Sin material",
+        "unipacks": "",
+        "openend": ""
       }
     ],
     "urdido": [
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "urdidora": "01",
         "estilo": "Sin material",
         "lote": "",
@@ -244,7 +232,7 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "urdidora": "02",
         "estilo": "Sin material",
         "lote": "",
@@ -252,25 +240,25 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "urdidora": "03",
-        "estilo": "Indigo oscuro",
-        "lote": "3007",
-        "mh": "7",
-        "mph": "12"
+        "estilo": "sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "urdidora": "04",
-        "estilo": "Índigo oscuro",
-        "lote": "4010",
-        "mh": "5",
-        "mph": "12"
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
       }
     ],
     "tenido": [
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "tren": "Beloit 02",
         "estilo": "Sin material",
         "lote": "",
@@ -279,34 +267,34 @@
         "obs": ""
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "tren": "Beloit 1",
         "estilo": "Indigo oscuro",
         "lote": "3007",
-        "mh": "6",
+        "mh": "12",
         "mph": "12",
-        "obs": "Preparación y arranque"
+        "obs": "Lote para arranque 2027"
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "tren": "En crell",
         "estilo": "Índigo oscuro",
         "lote": "4010",
-        "mh": "4",
+        "mh": "12",
         "mph": "12",
-        "obs": ""
+        "obs": "Lote para arranque 2027"
       }
     ],
     "reurdido": [
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "estilo": "Victoria 250",
         "lote": "102022",
-        "mh": "12",
+        "mh": "02",
         "mph": "16"
       },
       {
-        "fecha": "2026-12-16",
+        "fecha": "2026-12-17",
         "estilo": "Indigo oscuro",
         "lote": "402023",
         "mh": "12",
@@ -317,20 +305,20 @@
       "metros": 10110,
       "dias": [
         {
-          "fecha": "2026-12-16",
-          "dia": "Miércoles",
+          "fecha": "2026-12-17",
+          "dia": "Jueves",
           "metros": "10110"
         }
       ],
       "rows": [
         {
-          "fecha": "2026-12-16",
+          "fecha": "2026-12-17",
           "engomadora": "Engomadora 01",
-          "estilo": "Indigo soft",
-          "lote": "302021",
-          "mh": "5",
-          "mph": "7",
-          "obs": "En proceso cadena N*5"
+          "estilo": "Victoria 250",
+          "lote": "102022",
+          "mh": "10",
+          "mph": "16",
+          "obs": ""
         }
       ],
       "porEngomar": [
