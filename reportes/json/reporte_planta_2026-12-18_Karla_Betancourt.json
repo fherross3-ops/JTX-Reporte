@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T14:07:33.001Z",
+  "creado": "2026-12-18T14:12:49.236Z",
   "hilanderia": {
     "prod": [
       {
@@ -214,7 +214,7 @@
   "humedos": {
     "unipacks": [
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "titulo": "Sin material",
         "unipacks": "",
         "openend": ""
@@ -222,7 +222,7 @@
     ],
     "urdido": [
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "urdidora": "01",
         "estilo": "Sin material",
         "lote": "",
@@ -230,7 +230,7 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "urdidora": "02",
         "estilo": "Sin material",
         "lote": "",
@@ -238,7 +238,7 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "urdidora": "03",
         "estilo": "sin material",
         "lote": "",
@@ -246,7 +246,7 @@
         "mph": ""
       },
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "urdidora": "04",
         "estilo": "Sin material",
         "lote": "",
@@ -256,7 +256,7 @@
     ],
     "tenido": [
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "tren": "Beloit 02",
         "estilo": "Sin material",
         "lote": "",
@@ -265,7 +265,7 @@
         "obs": ""
       },
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "tren": "Beloit 1",
         "estilo": "Indigo oscuro",
         "lote": "3007",
@@ -274,7 +274,7 @@
         "obs": "Lote para arranque 2027"
       },
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "tren": "En crell",
         "estilo": "Índigo oscuro",
         "lote": "4010",
@@ -303,7 +303,7 @@
       ],
       "rows": [
         {
-          "fecha": "2026-12-17",
+          "fecha": "2026-12-18",
           "engomadora": "Engomadora 01",
           "estilo": "Victoria 250",
           "lote": "102022",
@@ -314,7 +314,7 @@
       ],
       "porEngomar": [
         {
-          "fecha": "2026-12-15",
+          "fecha": "2026-12-18",
           "estilo": "Indigo oscuro",
           "lote": "402023",
           "mh": "12",
@@ -329,7 +329,7 @@
   "tejeduria": {
     "prod": [
       {
-        "fecha": "2026-12-14",
+        "fecha": "2026-12-18",
         "metros": "",
         "rot": "",
         "cargados": "85",
@@ -361,7 +361,7 @@
   "acabado": {
     "prod": [
       {
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-18",
         "sanforizado": "0",
         "revision": "0",
         "corte": "21494",
