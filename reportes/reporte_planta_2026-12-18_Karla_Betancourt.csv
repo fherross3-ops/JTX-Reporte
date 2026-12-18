@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-18
 Responsable,Karla Betancourt
-Creado,2026-12-18T12:54:50.910Z
-Exportado,2026-12-18T12:54:51.603Z
+Creado,2026-12-18T13:15:26.225Z
+Exportado,2026-12-18T13:15:27.205Z
 Archivo,reporte_planta_2026-12-18_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -12,11 +12,11 @@ Fecha,Kgs Open-End,Kgs Carda
 
 Titulos Open-End
 Fecha,Open-End,Titulo,Kilos,Uso
-2026-12-17,01,"6,55 mezcla 03",0,Urdido
-2026-12-17,02,Parada,0,Urdido
-2026-12-17,03,10,0,Urdido
-2026-12-17,05,20,0,Ventas
-2026-12-17,04,6.55,0,Urdido
+2026-12-17,01,Escurrida,0,Urdido
+2026-12-17,02,Escurrida,0,Urdido
+2026-12-17,03,Escurrida,0,Urdido
+2026-12-17,05,Escurrida,0,Ventas
+2026-12-17,04,Escurrida,0,Urdido
 
 Puestos Inactivos Open-End
 Open-End,Puestos
@@ -55,10 +55,12 @@ N,Detalle
 2,"-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda."
 3,"- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion )."
 4,"- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)"
-5,"- en las open end  3 y 5 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general."
-6,- en la open end 01  se empieza con el cambio de estopera de cilindro de compensacion y se corriguen Falla de aire por mangueras inrregular
-7,"- El dia de hoy se comienza con el forrado de todas las maquinas, apertura en lineas cardados open end y SSM"
-8,- se empieza y se culminara mantenimiento en open end 4.
+5,-Toda el area de hilanderia  parada y tapada por fin se jornada de año 2026.
+6,Queda pendiente para el 2027.
+7,— montaje del motor principal open end 4
+8,"— montaje de piñon del motor CL-C3 linea 2 (piñon el falto colocar pricionero, metalmecanica Flores)"
+9,"— montaje de piñon de banda transportadora del CL-R ( sala de recuperacion, fabircacion metalmecanica Flores)"
+10,— motor de banda transportadora CL-C3 1 cambio de estopera (garantia metalmecanica Flores)
 
 == PROCESOS HUMEDOS ==
 Inventario de Unipacks en Urdido
