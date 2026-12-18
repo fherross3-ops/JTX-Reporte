@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-18
 Responsable,Karla Betancourt
-Creado,2026-12-18T13:21:45.151Z
-Exportado,2026-12-18T13:21:46.123Z
+Creado,2026-12-18T13:28:30.672Z
+Exportado,2026-12-18T13:28:31.501Z
 Archivo,reporte_planta_2026-12-18_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -104,12 +104,12 @@ Novedades de Engomado
 == TEJEDURIA ==
 Produccion Tejeduria
 Fecha,Metros tejidos,Rot/hora,Telares cargados,Telares operativos,Telares parados,Cadenas inventario
-2026-12-14,,,85,18,94,38
+2026-12-14,,,85,0,112,50
 
 Causas de telares parados
 Causa,Cantidad,Detalle
-Mecanica,4,
-Electronica,1,
+Mecanica,1,
+Electronica,0,
 Electrica,0,
 Montaje,0,
 Repuesto,7,"5,40,47,73,96,100,108"
@@ -117,12 +117,12 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,66,
-Falta de urdimbre,5,03- Oxigeno 02- Amazonas XIII
+Orden superior,101,
+Falta de urdimbre,0,
 Calidad,,
-E.C.U.,9,
+E.C.U.,3,
 Falta de trama,,
-Otros,2,cambio de estilo
+Otros,,"Terminando de anudar telares pendiente, ya toda el area queda parada y tapada por fin de jornada laboral del año 2026."
 
 == PLANTA ACABADO ==
 Produccion Acabado
