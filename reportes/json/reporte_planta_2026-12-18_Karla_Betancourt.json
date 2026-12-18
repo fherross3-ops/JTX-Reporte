@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T13:15:26.225Z",
+  "creado": "2026-12-18T13:21:45.151Z",
   "hilanderia": {
     "prod": [
       {
@@ -286,26 +286,19 @@
     "reurdido": [
       {
         "fecha": "2026-12-18",
-        "estilo": "Victoria 250",
-        "lote": "102022",
-        "mh": "02",
-        "mph": "16"
-      },
-      {
-        "fecha": "2026-12-18",
         "estilo": "Indigo oscuro",
         "lote": "402023",
-        "mh": "12",
+        "mh": "6",
         "mph": "12"
       }
     ],
     "engomado": {
-      "metros": 0,
+      "metros": 15200,
       "dias": [
         {
           "fecha": "2026-12-18",
           "dia": "Viernes",
-          "metros": "0"
+          "metros": "15200"
         }
       ],
       "rows": [
@@ -314,7 +307,7 @@
           "engomadora": "Engomadora 01",
           "estilo": "Victoria 250",
           "lote": "102022",
-          "mh": "10",
+          "mh": "8",
           "mph": "16",
           "obs": ""
         }
@@ -330,8 +323,7 @@
       ]
     },
     "novedades": [
-      "No hay existencia de PVA en planta.",
-      "En la Engomadora 02 está en mantenimiento fin de año"
+      "Queda Engomadora 2 en mantenimiento y tren de teñido 2 queda en dos cintas para mantenimiento y limpieza proximo año"
     ]
   },
   "tejeduria": {
