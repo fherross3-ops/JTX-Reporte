@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T13:49:12.045Z",
+  "creado": "2026-12-18T13:50:52.319Z",
   "hilanderia": {
     "prod": [
       {
@@ -366,7 +366,7 @@
         "revision": "0",
         "corte": "21494",
         "calidad": "89.53",
-        "inventario": "27142"
+        "inventario": "0"
       }
     ],
     "novedades": [
