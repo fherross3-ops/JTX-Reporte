@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-18
 Responsable,Karla Betancourt
-Creado,2026-12-18T13:49:12.045Z
-Exportado,2026-12-18T13:49:12.915Z
+Creado,2026-12-18T13:50:52.319Z
+Exportado,2026-12-18T13:50:53.251Z
 Archivo,reporte_planta_2026-12-18_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -127,7 +127,7 @@ Otros,,"Terminando de anudar telares pendiente, ya toda el area queda parada y t
 == PLANTA ACABADO ==
 Produccion Acabado
 Fecha,Sanforizado,Revision,Corte,1ra calidad %,Inventario tela cruda
-2026-12-15,0,0,21494,89.53,27142
+2026-12-15,0,0,21494,89.53,0
 
 Novedades de Acabado
 1,Cibitex:
