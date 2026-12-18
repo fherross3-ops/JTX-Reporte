@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T12:54:50.910Z",
+  "creado": "2026-12-18T13:15:26.225Z",
   "hilanderia": {
     "prod": [
       {
@@ -15,35 +15,35 @@
       {
         "fecha": "2026-12-17",
         "maquina": "01",
-        "titulo": "6,55 mezcla 03",
+        "titulo": "Escurrida",
         "kilos": "0",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-17",
         "maquina": "02",
-        "titulo": "Parada",
+        "titulo": "Escurrida",
         "kilos": "0",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-17",
         "maquina": "03",
-        "titulo": "10",
+        "titulo": "Escurrida",
         "kilos": "0",
         "uso": "Urdido"
       },
       {
         "fecha": "2026-12-17",
         "maquina": "05",
-        "titulo": "20",
+        "titulo": "Escurrida",
         "kilos": "0",
         "uso": "Ventas"
       },
       {
         "fecha": "2026-12-17",
         "maquina": "04",
-        "titulo": "6.55",
+        "titulo": "Escurrida",
         "kilos": "0",
         "uso": "Urdido"
       }
@@ -204,10 +204,12 @@
     "-Se para carda N*3, se presume que guarnición de tambor principal se despega, provocando daños graves en la instructura de la carda.",
     "- Se daña motor de caja reductora, compactadora de sala recuperación. (Se realiza desvío para dejar sala en operación ( motor de caja reductora en servicio de reparacion ).",
     "- CL-C3 se rompe banda ascedente en el borde derecho, a proximadamente 1mts de longintud(se repara y se cose)",
-    "- en las open end  3 y 5 se le realiza mantenimiento, donde se desmonta tapa protectora de puestos de hilatura para realizar un soplado mas profundo, se le realiza  pulitura en máquina en general.",
-    "- en la open end 01  se empieza con el cambio de estopera de cilindro de compensacion y se corriguen Falla de aire por mangueras inrregular",
-    "- El dia de hoy se comienza con el forrado de todas las maquinas, apertura en lineas cardados open end y SSM",
-    "- se empieza y se culminara mantenimiento en open end 4."
+    "-Toda el area de hilanderia  parada y tapada por fin se jornada de año 2026.",
+    "Queda pendiente para el 2027.",
+    "— montaje del motor principal open end 4",
+    "— montaje de piñon del motor CL-C3 linea 2 (piñon el falto colocar pricionero, metalmecanica Flores)",
+    "— montaje de piñon de banda transportadora del CL-R ( sala de recuperacion, fabircacion metalmecanica Flores)",
+    "— motor de banda transportadora CL-C3 1 cambio de estopera (garantia metalmecanica Flores)"
   ],
   "humedos": {
     "unipacks": [
