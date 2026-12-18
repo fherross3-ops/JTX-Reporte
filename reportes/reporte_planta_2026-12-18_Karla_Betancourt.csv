@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-18
 Responsable,Karla Betancourt
-Creado,2026-12-18T14:12:49.236Z
-Exportado,2026-12-18T14:12:51.085Z
+Creado,2026-12-18T14:19:39.908Z
+Exportado,2026-12-18T14:19:40.654Z
 Archivo,reporte_planta_2026-12-18_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -117,10 +117,10 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,104,
-Falta de urdimbre,0,
+Orden superior,99,
+Falta de urdimbre,5,03- Oxigeno 2- amazonas XIII
 Calidad,,
-E.C.U.,3,
+E.C.U.,,
 Falta de trama,,
 Otros,,El area queda parada y tapada por fin de jornada laboral del año 2026.
 
