@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T14:12:49.236Z",
+  "creado": "2026-12-18T14:19:39.908Z",
   "hilanderia": {
     "prod": [
       {
@@ -348,11 +348,11 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 104,
-      "urdimbre": 0,
-      "urdimbreDet": "",
+      "orden": 99,
+      "urdimbre": 5,
+      "urdimbreDet": "03- Oxigeno 2- amazonas XIII",
       "calidad": "",
-      "ecu": 3,
+      "ecu": "",
       "trama": "",
       "otros": "",
       "otrosDet": "El area queda parada y tapada por fin de jornada laboral del año 2026."
