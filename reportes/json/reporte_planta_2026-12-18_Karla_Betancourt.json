@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T13:51:00.109Z",
+  "creado": "2026-12-18T14:07:33.001Z",
   "hilanderia": {
     "prod": [
       {
@@ -286,10 +286,10 @@
     "reurdido": [
       {
         "fecha": "2026-12-18",
-        "estilo": "Indigo oscuro",
-        "lote": "402023",
-        "mh": "6",
-        "mph": "12"
+        "estilo": "Sin material",
+        "lote": "",
+        "mh": "",
+        "mph": ""
       }
     ],
     "engomado": {
@@ -315,10 +315,10 @@
       "porEngomar": [
         {
           "fecha": "2026-12-15",
-          "estilo": "Sin material",
-          "lote": "",
-          "mh": "",
-          "mph": ""
+          "estilo": "Indigo oscuro",
+          "lote": "402023",
+          "mh": "12",
+          "mph": "12"
         }
       ]
     },
@@ -348,14 +348,14 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 101,
+      "orden": 104,
       "urdimbre": 0,
       "urdimbreDet": "",
       "calidad": "",
       "ecu": 3,
       "trama": "",
       "otros": "",
-      "otrosDet": "Terminando de anudar telares pendiente, ya toda el area queda parada y tapada por fin de jornada laboral del año 2026."
+      "otrosDet": "El area queda parada y tapada por fin de jornada laboral del año 2026."
     }
   },
   "acabado": {
