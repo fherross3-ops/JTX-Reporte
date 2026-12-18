@@ -1,8 +1,8 @@
 Tipo,Informe Planta - Reporte Diario
 Fecha del informe,2026-12-18
 Responsable,Karla Betancourt
-Creado,2026-12-18T13:51:00.109Z
-Exportado,2026-12-18T13:51:00.924Z
+Creado,2026-12-18T14:07:33.001Z
+Exportado,2026-12-18T14:07:34.066Z
 Archivo,reporte_planta_2026-12-18_Karla_Betancourt.csv
 
 == HILANDERIA ==
@@ -82,7 +82,7 @@ Fecha,Tren,Estilo,Lote,Mh,Mph,Observacion
 
 Reurdido
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-18,Indigo oscuro,402023,6,12
+2026-12-18,Sin material,,,
 
 Engomado
 Metros engomados del dia anterior,15200
@@ -96,7 +96,7 @@ Fecha,Engomadora,Estilo,Lote,Mh,Mph,Observacion
 
 Pendientes por Engomar
 Fecha,Estilo,Lote,Mh,Mph
-2026-12-15,Sin material,,,
+2026-12-15,Indigo oscuro,402023,12,12
 
 Novedades de Engomado
 1,Queda Engomadora 2 en mantenimiento y tren de teñido 2 queda en dos cintas para mantenimiento y limpieza proximo año
@@ -117,12 +117,12 @@ Repuesto,7,"5,40,47,73,96,100,108"
 Otros paros
 Causa,Cantidad,Detalle
 Presion de aire,0,
-Orden superior,101,
+Orden superior,104,
 Falta de urdimbre,0,
 Calidad,,
 E.C.U.,3,
 Falta de trama,,
-Otros,,"Terminando de anudar telares pendiente, ya toda el area queda parada y tapada por fin de jornada laboral del año 2026."
+Otros,,El area queda parada y tapada por fin de jornada laboral del año 2026.
 
 == PLANTA ACABADO ==
 Produccion Acabado
