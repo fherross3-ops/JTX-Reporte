@@ -2,7 +2,7 @@
   "id": "mxszq7uadiza3",
   "fecha": "2026-12-18",
   "responsable": "Karla Betancourt",
-  "creado": "2026-12-18T13:21:45.151Z",
+  "creado": "2026-12-18T13:28:30.672Z",
   "hilanderia": {
     "prod": [
       {
@@ -333,14 +333,14 @@
         "metros": "",
         "rot": "",
         "cargados": "85",
-        "operativos": "18",
-        "parados": "94",
-        "cadenas": "38"
+        "operativos": "0",
+        "parados": "112",
+        "cadenas": "50"
       }
     ],
     "causas": {
-      "mecanica": 4,
-      "electronica": 1,
+      "mecanica": 1,
+      "electronica": 0,
       "electrica": 0,
       "montaje": 0,
       "repuesto": 7,
@@ -348,14 +348,14 @@
     },
     "otros": {
       "presion": 0,
-      "orden": 66,
-      "urdimbre": 5,
-      "urdimbreDet": "03- Oxigeno 02- Amazonas XIII",
+      "orden": 101,
+      "urdimbre": 0,
+      "urdimbreDet": "",
       "calidad": "",
-      "ecu": 9,
+      "ecu": 3,
       "trama": "",
-      "otros": 2,
-      "otrosDet": "cambio de estilo"
+      "otros": "",
+      "otrosDet": "Terminando de anudar telares pendiente, ya toda el area queda parada y tapada por fin de jornada laboral del año 2026."
     }
   },
   "acabado": {
